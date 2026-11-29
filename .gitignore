@@ -1,0 +1,57 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+credentials.json
+admin-login.json
+instance.json
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Runtime data and local workspace state
+**/database/local/
+receipt-*.json
+recovery-*.json
+*.sql.bak
+*.sql.gz
+*.dump
+.codex/
+.tools/
+.vscode/
+.idea/
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.rasa/
+/models/
+/chatbot/models/
+coverage/
+*.log
+*.tmp
+*.swp
+Thumbs.db
+.DS_Store
+
+# Coursework and private files kept outside the shared application
+/Assignment 1/
+/Assignment 2/
+/Final Assignment/
+/coursework/
+/private/
+/Literature Review 1.pdf
+/UCCA2513_*.pdf
+/UCCA2513_Mini_Project_GanttChart.*
+
+# Restricted evidence and local database files across modules
+**/database/evidence/
+**/database/staging/
+**/data/consolidated/
+**/data/simulation/ig-model.json
+**/database/backups/
+*.dmp
+my.ini

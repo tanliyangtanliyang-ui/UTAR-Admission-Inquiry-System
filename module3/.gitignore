@@ -1,0 +1,52 @@
+# Local configuration, credentials and account identifiers
+.env
+.env.*
+!.env.example
+.npmrc
+credentials.json
+admin-login.json
+instance.json
+app.env
+my.ini
+*.pem
+*.key
+*.pfx
+*.p12
+*windows-identity*.json
+*sid-info*.json
+
+# Local data and the private provenance baseline
+/database/local/
+/database/evidence/
+/database/staging/
+/database/controlled-import-plan.md
+/data/consolidated/
+/data/simulation/ig-model.json
+/*'s IG information/
+/UTAR Financial Aid*/
+*.docx
+*.pdf
+receipt-*.json
+recovery-*.json
+*.sql.bak
+*.sql.gz
+*.dump
+*.dmp
+
+# Dependencies and generated output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.rasa/
+/models/
+/chatbot/models/
+coverage/
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

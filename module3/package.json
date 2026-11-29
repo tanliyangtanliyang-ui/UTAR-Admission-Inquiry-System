@@ -1,0 +1,41 @@
+{
+  "name": "ucca2513-module3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tuition Fees and Scholarship Information Module",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "check": "node --check src/config.js && node --check src/app.js && node --check src/database.js && node --check src/server.js && node --check src/api/router.js && node --check src/api/validation.js",
+    "db:start": "node scripts/local-mysql.js start",
+    "db:status": "node scripts/local-mysql.js status",
+    "db:stop": "node scripts/local-mysql.js stop",
+    "db:check": "node scripts/check-database.js",
+    "db:schema:check": "node scripts/check-schema.js --self-test",
+    "db:test": "node scripts/test-database.js && node scripts/test-database.js --extended",
+    "finance:model:check": "node scripts/build-ig-model.js --check",
+    "finance:model:portable:check": "node scripts/prepare-portable-model.js --check",
+    "finance:test": "node --test test/finance.portable.test.js",
+    "finance:evidence:test": "node --test test/finance.test.js",
+    "api:test": "node --test test/api.test.js",
+    "api:smoke": "node --test --test-name-pattern=HTTP-smoke test/api.test.js",
+    "data:check": "node scripts/check-consolidated-datasets.js",
+    "data:test": "node --test test/consolidated-datasets.test.js",
+    "data:import:plan": "node scripts/plan-controlled-import.js --dry-run",
+    "data:batch:check": "node scripts/controlled-import-batch.js --check",
+    "data:remaining:check": "node scripts/prepare-remaining-imports.js --check",
+    "db:import:test": "node scripts/test-controlled-import.js",
+    "db:provenance:test": "node scripts/test-collection-provenance.js",
+    "admin:setup": "node scripts/setup-admin-login.js --create",
+    "admin:test": "node --test test/admin.test.js",
+    "admin:db:test": "node --test test/admin-db.test.js",
+    "test:portable": "node --test test/finance.portable.test.js test/api.test.js test/admin.test.js test/portability.test.js && node scripts/check-schema.js --self-test",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mysql2": "3.24.6"
+  }
+}
