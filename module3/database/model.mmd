@@ -1,0 +1,79 @@
+%% Core logical ER model. The migrations define all lookup, restriction and audit tables.
+%% Every financial revision uses the shared content_versions governance lifecycle.
+erDiagram
+    programmes ||--o{ programme_offerings : offered_as
+    campuses ||--o{ programme_offerings : hosts
+    programme_offerings ||--o{ programme_identifiers : identified_by
+    programme_offerings ||--o{ offering_intakes : offers
+    intakes ||--o{ offering_intakes : includes
+    offering_intakes ||--o{ fee_scopes : prices_for
+    student_categories ||--o{ fee_scopes : selects
+    currencies ||--o{ fee_scopes : denominates
+    content_records ||--o{ content_versions : retains
+    content_records ||--o| fee_scopes : identifies_schedule
+    content_records ||--o| record_publications : has_current_pointer
+    content_versions ||--o| record_publications : may_be_current
+    content_versions ||--o| fee_schedule_versions : fee_detail
+    fee_schedule_versions ||--o{ fee_rules : combines
+    fee_schedule_versions ||--o{ schedule_courses : verifies_credits
+    courses ||--o{ schedule_courses : identifies
+    fee_categories ||--o{ fee_rules : classifies
+    fee_rules ||--o{ fee_rule_courses : applies_to
+    schedule_courses ||--o{ fee_rule_courses : restricts_to_valid_courses
+    fee_rules ||--o{ fee_rule_bases : defines_percentage_base
+    fee_rules ||--o{ fee_exemption_rules : specifies_credit_treatment
+    content_versions ||--o| scholarship_versions : award_detail
+    scholarship_providers ||--o{ scholarship_versions : provides
+    scholarship_versions ||--o{ scholarship_offerings : limits_programmes
+    scholarship_versions ||--o{ scholarship_categories : limits_categories
+    scholarship_versions ||--o{ scholarship_intakes : limits_intakes
+    scholarship_versions ||--o{ eligibility_groups : offers_alternative_paths
+    eligibility_groups ||--o{ eligibility_conditions : requires_all_conditions
+    eligibility_conditions ||--o{ eligibility_values : compares_typed_values
+    scholarship_versions ||--o{ scholarship_benefits : covers_fees
+    content_versions ||--o| scholarship_stack_sets : explicit_combination
+    scholarship_stack_sets ||--o{ scholarship_stack_members : orders_reductions
+    scholarship_versions ||--o{ scholarship_stack_members : pinned_award_version
+    official_sources ||--o{ source_url_checks : logs_reachability
+    official_sources ||--o{ source_snapshots : preserves_content
+    source_snapshots ||--o{ factual_reviews : independently_reviews
+    source_snapshots ||--o{ version_evidence : supports
+    content_versions ||--o{ version_evidence : cites
+    content_versions ||--o{ version_contributors : records_editors
+    content_versions ||--o| review_decisions : independently_decides
+    content_versions ||--o{ lifecycle_events : audits_transitions
+    admin_users ||--o{ admin_user_roles : assigned
+    admin_roles ||--o{ admin_user_roles : grants_authority
+    admin_users ||--o{ review_decisions : reviews
+    admin_users ||--o{ lifecycle_events : performs
+    admin_users ||--o{ administrative_events : changes_source_or_policy
+
+    content_versions {
+        bigint version_id PK
+        bigint record_id FK
+        int version_number
+        enum record_kind
+        enum state
+        date effective_from
+        date effective_to
+    }
+    fee_rules {
+        bigint rule_id PK
+        bigint version_id FK
+        enum calculation_basis
+        decimal rate_amount
+        decimal percentage_rate
+        enum charge_frequency
+    }
+    scholarship_versions {
+        bigint version_id PK,FK
+        enum deadline_kind
+        enum eligibility_completeness
+        enum stacking_mode
+    }
+    source_snapshots {
+        bigint snapshot_id PK
+        bigint source_id FK
+        string content_sha256
+        datetime collected_at
+    }
