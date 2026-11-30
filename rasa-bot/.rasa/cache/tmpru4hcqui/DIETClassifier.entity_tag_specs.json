@@ -1,0 +1,36 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-faculty",
+      "2": "I-faculty",
+      "3": "L-faculty",
+      "4": "U-faculty",
+      "5": "B-program_name",
+      "6": "I-program_name",
+      "7": "L-program_name",
+      "8": "U-program_name",
+      "9": "B-study_level",
+      "10": "I-study_level",
+      "11": "L-study_level",
+      "12": "U-study_level",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-faculty": 1,
+      "I-faculty": 2,
+      "L-faculty": 3,
+      "U-faculty": 4,
+      "B-program_name": 5,
+      "I-program_name": 6,
+      "L-program_name": 7,
+      "U-program_name": 8,
+      "B-study_level": 9,
+      "I-study_level": 10,
+      "L-study_level": 11,
+      "U-study_level": 12,
+      "O": 0
+    },
+    "num_tags": 13
+  }
+]

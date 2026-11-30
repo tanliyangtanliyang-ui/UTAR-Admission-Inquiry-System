@@ -1,0 +1,76 @@
+version: "3.1"
+
+# ===========================================================
+# 30+ separate test questions for  rasa test nlu
+# (independent of training examples)
+# ===========================================================
+
+nlu:
+  # --- GREET (3) ---
+  - intent: greet
+    examples: |
+      - hello there how are you
+      - morning
+      - hey buddy
+
+  # --- GOODBYE (3) ---
+  - intent: goodbye
+    examples: |
+      - ok thanks I'm done
+      - nothing else thanks
+      - that's everything bye
+
+  # --- SEARCH_PROGRAM (6) ---
+  - intent: search_program
+    examples: |
+      - Can I see [Bachelor](study_level) courses?
+      - What programs are available at [IT faculty](faculty)?
+      - Any [Master](study_level) programs at UTAR?
+      - Show me all programs in [accountancy faculty](faculty)
+      - I want to browse [Diploma](study_level) options
+      - List courses offered by [FAS](faculty)
+
+  # --- VIEW_PROGRAM_DETAILS (5) ---
+  - intent: view_program_details
+    examples: |
+      - What subjects does [Computer Science](program_name) cover?
+      - Duration of [Accounting](program_name) program?
+      - Career paths after [Data Science](program_name)
+      - Tell me everything about [Information Systems Engineering](program_name)
+      - How long will it take to finish [Computer Science](program_name)?
+
+  # --- COMPARE_PROGRAMS (4) ---
+  - intent: compare_programs
+    examples: |
+      - Difference between [Computer Science](program_name) and [Accounting](program_name)
+      - [IA](program_name) compared to [CS](program_name)
+      - Pros and cons of [Computer Science](program_name) vs [Information Systems Engineering](program_name)
+      - Put [Data Science](program_name) next to [Computer Science](program_name)
+
+  # --- ASK_ADMISSION_REQUIREMENTS (3) ---
+  - intent: ask_admission_requirements
+    examples: |
+      - What do I need to get into UTAR?
+      - Admission prerequisites for [Accounting](program_name)
+      - Required grades for admission
+
+  # --- ASK_FEES_SCHOLARSHIPS (3) ---
+  - intent: ask_fees_scholarships
+    examples: |
+      - Is there any scholarship for new students?
+      - How expensive is UTAR?
+      - Can I get PTPTN for my studies?
+
+  # --- ASK_CAMPUS_FACILITIES (3) ---
+  - intent: ask_campus_facilities
+    examples: |
+      - What is student life like in Kampar?
+      - Any gym or sports centre on campus?
+      - Does UTAR have a swimming pool?
+
+  # --- ASK_APPLICATION_STATUS_SUPPORT (3) ---
+  - intent: ask_application_status_support
+    examples: |
+      - Who do I call about my application?
+      - Has my admission been processed?
+      - Support contact for admission queries

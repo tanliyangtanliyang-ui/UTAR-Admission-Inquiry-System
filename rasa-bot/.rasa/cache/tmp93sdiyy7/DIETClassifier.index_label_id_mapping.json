@@ -1,0 +1,11 @@
+{
+  "0": "ask_admission_requirements",
+  "1": "ask_application_status_support",
+  "2": "ask_campus_facilities",
+  "3": "ask_fees_scholarships",
+  "4": "compare_programs",
+  "5": "goodbye",
+  "6": "greet",
+  "7": "search_program",
+  "8": "view_program_details"
+}

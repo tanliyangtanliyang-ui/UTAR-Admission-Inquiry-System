@@ -1,0 +1,678 @@
+version: "3.1"
+
+nlu:
+  # ===========================================================
+  # GREET  (15 examples)
+  # ===========================================================
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - good morning
+      - good afternoon
+      - good evening
+      - hi there
+      - hello there
+      - hey there
+      - greetings
+      - howdy
+      - what's up
+      - yo
+      - hiya
+      - good day
+
+  # ===========================================================
+  # GOODBYE  (15 examples)
+  # ===========================================================
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - thank you bye
+      - see you later
+      - thanks bye
+      - see you
+      - take care
+      - bye bye
+      - have a nice day
+      - catch you later
+      - gotta go
+      - talk to you later
+      - farewell
+      - that's all thank you
+      - ok bye thanks
+
+  # ===========================================================
+  # SEARCH_PROGRAM
+  # ===========================================================
+  - intent: search_program
+    examples: |
+      - Show [Bachelor](study_level) programs in [FICT](faculty)
+      - What [Master](study_level) courses are offered?
+      - List all [Diploma](study_level) programmes
+      - Find programs under [Faculty of Information and Communication Technology](faculty)
+      - Show me courses in [FAM](faculty)
+      - What [Bachelor](study_level) degrees are available in [Faculty of Accountancy and Management](faculty)?
+      - Search for [Computer Science](program_name)
+      - Do you have [Information Systems Engineering](program_name)?
+      - Show all [PhD](study_level) programs
+      - What programs does [FICT](faculty) offer?
+      - List [Bachelor](study_level) courses in [FAS](faculty)
+      - Show courses in [LKC FES](faculty)
+      - Courses in [LKCFES](faculty)
+      - What [Bachelor](study_level) programs are in [MK FMHS](faculty)?
+      - Programs under [FMHS](faculty)
+      - List [Foundation](study_level) courses in [CFS](faculty)
+      - Show [FBF](faculty) and [FCI](faculty) programmes
+      - What degrees are under [FEGT](faculty) and [FSc](faculty)?
+      - Show [FCS](faculty) courses
+      - What can I study at [FCI](faculty)?
+      - Show [FSc](faculty) programmes
+      - List [FE](faculty) education courses
+      - Show [IPSR](faculty) [master](study_level) programs
+      - Show [business faculty](faculty) courses
+      - What does [engineering faculty](faculty) offer?
+      - Tell me what courses are under [Lee Kong Chian Faculty of Engineering and Science](faculty)
+      - Show [undergraduate](study_level) degrees
+      - List [postgraduate](study_level) programmes
+      - Show [foundation](study_level) programmes
+      - Are there any [Diploma](study_level) courses available?
+      - I want to see all programs under [Faculty of Arts and Social Science](faculty)
+      - Show me [Master](study_level) programs
+      - Find [Bachelor](study_level) degrees
+      - What can I study in [FICT](faculty)?
+      - Which programs are offered at [FAM](faculty)?
+      - I am looking for [Bachelor](study_level) programs
+      - Any [Psychology](program_name) courses?
+      - Do you have [Biotechnology](program_name)?
+      - Search for [Actuarial Science](program_name)
+      - Is there [Civil Engineering](program_name)?
+      - Show [Nursing](program_name) programs
+      - Do you offer [Architecture](program_name)?
+      - Any [Finance](program_name) degrees?
+      - Show [Graphic Design](program_name) courses
+      - Is [Mechanical Engineering](program_name) offered at UTAR?
+      - Do you have [Software Engineering](program_name)?
+      - [Foundation in Science](program_name)
+      - [Foundation in Arts](program_name)
+      - [Software Engineering](program_name)
+      - [Psychology](program_name)
+      - [FICT](faculty)
+      - Display all available courses
+      - What degrees does UTAR offer?
+
+  # ===========================================================
+  # VIEW_PROGRAM_DETAILS
+  # ===========================================================
+  - intent: view_program_details
+    examples: |
+      - How long is [Computer Science](program_name)?
+      - How long is [MBBS](program_name)?
+      - What is the duration of [Information Systems Engineering](program_name)?
+      - Duration of [Mechanical Engineering](program_name)
+      - What subjects are included in [Computer Science](program_name)?
+      - What subjects are in [Software Engineering](program_name)?
+      - Show subjects for [Information Systems Engineering](program_name)
+      - What are the career prospects for [Computer Science](program_name)?
+      - Career prospects for [Psychology](program_name)
+      - Tell me about [Master in Data Science](program_name)
+      - Tell me about [Bachelor of Medicine and Bachelor of Surgery](program_name)
+      - Tell me about [Chinese Medicine](program_name)
+      - Tell me about [Actuarial Science](program_name)
+      - Details for [Accounting](program_name)
+      - Details for [Biomedical Science](program_name)
+      - Give me more information about [Computer Science](program_name)
+      - What careers can I pursue with [Information Systems Engineering](program_name)?
+      - Show me the details of [Data Science](program_name)
+      - What will I study in [Accounting](program_name)?
+      - How many years is [Information Systems Engineering](program_name)?
+      - What can I do after graduating from [Computer Science](program_name)?
+      - Describe the [Master in Data Science](program_name) program
+      - Is [Computer Science](program_name) a 3-year program?
+      - Career options for [Accounting](program_name) graduates
+      - What is the study mode for [Information Systems Engineering](program_name)?
+      - Program structure of [Computer Science](program_name)
+      - What modules are in [Data Science](program_name)?
+      - Full details of [Information Systems Engineering](program_name) please
+
+  # ===========================================================
+  # COMPARE_PROGRAMS
+  # ===========================================================
+  - intent: compare_programs
+    examples: |
+      - Compare [Computer Science](program_name) and [Information Systems Engineering](program_name)
+      - Can I compare [Information Systems Engineering](program_name) vs [Accounting](program_name)?
+      - Put [Computer Science](program_name) and [Master in Data Science](program_name) side by side
+      - What is the difference between [Computer Science](program_name) and [Information Systems Engineering](program_name)?
+      - Compare [IA](program_name) and [CS](program_name)
+      - Show me a comparison of [Computer Science](program_name) and [Accounting](program_name)
+      - [Computer Science](program_name) versus [Information Systems Engineering](program_name)
+      - Differences between [Information Systems Engineering](program_name) and [Accounting](program_name)
+      - Which is better [Computer Science](program_name) or [Information Systems Engineering](program_name)?
+      - I want to compare [Data Science](program_name) and [Computer Science](program_name)
+      - [Accounting](program_name) vs [Computer Science](program_name)
+      - [Biotechnology](program_name) vs [Biochemistry](program_name)
+      - [Software Engineering](program_name) vs [Computer Science](program_name)
+      - [Nursing](program_name) vs [Physiotherapy](program_name)
+      - Compare [Psychology](program_name) and [Guidance and Counselling](program_name)
+      - Compare [MBBS](program_name) and [Nursing](program_name)
+      - Compare [Architecture](program_name) and [Quantity Surveying](program_name)
+      - Compare [Mechanical Engineering](program_name) and [Civil Engineering](program_name)
+      - Help me decide between [Computer Science](program_name) and [Data Science](program_name)
+      - Compare [CS](program_name) with [IA](program_name)
+      - Side by side [Accounting](program_name) and [Information Systems Engineering](program_name)
+      - Contrast [Computer Science](program_name) and [Accounting](program_name) for me
+      - How does [Information Systems Engineering](program_name) compare to [Computer Science](program_name)?
+      - What are the differences in subjects between [Computer Science](program_name) and [Information Systems Engineering](program_name)?
+      - Compare careers for [Computer Science](program_name) and [Data Science](program_name)
+
+  # ===========================================================
+  # ASK_ADMISSION_REQUIREMENTS  (16 examples)
+  # ===========================================================
+  - intent: ask_admission_requirements
+    examples: |
+      - What are the entry requirements for [Computer Science](program_name)?
+      - How do I apply for admission?
+      - What SPM or STPM grades do I need?
+      - Tell me the application procedure
+      - Minimum qualification to join UTAR
+      - What grades do I need for [Information Systems Engineering](program_name)?
+      - How to apply to UTAR?
+      - Entry requirements for [Accounting](program_name)
+      - What is the minimum CGPA to apply?
+      - Do I need Maths for [Computer Science](program_name)?
+      - Admission criteria for [Master in Data Science](program_name)
+      - Can I apply with my O-Level results?
+      - What qualifications do I need for a [Bachelor](study_level) program?
+      - How to register for admission?
+      - Application requirements for international students
+      - What documents do I need to apply?
+
+  # ===========================================================
+  # ASK_FEES_SCHOLARSHIPS  (16 examples)
+  # ===========================================================
+  - intent: ask_fees_scholarships
+    examples: |
+      - How much is the tuition fee for [Computer Science](program_name)?
+      - What scholarships are available?
+      - Is there financial aid or PTPTN?
+      - Show me the fee structure
+      - Can I apply for a merit scholarship?
+      - Tuition fees for [Information Systems Engineering](program_name)
+      - How much does it cost to study at UTAR?
+      - Are there any bursaries available?
+      - What is the total cost for a [Bachelor](study_level) degree?
+      - Is PTPTN loan available for UTAR students?
+      - Scholarship opportunities at UTAR
+      - How much is the semester fee?
+      - Financial assistance for international students
+      - Any discounts for early registration?
+      - Can I get a fee waiver?
+      - What payment plans are available?
+
+  # ===========================================================
+  # ASK_CAMPUS_FACILITIES  (16 examples)
+  # ===========================================================
+  - intent: ask_campus_facilities
+    examples: |
+      - What campus facilities are available?
+      - Tell me about hostel and accommodation in Kampar
+      - What student clubs and activities exist?
+      - How is student life on campus?
+      - Does the campus have sports facilities and a library?
+      - Is there WiFi on campus?
+      - Where is the library located?
+      - What food options are available on campus?
+      - Are there computer labs for students?
+      - Tell me about the Kampar campus
+      - Is there parking available for students?
+      - What recreational facilities does UTAR have?
+      - Are there study rooms available?
+      - Campus transportation options
+      - How is the accommodation at UTAR?
+      - What sports can I play on campus?
+
+  # ===========================================================
+  # ASK_APPLICATION_STATUS_SUPPORT  (16 examples)
+  # ===========================================================
+  - intent: ask_application_status_support
+    examples: |
+      - How do I check my application status?
+      - Track my admission application
+      - I want to talk to an admission officer
+      - How can I contact admission support?
+      - Give me the admission office phone number or email
+      - What is the status of my application?
+      - Where can I track my admission?
+      - Contact number for the admission office
+      - I need help with my application
+      - My application is pending, who can I contact?
+      - How long does the admission process take?
+      - Email address for student enquiries
+      - Can I call the admission office?
+      - I submitted my application, what's next?
+      - When will I get my admission result?
+      - Is there a helpdesk for admission questions?
+
+  # ===========================================================
+  # SYNONYMS (faculty abbreviations & study level variations)
+  # ===========================================================
+  - synonym: Faculty of Information and Communication Technology
+    examples: |
+      - FICT
+      - ICT faculty
+      - IT faculty
+      - computing faculty
+
+  - synonym: Faculty of Accountancy and Management
+    examples: |
+      - FAM
+      - accountancy faculty
+      - management faculty
+
+  - synonym: Faculty of Arts and Social Science
+    examples: |
+      - FAS
+      - arts faculty
+      - social science faculty
+
+  - synonym: Faculty of Engineering and Green Technology
+    examples: |
+      - FEGT
+      - engineering faculty
+      - green technology faculty
+
+  - synonym: Faculty of Chinese Studies
+    examples: |
+      - FCS
+      - ICS
+      - chinese studies faculty
+
+  - synonym: Teh Hong Piow Faculty of Business and Finance
+    examples: |
+      - THP FBF
+      - business and finance faculty
+      - FBF
+      - Business faculty
+
+  - synonym: Faculty of Education
+    examples: |
+      - FE
+      - FEd
+      - education faculty
+
+  - synonym: Faculty of Creative Industries
+    examples: |
+      - FCI
+      - creative industries faculty
+
+  - synonym: Faculty of Science
+    examples: |
+      - FSc
+      - science faculty
+
+  - synonym: Lee Kong Chian Faculty of Engineering and Science
+    examples: |
+      - LKC FES
+      - LKCFES
+      - Lee Kong Chian Faculty
+      - engineering and science faculty
+
+  - synonym: M. Kandiah Faculty of Medicine and Health Sciences
+    examples: |
+      - MK FMHS
+      - FMHS
+      - medicine faculty
+      - health sciences faculty
+
+  - synonym: Institute of Postgraduate Studies and Research
+    examples: |
+      - IPSR
+      - postgraduate institute
+
+  - synonym: Centre for Foundation Studies
+    examples: |
+      - CFS
+      - foundation studies center
+      - foundation centre
+
+  - synonym: Foundation
+    examples: |
+      - foundation
+      - pre-u
+      - pre-university
+
+  - synonym: Bachelor
+    examples: |
+      - degree
+      - undergraduate
+      - bachelor's
+      - honours
+
+  - synonym: Master
+    examples: |
+      - masters
+      - postgraduate
+      - master's
+
+  # ===========================================================
+  # LOOKUP TABLES (RegexEntityExtractor + RegexFeaturizer)
+  # ===========================================================
+  - lookup: faculty
+    examples: |
+      - Faculty of Information and Communication Technology
+      - FICT
+      - ICT faculty
+      - IT faculty
+      - computing faculty
+      - Faculty of Accountancy and Management
+      - FAM
+      - accountancy faculty
+      - management faculty
+      - Faculty of Arts and Social Science
+      - FAS
+      - arts faculty
+      - social science faculty
+      - Teh Hong Piow Faculty of Business and Finance
+      - THP FBF
+      - FBF
+      - business and finance faculty
+      - business faculty
+      - finance faculty
+      - Faculty of Creative Industries
+      - FCI
+      - creative industries faculty
+      - Faculty of Chinese Studies
+      - FCS
+      - ICS
+      - chinese studies faculty
+      - Faculty of Education
+      - FE
+      - FEd
+      - education faculty
+      - Faculty of Engineering and Green Technology
+      - FEGT
+      - engineering faculty
+      - green technology faculty
+      - Faculty of Science
+      - FSc
+      - science faculty
+      - Lee Kong Chian Faculty of Engineering and Science
+      - LKC FES
+      - LKCFES
+      - Lee Kong Chian Faculty
+      - engineering and science faculty
+      - M. Kandiah Faculty of Medicine and Health Sciences
+      - MK FMHS
+      - FMHS
+      - medicine faculty
+      - health sciences faculty
+      - Institute of Postgraduate Studies and Research
+      - IPSR
+      - postgraduate institute
+      - Centre for Foundation Studies
+      - CFS
+      - foundation studies center
+      - foundation centre
+
+  - lookup: study_level
+    examples: |
+      - Foundation
+      - pre-u
+      - pre-university
+      - Diploma
+      - Bachelor
+      - undergraduate
+      - degree
+      - bachelor's
+      - Master
+      - masters
+      - postgraduate
+      - master's
+      - PhD
+
+  - lookup: program_name
+    examples: |
+      - Bachelor of Science (Honours) Occupational Safety and Health with Environmental Health
+      - Bachelor of Information Technology (Honours) (Industrial Intelligent Systems) (WBL)
+      - Bachelor of Education in Teaching English as a Second Language (TESL) with Honours
+      - Bachelor of Business Administration (Honours) (Tourism Destination Marketing)
+      - Bachelor of Information Technology (Honours) (Communications and Networking)
+      - Bachelor of Information Systems (Honours) (Information Systems Engineering)
+      - Bachelor of Science (Honours) Statistical Computing and Decision Analytics
+      - Bachelor of Business Administration (Honours) with Healthcare Management
+      - Bachelor of Information Systems (Honours) (Business Information Systems)
+      - Bachelor of Information Systems (Honours) (Digital Economy Technology)
+      - Bachelor of Information Technology (Honours) (Computer Engineering)
+      - Bachelor of Science (Honours) Logistics and International Shipping
+      - Bachelor of Business Administration (Honours) Banking and Finance
+      - Bachelor of Science (Honours) Applied Mathematics with Computing
+      - Bachelor of Business Administration (Honours) (Risk Management)
+      - Bachelor of Business Administration (Honours) Retail Management
+      - Bachelor of Technology (Honours) in Industrial Management (WBL)
+      - Bachelor of Business Administration (Honours) Entrepreneurship
+      - Bachelor of Electrical and Electronic Engineering with Honours
+      - Bachelor of Social Science (Honours) Guidance and Counselling
+      - Bachelor of Technology (Honours) in Electronic Systems (WBL)
+      - Bachelor in Logistics and Supply Chain Management (Honours)
+      - Bachelor of Plantation Technology (Management) with Honours
+      - Bachelor of Civil Engineering (Environmental) with Honours
+      - Bachelor of Arts (Honours) Graphic Design and Multimedia
+      - Bachelor of Engineering (Honours) Industrial Engineering
+      - Bachelor of Technology (Honours) Construction Management
+      - Master of Business Administration (Corporate Governance)
+      - Master of Business Administration (Corporate Management)
+      - Occupational Safety and Health with Environmental Health
+      - Bachelor of Chemical Engineering (Process) with Honours
+      - Bachelor of Finance (Financial Technology) with Honours
+      - Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)
+      - Bachelor of Telecommunications Engineering with Honours
+      - Master of Business Administration (Corporate Governance
+      - Master of Business Administration (Corporate Management
+      - Bachelor of Arts (Honours) Journalism in Chinese Media
+      - Bachelor of Building and Property Management (Honours)
+      - Bachelor of Software Engineering (Honours) - 2u2i Mode
+      - Bachelor of Communication (Honours) Public Relations
+      - Bachelor in Financial Economics Analytics (Honours)
+      - Bachelor of Arts (Honours) Applied Chinese Language
+      - Bachelor of Science (Honours) Financial Mathematics
+      - Bachelor of Science (Honours) Agricultural Science
+      - Master in Industrial and Organisational Psychology
+      - Bachelor of Mechatronics Engineering with Honours
+      - Bachelor of Communication (Honours) Broadcasting
+      - Bachelor of Economics (Honours) Global Economics
+      - Bachelor of Electronics Engineering with Honours
+      - Bachelor of Science (Honours) Biomedical Science
+      - Bachelor of Biomedical Engineering with Honours
+      - Bachelor of Communication (Honours) Advertising
+      - Bachelor of Early Childhood Education (Honours)
+      - Bachelor of Mechanical Engineering with Honours
+      - Bachelor of Science (Honours) Actuarial Science
+      - Bachelor of Social Science (Honours) Psychology
+      - Bachelor of Communication (Honours) Journalism
+      - Bachelor of Materials Engineering with Honours
+      - Bachelor of Science (Honours) Game Development
+      - Bachelor in Corporate Communication (Honours)
+      - Bachelor of Business Administration (Honours)
+      - Bachelor of Chemical Engineering with Honours
+      - Master of Sustainable Construction Management
+      - Bachelor of Arts (Honours) Digital Animation
+      - Bachelor of International Business (Honours)
+      - Bachelor of Medicine and Bachelor of Surgery
+      - Statistical Computing and Decision Analytics
+      - Bachelor in Quantity Surveying with Honours
+      - Bachelor of Arts (Honours) English Language
+      - Bachelor of Science (Honours) Biotechnology
+      - Master of Engineering in Electronic Systems
+      - Teaching English as a Second Language (TESL
+      - Bachelor of Arts (Honours) Chinese Studies
+      - Bachelor of Civil Engineering with Honours
+      - Bachelor of Science (Honours) Architecture
+      - Bachelor of Science (Honours) Biochemistry
+      - Bachelor of Science (Honours) Food Science
+      - Bachelor of Software Engineering (Honours)
+      - Doctor of Philosophy in Biological Science
+      - Medicine and Bachelor of Surgery (M.B.B.S.
+      - Bachelor of Commerce (Honours) Accounting
+      - Introduction to Inventive Problem Solving
+      - Bachelor of Science (Honours) Chemistry
+      - Bachelor of Science (Honours) Dietetics
+      - Doctor of Philosophy (Chinese Medicine)
+      - Doctor of Philosophy (Computer Science)
+      - Master of Science in Biological Science
+      - Bachelor of Arts (Honours) Game Design
+      - Bachelor of Chinese Medicine (Honours)
+      - Bachelor of Computer Science (Honours)
+      - Doctor of Philosophy (Chinese Medicine
+      - Doctor of Philosophy (Chinese Studies)
+      - Doctor of Philosophy (Computer Science
+      - Doctor of Philosophy (Medical Science)
+      - Bachelor of Science (Honours) Physics
+      - Doctor of Philosophy (Chinese Studies
+      - Doctor of Philosophy (Medical Science
+      - Doctor of Philosophy (Social Science)
+      - Electrical and Electronic Engineering
+      - Logistics and Supply Chain Management
+      - Master of Philosophy (Social Science)
+      - Master of Science in Chinese Medicine
+      - Object-Oriented Programming Practices
+      - Bachelor in Creative Media (Honours)
+      - Doctor of Philosophy (Creative Arts)
+      - Doctor of Philosophy (Social Science
+      - Logistics and International Shipping
+      - Master of Philosophy (Social Science
+      - Master of Science (Computer Science)
+      - Postgraduate Diploma in Data Science
+      - Bachelor of Physiotherapy (Honours)
+      - Doctor of Philosophy (Creative Arts
+      - Master of Science (Computer Science
+      - Applied Mathematics with Computing
+      - Doctor of Philosophy (Engineering)
+      - Doctor of Philosophy (Mathematics)
+      - Master of Environmental Technology
+      - Programming Concepts and Practices
+      - Doctor of Philosophy (Engineering
+      - Doctor of Philosophy (Mathematics
+      - Master of Business Administration
+      - Master of Real Estate Development
+      - Master of Strategic Communication
+      - Plantation Technology (Management
+      - Bachelor of Accounting (Honours)
+      - Building and Property Management
+      - Civil Engineering (Environmental
+      - Data Mining and Machine Learning
+      - Doctor of Philosophy (Economics)
+      - Doctor of Philosophy (Education)
+      - Master in Educational Technology
+      - Master of Arts (Chinese Studies)
+      - Master of Electrical Engineering
+      - Master of Mechanical Engineering
+      - Master of Physiotherapy (Sports)
+      - Master of Science in Mathematics
+      - Bachelor of Marketing (Honours)
+      - Doctor of Philosophy (Economics
+      - Doctor of Philosophy (Education
+      - Information Systems Engineering
+      - Master of Arts (Chinese Studies
+      - Master of Arts in Communication
+      - Master of Physiotherapy (Sports
+      - Doctor of Philosophy (Science)
+      - Industrial Intelligent Systems
+      - Telecommunications Engineering
+      - Bachelor of Finance (Honours)
+      - Bachelor of Nursing (Honours)
+      - Chemical Engineering (Process
+      - Communications and Networking
+      - Doctor of Philosophy (Science
+      - Finance (Financial Technology
+      - Financial Economics Analytics
+      - Graphic Design and Multimedia
+      - Master of Engineering Science
+      - Tourism Destination Marketing
+      - Business Information Systems
+      - Master of Project Management
+      - Journalism in Chinese Media
+      - Master of Civil Engineering
+      - Digital Economy Technology
+      - Economics Global Economics
+      - with Healthcare Management
+      - Early Childhood Education
+      - Master of Chinese Studies
+      - Master of Medical Science
+      - Applied Chinese Language
+      - Guidance and Counselling
+      - Mechatronics Engineering
+      - Artificial Intelligence
+      - Construction Management
+      - Corporate Communication
+      - Electronics Engineering
+      - Master in Communication
+      - Biomedical Engineering
+      - Industrial Engineering
+      - International Business
+      - Master in Data Science
+      - Master of Architecture
+      - Mechanical Engineering
+      - Financial Mathematics
+      - Foundation in Science
+      - Industrial Management
+      - Master of Mathematics
+      - Materials Engineering
+      - Agricultural Science
+      - Chemical Engineering
+      - Computer Engineering
+      - Doctor of Philosophy
+      - Financial Accounting
+      - Financial Technology
+      - Master of Philosophy
+      - Software Engineering
+      - Banking and Finance
+      - Biomedical Science
+      - Electronic Systems
+      - Foundation in Arts
+      - Quantity Surveying
+      - Actuarial Science
+      - Civil Engineering
+      - Digital Animation
+      - Master of Science
+      - Retail Management
+      - Chinese Medicine
+      - Computer Science
+      - Database Systems
+      - English Language
+      - Entrepreneurship
+      - Game Development
+      - Public Relations
+      - Chinese Studies
+      - Risk Management
+      - Creative Media
+      - Graphic Design
+      - Biotechnology
+      - Physiotherapy
+      - Architecture
+      - Biochemistry
+      - Broadcasting
+      - Data Science
+      - Food Science
+      - Mini Project
+      - Advertising
+      - Game Design
+      - Accounting
+      - Journalism
+      - Psychology
+      - Chemistry
+      - Dietetics
+      - Marketing
+      - Medicine
+      - Finance
+      - Nursing
+      - Physics
+      - MPhil
+      - MBBS
+      - TESL
+      - ACC
+      - MBA
+      - MDS
+      - CS
+      - IA
