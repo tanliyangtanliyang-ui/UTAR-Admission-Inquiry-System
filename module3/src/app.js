@@ -4,6 +4,7 @@ const express = require('express');
 const { createModuleRouter } = require('./api/router');
 const { createAdminRouter } = require('./admin/router');
 const { ApiError } = require('./api/validation');
+const { createFrontendRouter } = require('./frontend');
 
 function setResponseHeaders(response) {
   response.set('Cache-Control', 'no-store');
@@ -57,6 +58,7 @@ function createApp(options) {
   const app = express();
   app.disable('x-powered-by');
   app.use('/api/module3', createModule3Router(options));
+  app.use('/module3', createFrontendRouter());
   app.use(notFound);
   return app;
 }

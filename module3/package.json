@@ -31,7 +31,7 @@
     "admin:setup": "node scripts/setup-admin-login.js --create",
     "admin:test": "node --test test/admin.test.js",
     "admin:db:test": "node --test test/admin-db.test.js",
-    "test:portable": "node --test test/finance.portable.test.js test/api.test.js test/admin.test.js test/portability.test.js && node scripts/check-schema.js --self-test",
+    "test:portable": "node --test test/finance.portable.test.js test/api.test.js test/admin.test.js test/portability.test.js test/frontend.test.js test/financial-frontend.test.js test/chat-provider.test.js test/chat-window.test.js && node scripts/check-schema.js --self-test",
     "start": "node src/server.js"
   },
   "dependencies": {

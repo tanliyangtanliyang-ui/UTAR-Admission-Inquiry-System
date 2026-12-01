@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fees &amp; Scholarships · UTAR Our Choices</title>
+  <link rel="stylesheet" href="/module3/assets/styles.css">
+  <script type="module" src="/module3/assets/page.js"></script>
+  <link rel="stylesheet" href="/module3/assets/chat.css">
+</head>
+<body class="m3-site" data-m3-page="fees">
+  <a class="m3-skip" href="#m3-main">Skip to main content</a>
+  <header class="m3-header">
+    <a class="m3-brand" href="/module3/"><span class="m3-mark" aria-hidden="true">U<span>OC</span></span><span>UTAR Our Choices<small>Admission inquiry prototype</small></span></a>
+    <button class="m3-menu" type="button" aria-expanded="false" aria-controls="m3-navigation">Menu <span aria-hidden="true">☰</span></button>
+    <nav id="m3-navigation" class="m3-nav" aria-label="Main navigation">
+      <a href="/module3/">Home</a><a href="/module3/fees" aria-current="page">Fees &amp; Scholarships</a><a href="#financial-assistance">Financial assistance <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="m3-main">
+    <section class="m3-fees-hero">
+      <nav class="m3-breadcrumb" aria-label="Breadcrumb"><a href="/module3/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Fees &amp; Scholarships</span></nav>
+      <p class="m3-eyebrow">Invest in your possibilities</p>
+      <h1>A clearer picture<br>of <em>your study costs.</em></h1>
+      <p class="m3-lead">Understand tuition fees, explore scholarships and find your financial support options. One step at a time.</p>
+      <nav class="m3-topic-nav" aria-label="On this page"><a href="#financial-tools">Fee estimator</a><a href="#tuition">Tuition fees <span aria-hidden="true">↓</span></a><a href="#scholarships">Scholarships <span aria-hidden="true">↓</span></a><a href="#financial-assistance">Financial assistance <span aria-hidden="true">↓</span></a></nav>
+    </section>
+    <section id="tuition" class="m3-section m3-tuition" aria-labelledby="m3-tuition-title">
+      <div class="m3-section-intro"><p class="m3-eyebrow">Start with your programme</p><h2 id="m3-tuition-title">Plan with the<br>right information.</h2><p>Fee information depends on your programme, intake and student category. Check the available published information before making a financial decision.</p>
+        <details class="m3-details"><summary>What will a personalized estimate include?</summary><p>Course, trimester or programme tuition, applicable charges and permitted preliminary scholarship reductions. Explore the interactive academic simulation below after making an explicit choice.</p><p>The current programme scope is Information Systems Engineering at Kampar. Intake applicability requires approved supporting records.</p></details>
+      </div>
+      <div class="m3-tool-panel">
+        <div class="m3-panel-title"><h3>Check programme fee information</h3><span aria-hidden="true">↗</span></div>
+        <form data-m3-fee-form>
+          <label for="m3-programme">Programme</label><input id="m3-programme" value="Information Systems Engineering · Kampar" readonly>
+          <label for="m3-category">Student category</label><select id="m3-category" name="studentCategory" required><option value="">Select your student category</option><option value="Malaysian">Malaysian student</option><option value="international">International student</option></select>
+          <p class="m3-field-help">This checks approved programme information. Published intake applicability will be shown when available.</p>
+          <button class="m3-button" type="submit">Check availability <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="m3-result" data-m3-fee-result role="status" aria-live="polite" aria-atomic="true" hidden></div>
+      </div>
+    </section>
+    <section id="financial-tools" class="m3-section m3-financial-tools" aria-labelledby="m3-tools-title" data-m3-financial-tools>
+      <p class="m3-eyebrow">Explore a planning scenario</p>
+      <h2 id="m3-tools-title">Your study costs,<br>step by step.</h2>
+      <p>Official information is the starting point. When approved records are unavailable, you can separately explore an academic simulation.</p>
+      <div class="m3-consent">
+        <h3>Choose academic simulation</h3>
+        <p>All calculated figures are synthetic, based on a modelled study plan and financial assumptions. This is not an official UTAR quotation. Fictional scholarships are not genuine UTAR awards.</p>
+        <p>The current prototype supports Information Systems Engineering at Kampar. Broader academic coverage remains under review.</p>
+        <button class="m3-button" type="button" data-m3-consent="accept">I choose academic simulation</button>
+        <button class="m3-outline-button" type="button" data-m3-consent="reject">Keep official information</button>
+        <button class="m3-outline-button" type="button" data-m3-consent="withdraw" hidden>Withdraw simulation consent</button>
+        <p data-m3-consent-status role="status" aria-live="polite">Official mode · simulation has not been selected.</p>
+      </div>
+      <div data-m3-discovery-result class="m3-result" role="status" aria-live="polite" hidden></div>
+      <div data-m3-simulation hidden>
+        <p class="m3-simulation-label">Academic simulation · synthetic fees and fictional awards</p>
+        <div class="m3-workspace">
+          <form data-m3-estimate-form>
+            <h3>Choose your study details</h3>
+            <label for="m3-sim-programme">Programme</label><select id="m3-sim-programme" name="programmeId" required></select>
+            <label for="m3-sim-category">Student category for this scenario</label><select id="m3-sim-category" name="studentCategory" required><option value="Malaysian">Malaysian student</option><option value="international">International student</option></select>
+            <p>Tuition uses the representative simulation pathway. A genuine UTAR intake is unconfirmed.</p>
+            <label for="m3-scope">Estimate for</label><select id="m3-scope" name="scope"><option value="courses">Selected courses</option><option value="trimester">One modelled trimester</option><option value="programme">Full modelled programme</option></select>
+            <div data-m3-term-control><label for="m3-term">Modelled trimester</label><select id="m3-term" name="term"><option value="">Unspecified (course tuition only)</option></select></div>
+            <fieldset data-m3-course-control><legend>Choose courses</legend><div class="m3-course-list" data-m3-course-list></div></fieldset>
+            <details class="m3-details" data-m3-elective-control hidden><summary>Elective pathway choices</summary><div data-m3-electives></div></details>
+            <details class="m3-details"><summary>Transfers, exemptions and optional charges</summary>
+              <p>Adjustments are hypothetically approved for this simulation. A course exemption requires an eligible replacement and does not itself grant a fee discount. Adjust only courses included in your estimate.</p>
+              <label class="m3-check"><input type="checkbox" name="includePeriodCharges">Include modelled period charges</label>
+              <label class="m3-check"><input type="checkbox" name="includeDeposit">Include refundable deposit</label>
+              <label class="m3-check" data-m3-tax-control hidden><input type="checkbox" name="includeTax">Include the international synthetic tax assumption</label>
+              <div data-m3-adjustments></div>
+            </details>
+            <button class="m3-button" type="submit">Calculate gross estimate</button>
+            <div data-m3-selection-result class="m3-result" role="status" aria-live="polite" hidden></div>
+          </form>
+          <div>
+            <h3>Your representative study plan</h3>
+            <div data-m3-plan></div>
+            <details class="m3-details"><summary>Pricing assumptions and model</summary><div data-m3-model></div></details>
+          </div>
+        </div>
+        <div data-m3-estimate-result class="m3-result" role="status" aria-live="polite" hidden></div>
+        <section class="m3-matching" aria-labelledby="m3-matching-title">
+          <p class="m3-eyebrow">Continue your estimate</p><h3 id="m3-matching-title">Explore a preliminary scholarship reduction</h3>
+          <p>Provide only the facts you know. Unknown inputs remain missing. Award conditions and dates below are fictional.</p>
+          <div class="m3-workspace">
+            <form data-m3-match-form>
+              <label for="m3-qualification">Qualification (optional)</label><select id="m3-qualification" name="qualification"><option value="">Unknown</option><option>STPM</option><option>A-Level</option><option>UEC</option><option>Foundation</option><option>Matriculation</option><option>Diploma</option></select>
+              <div data-m3-grade-control hidden><label for="m3-grade-count">Grade A count (optional)</label><input id="m3-grade-count" type="number" name="gradeACount" min="0" max="20" step="1"></div>
+              <div data-m3-cgpa-control hidden><label for="m3-cgpa">CGPA (optional)</label><input id="m3-cgpa" type="number" name="cgpa" min="0" max="4" step="0.0001"></div>
+              <label for="m3-sim-intake">Cohort for scholarship matching (optional)</label><select id="m3-sim-intake" name="intakeId"><option value="">Unknown</option><option value="simulation-cohort">Synthetic cohort — not a UTAR intake</option></select>
+              <label for="m3-admitted">Hypothetical admission status (optional)</label><select id="m3-admitted" name="admitted"><option value="">Unknown</option><option value="true">Admitted in this scenario</option><option value="false">Not admitted in this scenario</option></select>
+              <label for="m3-application-date">Application date in this scenario (optional)</label><input id="m3-application-date" name="applicationDate" type="date">
+              <button class="m3-outline-button" type="submit">Check preliminary matches</button>
+              <fieldset><legend>Awards for your integrated estimate</legend><p>Leave awards unselected for the backend's best calculable single award. Multiple selections require explicit stacking permission.</p><div data-m3-award-choices></div></fieldset>
+              <button class="m3-button" type="button" data-m3-integrate>Calculate integrated net cost</button>
+              <p>A gross estimate is required first. Term-based benefits also require a modelled trimester for a custom course estimate.</p>
+            </form>
+            <div><h3>Fictional scholarship catalogue</h3><div data-m3-catalogue></div></div>
+          </div>
+          <div data-m3-match-result class="m3-result" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="scholarships" class="m3-section m3-support" aria-labelledby="m3-scholarship-title">
+      <div class="m3-support-copy"><p class="m3-eyebrow">Explore your possibilities</p><h2 id="m3-scholarship-title">Support for<br>your next chapter.</h2><p>Scholarship conditions can include qualifications, programme, intake and application dates. A preliminary match helps you explore options; UTAR or the sponsor makes the final award decision.</p></div>
+      <div class="m3-support-options">
+        <details class="m3-details" open><summary>Scholarship information <span aria-hidden="true">↗</span></summary><div class="m3-detail-body"><p>Check whether an approved scholarship catalogue is currently available.</p><button class="m3-outline-button" data-m3-check="scholarships" type="button">Check scholarship availability</button><div class="m3-result" data-m3-result="scholarships" role="status" aria-live="polite" aria-atomic="true" hidden></div></div></details>
+        <details class="m3-details"><summary>Preliminary eligibility matching</summary><p><a href="#financial-tools">Open the simulation tools</a>. The matching tool will ask for relevant qualifications and explain which conditions are satisfied or missing. Explore the fictional catalogue and qualification matcher in the academic simulation tools above.</p></details>
+        <details class="m3-details"><summary>Your estimate after scholarship support</summary><p><a href="#financial-tools">Open the integrated estimate tool</a>. The academic simulation tool shows itemized gross fees, a permitted scholarship reduction and the resulting estimated balance. Coverage and stacking restrictions determine which reductions may be applied.</p></details>
+      </div>
+    </section>
+    <section id="financial-assistance" class="m3-section m3-aid" aria-labelledby="m3-aid-title"><div><p class="m3-eyebrow">More ways to plan ahead</p><h2 id="m3-aid-title">Financial assistance</h2><p>Explore the availability of approved funding guidance. Loans, grants and withdrawals have their own terms and application processes.</p></div><div><button class="m3-outline-button" data-m3-check="financial-assistance" type="button">Check assistance information <span aria-hidden="true">→</span></button><div class="m3-result" data-m3-result="financial-assistance" role="status" aria-live="polite" aria-atomic="true" hidden></div></div></section>
+    <section id="sources" class="m3-section m3-sources" aria-labelledby="m3-source-title"><div class="m3-source-symbol" aria-hidden="true">↗</div><div><p class="m3-eyebrow">Know the source</p><h2 id="m3-source-title">Clarity you can check.</h2><p>Material official fee and scholarship answers should show their supporting source and actual last-checked date. Approved financial records are required before an official amount can be displayed.</p><details class="m3-details"><summary>About sources, dates and estimates</summary><p>Collection dates describe when a reference was captured. A last-checked date describes an actual verification. Missing dates are shown as unavailable.</p><p>Academic simulation requires your explicit choice and carries a synthetic label. Supporting references do not establish that a modelled rate is an official UTAR fee.</p></details></div></section>
+    <noscript><p class="m3-noscript">Enable JavaScript to check current information availability. The page sections remain accessible through the navigation.</p></noscript>
+  </main>
+  <footer class="m3-footer"><span>UTAR Our Choices <span aria-hidden="true">·</span> Module 3</span><span>Academic prototype. Confirm financial information with UTAR.</span></footer>
+  <div data-m3-chat-host hidden></div>
+</body>
+</html>
