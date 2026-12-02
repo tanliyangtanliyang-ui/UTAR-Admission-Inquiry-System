@@ -1,0 +1,30 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - out_of_scope
+  - search_program
+  - view_program_details
+  - compare_programs
+  - ask_admission_requirements
+  - ask_fees_scholarships
+  - ask_campus_facilities
+  - ask_application_status_support
+
+entities:
+  - faculty
+  - program_name
+  - study_level
+
+responses:
+  utter_greet:
+    - text: "Hello! I am the UTAR Admission Assistant."
+  utter_goodbye:
+    - text: "Thank you for chatting! Feel free to return anytime."
+  utter_out_of_scope:
+    - text: "I'm UniChat, your UTAR Admission Assistant. I can only help with UTAR programmes, programme comparisons, entry requirements, fees/scholarships, campus facilities, and application support."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
