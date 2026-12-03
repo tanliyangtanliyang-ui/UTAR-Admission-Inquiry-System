@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admission Status Tracking &amp; Contact Support</title>
+  <meta name="description" content="Check your admission application status in real time, find your faculty's admissions contact, and chat live with an admissions officer.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="ground" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="/"><span class="brand-mark">U</span>Admission Status &amp; Contact Support</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#" data-open-chat="status">Track Status</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-open-chat="contact">Faculty Contacts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-open-chat="live">Live Support</a></li>
+          <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-ghost btn-sm px-3" href="officer.html">Officer Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-enter>
+            <div><span class="eyebrow"><span class="pulse-dot"></span>Admission support, online around the clock</span></div>
+            <h1>Know where your application stands, <span class="grad-text">right now.</span></h1>
+            <p class="lead">Enter your reference number and registered email to see your live admission status. Find the right
+              faculty office in seconds, or hand your question to an admissions officer without repeating yourself.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-primary btn-lg" data-open-chat="status">Check my status</button>
+              <button class="btn btn-ghost btn-lg" data-open-chat="contact">Find a faculty contact</button>
+            </div>
+            <div class="hero-facts">
+              <div><div class="n">5</div><div class="l">Status stages tracked</div></div>
+              <div><div class="n">11</div><div class="l">Faculty &amp; admissions offices</div></div>
+              <div><div class="n">24/7</div><div class="l">Self-service status checks</div></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="stage" data-enter>
+              <div class="app-frame">
+                <div class="frame-bar">
+                  <div class="who"><span class="orb"></span><div><div class="t">Admission Assistant</div><div class="s">Online</div></div></div>
+                  <span class="ref">session · C-2611-0154</span>
+                </div>
+                <div class="frame-body" aria-hidden="true">
+                  <div class="msg msg-user"><div class="bubble">Check my application status</div></div>
+                  <div class="msg msg-bot"><div class="bubble">Sure. Verifying ADM-202701-3281 with your registered email…</div></div>
+                  <div class="msg msg-card">
+                    <div class="bubble">
+                      <div class="d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                          <div class="card-title-sm">Bachelor of Computer Science (Honours)</div>
+                          <div class="mono small" style="color:var(--dim)">ADM-202701-3281 · January 2027 intake</div>
+                        </div>
+                        <span class="status-badge s-Under-Review">Under Review</span>
+                      </div>
+                      <div class="fill-bar"><span></span></div>
+                      <div class="d-flex justify-content-between mono" style="font-size:.68rem;color:var(--dim)"><span>Submitted</span><span style="color:var(--cyan-2)">Under review</span><span>Decision</span></div>
+                      <div class="remarks mb-0 mt-3">Checking SPM results for direct entry.</div>
+                    </div>
+                  </div>
+                  <div class="msg msg-system"><div class="bubble">Last updated 27 Nov 2026, 9:54 am</div></div>
+                </div>
+              </div>
+              <div class="chip chip-mail" aria-hidden="true">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <div>Email sent<small>Status changed to Under Review</small></div>
+              </div>
+              <div class="chip chip-officer" aria-hidden="true">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                <div>Officer joined the chat<small>FICT admissions</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="kicker">What you can do</div>
+        <h2>Four tools in one admission assistant</h2>
+        <p class="sub">Track your status, reach a person, get emailed updates and find the right contact. No portal login, no waiting on email replies.</p>
+
+        <div class="row g-4 mt-4">
+          <div class="col-lg-7">
+            <article class="tile">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+              <h3>Real-time status tracking</h3>
+              <p>Your reference number plus your registered email unlock your record. You see the current stage, the officer's remarks and every change since you applied.</p>
+              <div class="vis vis-steps" aria-hidden="true">
+                <div class="st"><b>01</b><span>Submitted</span></div>
+                <div class="st"><b>02</b><span>Under Review</span></div>
+                <div class="st"><b>03</b><span>Documents</span></div>
+                <div class="st"><b>04</b><span>Approved</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-5">
+            <article class="tile">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <h3>Live chat with an officer</h3>
+              <p>When the assistant can't answer, an admissions officer from your faculty takes over, with your chat history already in front of them.</p>
+              <div class="vis vis-chat" aria-hidden="true">
+                <div class="b me">Can I defer my intake to June?</div>
+                <div class="b sys">Chong Wei Ming joined · FICT</div>
+                <div class="b off">Hi Lau, I can see your record. Let me check the deferment rules.</div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-5">
+            <article class="tile">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+              <h3>Automatic email updates</h3>
+              <p>The moment an officer changes your status, an email goes to your registered address with the new status and remarks.</p>
+              <div class="vis vis-mail" aria-hidden="true">
+                <div class="row1"><span>DACE Admissions</span><span>just now</span></div>
+                <div class="subj">[Admission Update] ADM-202701-3281: Status changed to Approved</div>
+                <span class="sent">delivery_status: Sent</span>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-7">
+            <article class="tile">
+              <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+              <h3>Faculty contact finder</h3>
+              <p>Type a faculty, a code or just the programme you want. The assistant returns that office's email and hours, or the general admissions office if nothing matches.</p>
+              <div class="vis" aria-hidden="true">
+                <div class="vis-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--dim)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="typed">computer science</span></div>
+                <div class="vis-result">
+                  <span class="code">FICT</span>
+                  <div class="meta"><b>Faculty of Information and Communication Technology</b>Kampar Campus · Mon to Fri, 8:30 AM to 5:30 PM</div>
+                </div>
+                <div class="fac-chips"><span>FICT</span><span>LKC FES</span><span>FEGT</span><span>FSc</span><span>FAS</span><span>MK FMHS</span><span>THP FBF</span><span>FAM</span><span>FCI</span><span>DACE</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="kicker">How it works</div>
+        <h2>From your question to the right answer</h2>
+        <p class="sub">Every message is routed by intent, verified against the admission database and answered by the assistant or handed to a person.</p>
+
+        <div class="pipeline">
+          <div class="node"><div class="k">01 · INPUT</div><h3>Your enquiry</h3><p>A question, a reference number or a quick action</p></div>
+          <div class="node"><div class="k">02 · ROUTE</div><h3>Intent routing</h3><p>Status, contact, FAQ or live support</p></div>
+          <div class="node"><div class="k">03 · VERIFY</div><h3>Two-factor check</h3><p>Reference number and registered email must match</p></div>
+          <div class="node"><div class="k">04 · DATA</div><h3>Admission database</h3><p>Applications, history, faculties and chats</p></div>
+        </div>
+        <div class="lanes">
+          <div class="lane"><span class="tag tag-cyan">status</span><h3>Your status card</h3><p>Current stage, remarks and the full progress timeline.</p></div>
+          <div class="lane"><span class="tag tag-gold">escalate</span><h3>Live officer chat</h3><p>A ticket is opened, your history is transferred and an officer is assigned.</p></div>
+          <div class="lane"><span class="tag tag-green">notify</span><h3>Email alert</h3><p>Sent after the change is saved, with every attempt logged.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Security ===== -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <div class="kicker">Privacy by design</div>
+            <h2>Only you can see your application</h2>
+            <p class="sub">Your record is never shown to anyone who can't prove it's theirs.</p>
+            <ul class="checks">
+              <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Two details must match</b>Reference number and registered email, checked together.</div></li>
+              <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>No hints for guessers</b>A wrong email and an unknown reference get the same reply, and repeated failures are blocked.</div></li>
+              <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Signed live-chat sessions</b>Each chat has its own signed token, so nobody else can join your conversation.</div></li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <div class="code-panel" aria-label="Parameterised status query">
+              <div class="bar"><i></i><i></i><i></i><span class="ms-2">verify.js · parameterised query</span></div>
+<pre><span class="kw">SELECT</span> a.reference_number, a.application_status,
+       a.remarks, a.last_updated, f.faculty_name
+  <span class="kw">FROM</span> applications a
+  <span class="kw">JOIN</span> applicants p <span class="kw">ON</span> a.applicant_id = p.applicant_id
+  <span class="kw">JOIN</span> faculties  f <span class="kw">ON</span> a.faculty_id   = f.faculty_id
+ <span class="kw">WHERE</span> a.reference_number = <span class="ph">?</span>
+   <span class="kw">AND</span> p.email            = <span class="ph">?</span>;
+
+<span class="cm">-- user input is bound to ?, never joined into the SQL text</span>
+<span class="fn">pool.execute</span>(sql, [ref, email]);</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Close ===== -->
+    <section class="section pt-0">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Check your application in under a minute</h2>
+          <p>Have your reference number (ADM-YYYYMM-XXXX) and registered email ready.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center">
+            <button class="btn btn-primary btn-lg" data-open-chat="status">Check my status</button>
+            <button class="btn btn-ghost btn-lg" data-open-chat="live">Talk to an officer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center"><span class="brand-mark">U</span><span>Admission Status &amp; Contact Support · prototype with synthetic applicant records</span></div>
+      <div class="d-flex gap-4">
+        <a href="#" data-open-chat="status">Track status</a>
+        <a href="#" data-open-chat="contact">Faculty contacts</a>
+        <a href="officer.html">Officer login</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Chat widget ===== -->
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open admission assistant" aria-controls="chatPanel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+
+  <section class="chat-panel" id="chatPanel" hidden aria-label="Admission assistant">
+    <div class="chat-head">
+      <span class="orb"></span>
+      <div>
+        <div class="title">Admission Assistant</div>
+        <div class="sub">Online · status &amp; contact support</div>
+      </div>
+      <button type="button" class="btn-close" id="chatClose" aria-label="Close"></button>
+    </div>
+    <div class="live-banner" id="liveBanner" hidden role="status"></div>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="quick-actions" id="quickActions">
+      <button class="btn btn-sm btn-outline-primary" data-action="status">Check status</button>
+      <button class="btn btn-sm btn-outline-primary" data-action="contact">Faculty contact</button>
+      <button class="btn btn-sm btn-outline-primary" data-action="live">Talk to an officer</button>
+      <button class="btn btn-sm btn-outline-secondary" data-action="help">Help</button>
+    </div>
+    <form class="chat-form" id="chatForm" autocomplete="off">
+      <input class="form-control" id="chatInput" maxlength="500" placeholder="Type your question…" aria-label="Message">
+      <button class="btn btn-primary px-3" type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/swirl-bg.js"></script>
+  <script>
+    // Hero background: site palette (deep cyan / blue on the page's near-black)
+    SwirlBackground(document.getElementById('heroBg'), {
+      color1: '#0e7490',
+      color2: '#1d4ed8',
+      color3: '#05080f',
+      contrast: 3.2,
+      lighting: 0.3,
+      swirl: 0.3,
+      speed: 0.6,
+      detail: 5,
+      pixelSize: 0,
+      opacity: 0.85,
+      maxDevicePixelRatio: 1.5,
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admissions Officer Dashboard | Admission Status &amp; Contact Support</title>
+  <meta name="theme-color" content="#05080f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="ground" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+  <nav class="navbar navbar-dark site-nav">
+    <div class="container-fluid dash-wrap">
+      <a class="navbar-brand d-flex align-items-center" href="/"><span class="brand-mark">U</span>Officer Console</a>
+      <div class="d-flex align-items-center gap-2" id="officerBar" hidden>
+        <span class="small" style="color:var(--muted)" id="officerName"></span>
+        <select class="form-select form-select-sm" id="availability" aria-label="Availability" style="width:auto">
+          <option>Online</option><option>Busy</option><option>Offline</option>
+        </select>
+        <button class="btn btn-sm btn-ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login -->
+  <main class="login-wrap" id="loginView">
+    <div class="glass login-card" data-enter>
+      <div class="kicker">Staff access</div>
+      <h1 class="mt-2 mb-2">Officer sign in</h1>
+      <p class="small" style="color:var(--muted)">Manage live chats, update application statuses and track email notifications.
+        Prototype login: an officer email plus the passcode in <code>.env</code> (default <code>officer123</code>).</p>
+      <form id="loginForm" class="mt-4">
+        <label class="form-label small fw-semibold" for="loginEmail">Officer email</label>
+        <input class="form-control mb-3" id="loginEmail" type="email" placeholder="chongweiming@utar.my" required>
+        <label class="form-label small fw-semibold" for="loginPass">Passcode</label>
+        <input class="form-control mb-4" id="loginPass" type="password" required>
+        <button class="btn btn-primary btn-lg w-100" type="submit">Sign in</button>
+        <div class="text-danger small mt-2" id="loginError" role="alert"></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Dashboard -->
+  <main class="container-fluid dash-wrap py-3" id="dashView" hidden>
+    <ul class="nav nav-tabs mb-3" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabQueue" type="button" role="tab">
+          Live chat queue <span class="badge text-bg-danger" id="pendingCount" hidden></span>
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabApps" type="button" role="tab" id="appsTabBtn">Applications</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabEmail" type="button" role="tab" id="emailTabBtn">Email notifications</button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Queue -->
+      <section class="tab-pane fade show active" id="tabQueue" role="tabpanel">
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="small text-muted" id="queueMeta"></div>
+              <div class="form-check form-switch small mb-0">
+                <input class="form-check-input" type="checkbox" id="showResolved">
+                <label class="form-check-label" for="showResolved">Show resolved</label>
+              </div>
+            </div>
+            <div class="list-group queue-list" id="queueList"></div>
+          </div>
+          <div class="col-lg-8">
+            <div class="card glass officer-chat">
+              <div class="card-header" id="chatHeader">
+                <div class="text-muted small">Select a request from the queue.</div>
+              </div>
+              <div class="chat-log" id="officerLog"></div>
+              <div class="card-footer">
+                <form class="d-flex gap-2" id="officerForm" autocomplete="off">
+                  <input class="form-control" id="officerInput" maxlength="2000" placeholder="Accept the request to reply" disabled aria-label="Reply">
+                  <button class="btn btn-primary" type="submit" id="officerSend" disabled>Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Applications -->
+      <section class="tab-pane fade" id="tabApps" role="tabpanel">
+        <form class="row g-2 mb-3" id="appSearch">
+          <div class="col-md-6"><input class="form-control" id="appQuery" placeholder="Search reference, name, email or programme" aria-label="Search applications"></div>
+          <div class="col-md-3">
+            <select class="form-select" id="appStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+          </div>
+          <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+        </form>
+        <div class="table-responsive glass panel-table">
+          <table class="table table-hover mb-0">
+            <thead><tr><th>Reference</th><th>Applicant</th><th>Programme</th><th>Faculty</th><th>Status</th><th>Last updated</th><th></th></tr></thead>
+            <tbody id="appRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Email log -->
+      <section class="tab-pane fade" id="tabEmail" role="tabpanel">
+        <div class="d-flex gap-2 mb-3 align-items-center">
+          <select class="form-select" id="emailStatus" style="width:auto" aria-label="Filter by delivery status">
+            <option value="">All delivery statuses</option><option>Queued</option><option>Sent</option><option>Delivered</option><option>Failed</option>
+          </select>
+          <span class="small text-muted">"Sent" = accepted by the mail server. "Delivered" needs a delivery receipt, which the prototype does not receive.</span>
+        </div>
+        <div class="table-responsive glass panel-table">
+          <table class="table table-hover mb-0">
+            <thead><tr><th>ID</th><th>Reference</th><th>Recipient</th><th>Subject</th><th>Status</th><th>Created</th><th>Sent</th><th></th></tr></thead>
+            <tbody id="emailRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Update status modal -->
+  <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="statusForm">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="statusModalTitle">Update application status</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="statusSummary" class="mb-3"></div>
+          <div class="row g-2">
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold" for="newStatus">New status</label>
+              <select class="form-select" id="newStatus" required></select>
+            </div>
+            <div class="col-md-7">
+              <label class="form-label small fw-semibold" for="newRemarks">Remarks (shown to applicant and in the email)</label>
+              <input class="form-control" id="newRemarks" maxlength="255">
+            </div>
+          </div>
+          <div class="mt-3" id="statusResult" role="status"></div>
+          <h3 class="h6 mt-4">Status history</h3>
+          <ul class="timeline" id="statusHistory"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary" id="statusSubmit">Save &amp; notify applicant</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/officer.js"></script>
+</body>
+</html>
