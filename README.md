@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Module 2: Admission Requirements & Application Procedure (UTAR)
 
 ## How the parts follow the planned tools (Assignment 1, section 6.0) and blocks (Assignment 2, Figure 2.1)
@@ -101,3 +102,7 @@ The `rasa/` files have NOT been trained or run yet. Train and test them before t
 - Step 2 (which portal link is for Malaysian vs international students) is marked *verify*: the Apply Now page shows
   the portals as icons, and the mapping was taken from their order and URLs (`admission` vs `iadmission`).
 - UTAR states no application closing date; the dates answer says so and shows the intake start dates instead.
+=======
+# UTAR-Admission-Inquiry-System
+UCCA2513 Mini Project — Integrated web-based admission inquiry system with five functional modules and a unified conversational web page.
+>>>>>>> 7bd28a91c5c53103ac31f518dc55a2210170b146
