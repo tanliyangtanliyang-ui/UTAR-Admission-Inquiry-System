@@ -1,0 +1,30 @@
+version: "2.0"
+rules:
+- rule: greet
+  steps: [{intent: greet}, {action: utter_greet}]
+- rule: reset
+  steps: [{intent: reset}, {action: action_reset_profile}]
+- rule: out of scope, refer to the office and log the question
+  steps: [{intent: out_of_scope}, {action: action_log_fallback}]
+- rule: low confidence, ask to rephrase once, then fall back
+  steps: [{intent: nlu_fallback}, {action: action_rephrase_or_fallback}]
+- rule: requirements
+  steps: [{intent: ask_requirements}, {action: requirements_form}, {active_loop: requirements_form}]
+- rule: submit requirements
+  condition: [{active_loop: requirements_form}]
+  steps: [{action: requirements_form}, {active_loop: null}, {action: action_check_requirements}]
+- rule: procedure
+  steps: [{intent: ask_procedure}, {action: procedure_form}, {active_loop: procedure_form}]
+- rule: submit procedure
+  condition: [{active_loop: procedure_form}]
+  steps: [{action: procedure_form}, {active_loop: null}, {action: action_application_steps}]
+- rule: dates
+  steps: [{intent: ask_dates}, {action: dates_form}, {active_loop: dates_form}]
+- rule: submit dates
+  condition: [{active_loop: dates_form}]
+  steps: [{action: dates_form}, {active_loop: null}, {action: action_important_dates}]
+- rule: documents
+  steps: [{intent: ask_documents}, {action: documents_form}, {active_loop: documents_form}]
+- rule: submit documents
+  condition: [{active_loop: documents_form}]
+  steps: [{action: documents_form}, {active_loop: null}, {action: action_document_checklist}]

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en" data-bs-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admissions staff · UTAR Admission Assistant</title>
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Cpath d='M16 8 5 13.5l11 5.5 11-5.5L16 8Zm-6.5 8.5v4.5c0 1.8 2.9 3.5 6.5 3.5s6.5-1.7 6.5-3.5v-4.5' fill='none' stroke='%230a0a0b' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="style.css?v=9" rel="stylesheet"></head>
+<body>
+<nav class="navbar navbar-dark site-nav py-2">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span>
+      <span>Admissions<span class="module-tag">UTAR Admission Inquiry System</span></span>
+    </a>
+    <a href="/" class="btn btn-sm btn-ghost"><i class="bi bi-arrow-left me-1"></i>Back to chat</a>
+  </div>
+</nav>
+<div class="container py-5 admin-wrap">
+  <div class="eyebrow">Staff only</div>
+  <h1 class="page-title">Unanswered questions &amp; rule base</h1>
+  <p class="text-muted mb-4">Review what the chatbot could not answer, and keep the admission records up to date.</p>
+  <div id="msg" class="alert alert-warning d-none"></div>
+
+  <h2 class="mt-2">Unanswered questions <span id="ucount" class="badge text-bg-secondary"></span></h2>
+  <p class="small text-muted">Questions the chatbot could not answer. Reply to the student, then press <b>Resolved</b>.</p>
+  <div class="table-shell"><table class="table table-sm">
+    <thead><tr><th>When</th><th>Question</th><th>Context</th><th>Reason</th><th></th></tr></thead>
+    <tbody id="unanswered"></tbody></table></div>
+
+  <h2 class="mt-5">Rule base</h2>
+  <p class="small text-muted">Rows in yellow are marked <em>verify</em> or were not checked in the last 180 days. After you compare a record with the current official page, press <b>Checked</b>.</p>
+  <div id="tables"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const headers = () => ({ "Content-Type": "application/json", "X-Admin-Token": sessionStorage.getItem("m2-admin") || "" });
+async function api(path, opts = {}) {
+  let r = await fetch(path, { ...opts, headers: headers() });
+  if (r.status === 401) { sessionStorage.setItem("m2-admin", prompt("Admin token") || ""); r = await fetch(path, { ...opts, headers: headers() }); }
+  if (!r.ok) { const m = $("msg"); m.textContent = "Request failed: " + r.status; m.classList.remove("d-none"); throw new Error(r.status); }
+  return r.json();
+}
+function button(text, cls, fn) { const b = el("button", "btn btn-sm " + cls, text); b.type = "button"; b.onclick = fn; return b; }
+
+async function loadUnanswered() {
+  const rows = await api("/api/unanswered"), tb = $("unanswered"); tb.replaceChildren();
+  $("ucount").textContent = rows.filter(r => !r.resolved).length + " open";
+  rows.forEach(r => {
+    const tr = el("tr", r.resolved ? "text-muted" : "");
+    [String(r.created_at || "").replace("T", " "), r.message, r.context || "", r.reason || ""].forEach(v => tr.appendChild(el("td", null, v)));
+    const td = el("td"); if (!r.resolved) td.appendChild(button("Resolved", "btn-outline-success",
+      async () => { await api(`/api/unanswered/${r.id}/resolve`, { method: "POST" }); loadUnanswered(); }));
+    tr.appendChild(td); tb.appendChild(tr);
+  });
+  if (!rows.length) { const tr = el("tr"); const td = el("td", "text-muted", "No questions logged yet."); td.colSpan = 5; tr.appendChild(td); tb.appendChild(tr); }
+}
+
+const SHOW = {
+  requirement: ["programme_id", "qualification_id", "citizenship", "label", "kind", "min_value", "grp", "conditional", "effective_from", "effective_to"],
+  application_step: ["programme_id", "pathway", "channel", "step_no", "description"],
+  key_date: ["programme_id", "label", "kind", "open_date", "close_date", "note"],
+  document: ["name", "programme_id", "scope_type", "scope_value"],
+};
+async function loadRecords() {
+  const data = await api("/api/admin/records"), box = $("tables"); box.replaceChildren();
+  Object.entries(SHOW).forEach(([table, cols]) => {
+    box.appendChild(el("h3", null, table.replace("_", " ") + " · " + data[table].length));
+    const wrap = el("div", "table-shell"), t = el("table", "table table-sm");
+    const hr = el("tr"); [...cols, "source", "last checked", ""].forEach(c => hr.appendChild(el("th", null, c)));
+    const th = el("thead"); th.appendChild(hr); t.appendChild(th);
+    const tb = el("tbody");
+    data[table].forEach(r => {
+      const tr = el("tr", r.verify || r.stale ? "table-warning" : "");
+      cols.forEach(c => {
+        if (table === "key_date" && (c === "open_date" || c === "close_date")) {
+          const td = el("td"), inp = el("input", "form-control form-control-sm"); inp.type = "date"; inp.value = r[c] || ""; inp.dataset.col = c;
+          td.appendChild(inp); tr.appendChild(td);
+        } else tr.appendChild(el("td", null, r[c] == null ? "" : r[c]));
+      });
+      const short = String(r.source_url || "").replace(/\/$/, "").split("/").pop() || r.source_url;
+      const s = el("td", "url"), a = el("a", null, short); a.href = r.source_url; a.title = r.source_url; a.target = "_blank"; a.rel = "noopener"; s.appendChild(a);
+      if (r.verify) { s.appendChild(document.createTextNode(" ")); s.appendChild(el("span", "badge text-bg-warning", "verify")); }
+      tr.appendChild(s); tr.appendChild(el("td", null, r.last_checked || "never"));
+      const act = el("td", "text-nowrap");
+      if (table === "key_date") act.appendChild(button("Save dates", "btn-outline-primary me-1", async () => {
+        const body = {}; tr.querySelectorAll("input[data-col]").forEach(i => body[i.dataset.col] = i.value || null);
+        await api(`/api/admin/key_date/${r.id}`, { method: "POST", body: JSON.stringify(body) }); loadRecords(); }));
+      act.appendChild(button("Checked", "btn-outline-success", async () => {
+        await api(`/api/admin/${table}/${r.id}/checked`, { method: "POST" }); loadRecords(); }));
+      tr.appendChild(act); tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
+  });
+}
+loadUnanswered(); loadRecords();
+</script>
+</body></html>

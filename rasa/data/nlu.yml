@@ -1,0 +1,277 @@
+version: "2.0"
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hai
+    - hey there
+    - good morning
+    - helo
+    - hi, I need some help
+    - assalamualaikum
+    - hello, anyone there?
+    - good evening
+
+- intent: reset
+  examples: |
+    - start over
+    - reset
+    - restart
+    - start again
+    - forget my details
+    - clear my answers
+    - mula semula
+    - let me start from the beginning
+
+- intent: ask_requirements
+  examples: |
+    - can I qualify for [Computer Science](programme)?
+    - am I eligible for [Software Engineering](programme) with [STPM](qualification)
+    - what are the entry requirements
+    - I have [UEC](qualification), can I apply to [Information Technology](programme)
+    - I am an [international](citizenship) student, do I meet the requirements
+    - boleh tak I apply with [STPM](qualification)
+    - what English score do I need for [CS](programme)
+    - do I qualify for a bachelor's degree in [Computer Science](programme) at UTAR?
+    - what are the requirements for [international](citizenship) students
+    - is my [STPM](qualification) enough to get into [Computer Science](programme)
+    - minimum requirement for [Information Systems](programme)
+    - can I get in with my [A-Level](qualification) result
+    - my diploma CGPA is 2.6, am I eligible
+    - is IELTS 5.0 enough for [IT](programme)
+    - do you accept MUET band 3.5
+    - which English tests are accepted
+    - what qualifications do you accept
+    - I'm [Malaysian](citizenship) with [STPM](qualification), can I study [Software Engineering](programme)?
+    - syarat kemasukan [Sains Komputer](programme)
+    - apa syarat untuk masuk UTAR
+    - layak tak saya masuk [Computer Science](programme)
+    - kelayakan masuk universiti
+    - can I apply with [A-Levels](qualification)
+    - I took [A level](qualification), am I eligible
+    - is the [IB](qualification) diploma accepted
+    - I have [UEC](qualification), can I enter [Computer Science](programme)?
+    - do I need MUET
+    - what is the entry requirement for [foreign](citizenship) students
+    - eligibility check please
+    - check my eligibility for [Foundation in Science](programme)
+    - can a [UEC](qualification) graduate apply
+    - am I qualified
+    - do I meet the minimum English requirement
+    - what grades do I need
+    - do I need Additional Mathematics for [Computer Science](programme)
+    - I only have a pass in SPM maths, can I still apply for [IT](programme)
+    - can I enter [Foundation in Science](programme) with [SPM](qualification)
+    - what do I need for [foundation](programme) after [SPM](qualification)
+    - is [matriculation](qualification) accepted for [Software Engineering](programme)
+    - I have a [diploma in computing](qualification), can I join year 2
+    - can I get into foundation for [Nursing](programme) with [SPM](qualification)
+    - what do I need for foundation for [Accounting](programme)
+    - I want to do foundation for [Architecture](programme)
+    - am I eligible for [Medicine](programme) with [O-Level](qualification)
+    - foundation for [Business](programme) after [SPM](qualification), can I enter
+    - can I study [Psychology](programme) after [SPM](qualification)
+    - syarat foundation untuk [Engineering](programme)
+    - do I qualify for foundation for [Mass Communication](programme)
+
+- intent: ask_procedure
+  examples: |
+    - how do I apply?
+    - what is the application procedure for [international](citizenship) students
+    - steps to apply to [Computer Science](programme)
+    - macam mana nak apply UTAR
+    - where do I submit my application
+    - how to apply to UTAR
+    - what is the application process
+    - can I apply online?
+    - where is the online application portal
+    - how do I register an account to apply
+    - what are the steps for [Malaysian](citizenship) applicants
+    - is there an offline application
+    - can I post my application form
+    - is there an application fee
+    - how do I apply as an [overseas](citizenship) student
+    - cara memohon ke UTAR
+    - bagaimana nak mohon
+    - prosedur permohonan
+    - walk me through the application
+    - what do I do after I get the offer
+    - do I need a student pass
+    - how to register for [Information Technology](programme)
+    - application steps please
+    - where can I apply for [Software Engineering](programme)
+    - what happens after I submit
+    - guide me to apply for a bachelor's degree
+    - how do I accept the offer
+    - what is the procedure for [foreign](citizenship) applicants
+    - how can I apply
+    - nak apply macam mana
+
+- intent: ask_dates
+  examples: |
+    - when is the closing date?
+    - what is the deadline for [Computer Science](programme)
+    - when is the next intake
+    - how many days left to apply
+    - bila tarikh tutup
+    - when does the application close
+    - what is the last day to apply to UTAR
+    - when does the January intake start
+    - is the application still open
+    - application deadline please
+    - when is the October intake
+    - is there a June intake
+    - tarikh tutup permohonan UTAR
+    - bila boleh mohon
+    - when do I need to apply by
+    - am I too late to apply
+    - when is the intake for [Foundation in Science](programme)
+    - important dates for [international](citizenship) students
+    - when does semester start
+    - how long do I have to apply
+    - deadline bila
+    - what is the due date
+    - when do applications open
+    - is UTAR still accepting applications
+    - key dates
+    - what is the deadline?
+    - when is the closing date for [Information Technology](programme)
+    - bila intake seterusnya
+    - the deadline for [Software Engineering](programme)
+    - has the application closed
+
+- intent: ask_documents
+  examples: |
+    - which documents do I need?
+    - what should I bring when I apply
+    - document checklist for [international](citizenship) students
+    - dokumen apa yang perlu
+    - do I need a passport copy
+    - what documents must I upload for [Computer Science](programme)
+    - list of documents for UTAR
+    - do I need my transcript
+    - do I need a copy of my MyKad
+    - do I need to send my English test result
+    - what papers do I need
+    - give me a checklist
+    - what do I need to prepare
+    - documents for [diploma](qualification) holders
+    - do I need the programme syllabus
+    - checklist for [Malaysian](citizenship) applicants with [STPM](qualification)
+    - dokumen yang diperlukan untuk UTAR
+    - senarai dokumen
+    - apa yang perlu disediakan
+    - do I need to certify my certificates
+    - required documents
+    - what do I upload
+    - which papers to bring for registration
+    - do [international](citizenship) students need a passport
+    - make me a document list
+    - do I need a health examination report
+    - supporting documents please
+    - what files should I attach
+    - documents needed
+    - perlu bawa apa
+
+- intent: out_of_scope
+  examples: |
+    - how much is the hostel
+    - where is the bus stop
+    - what food is in the canteen
+    - scholarship for [Computer Science](programme)
+    - what is the best pizza near campus?
+    - is there wifi in the library
+    - how much is the tuition fee per semester
+    - do you have a football club
+    - what is the weather like in Kampar
+    - can you help me with my homework
+    - where can I park my car
+    - is there accommodation for first-year students
+    - tell me a joke
+    - who is the vice-chancellor
+    - biasiswa untuk pelajar
+    - what is the ranking of UTAR
+    - how do I get to campus from the airport
+    - what clubs can I join
+    - can I work part-time while studying
+    - what is the fee structure
+
+- lookup: citizenship
+  examples: |
+    - malaysian
+    - international
+    - foreign
+    - foreigner
+    - overseas
+    - local
+    - warganegara
+    - antarabangsa
+
+- lookup: qualification
+  examples: |
+    - STPM
+    - stpm
+    - A-Level
+    - A-Levels
+    - A level
+    - UEC
+    - SPM
+    - O-Level
+    - IGCSE
+    - matriculation
+    - foundation
+    - diploma
+    - diploma in computing
+    - IB
+
+- lookup: programme
+  examples: |
+    - Computer Science
+    - Software Engineering
+    - Information Technology
+    - Information Systems
+    - Foundation in Science
+    - CS
+    - IT
+    - SE
+    - Accounting
+    - Finance
+    - Business
+    - Marketing
+    - Economics
+    - Engineering
+    - Nursing
+    - Medicine
+    - MBBS
+    - Psychology
+    - Architecture
+    - Quantity Surveying
+    - Biotechnology
+    - Communication
+    - Journalism
+    - Game Design
+    - Early Childhood Education
+    - Chinese Studies
+    - TESL
+
+- synonym: Computer Science
+  examples: |
+    - CS
+    - comp sci
+    - compsci
+    - Sains Komputer
+- synonym: Information Technology
+  examples: |
+    - IT
+    - BIT
+- synonym: international
+  examples: |
+    - foreign
+    - foreigner
+    - overseas
+    - antarabangsa
+- synonym: malaysian
+  examples: |
+    - local
+    - warganegara
