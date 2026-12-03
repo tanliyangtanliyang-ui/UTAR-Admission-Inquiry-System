@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Module 5: Admission Status Tracking & Contact Support
 
 UCCA2513 Mini Project · AI Chatbot for University Admission Inquiry System
@@ -122,3 +123,7 @@ Socket.io events: `applicant:join`, `officer:join`, `officer:watch`, `chat:messa
   (accepted by the SMTP server) or *Failed*.
 - The failed-attempt limiter and email preview links are kept in memory and reset when the server restarts.
 - All applicant data is synthetic (PDPA-safe); results don't represent real UTAR admission decisions.
+=======
+# UTAR-Admission-Inquiry-System
+UCCA2513 Mini Project — Integrated web-based admission inquiry system with five functional modules and a unified conversational web page.
+>>>>>>> 7bd28a91c5c53103ac31f518dc55a2210170b146
