@@ -1,0 +1,1460 @@
+{
+  "types": [
+    "object"
+  ],
+  "required": [
+    "schemaVersion",
+    "classification",
+    "phase6B2ApprovalRequired",
+    "officialCalculationsEnabled",
+    "programmeIdentities",
+    "offerings",
+    "legacyProgrammeMapping",
+    "feeRecordScopeLinks",
+    "curriculumSummaries",
+    "feeScopeHolds",
+    "fundingRules",
+    "sources"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "types": [
+        "number"
+      ]
+    },
+    "classification": {
+      "types": [
+        "string"
+      ]
+    },
+    "phase6B2ApprovalRequired": {
+      "types": [
+        "boolean"
+      ],
+      "booleanValues": [
+        true
+      ]
+    },
+    "officialCalculationsEnabled": {
+      "types": [
+        "boolean"
+      ],
+      "booleanValues": [
+        false
+      ]
+    },
+    "programmeIdentities": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "programmeIdentityId",
+          "canonicalNameProposal",
+          "qualificationLevel",
+          "legacyProgrammeKeys",
+          "offeringIds"
+        ],
+        "properties": {
+          "programmeIdentityId": {
+            "types": [
+              "string"
+            ]
+          },
+          "canonicalNameProposal": {
+            "types": [
+              "string"
+            ]
+          },
+          "qualificationLevel": {
+            "types": [
+              "string"
+            ]
+          },
+          "identityGrouping": {
+            "types": [
+              "string"
+            ]
+          },
+          "legacyProgrammeKeys": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "offeringIds": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "offerings": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "offeringId",
+          "programmeIdentityId",
+          "referenceProgrammeId",
+          "displayLabel",
+          "qualificationLevel",
+          "postgraduateRoute",
+          "campus",
+          "deliveryVariant",
+          "studyModesObserved",
+          "advertisedIntakePattern",
+          "intakeStatus",
+          "admissionConfirmed",
+          "necFields",
+          "offeringStatus",
+          "responsibleUnit",
+          "currentAccreditation",
+          "academicCapabilities",
+          "operationalPaths",
+          "simulationMapping"
+        ],
+        "properties": {
+          "offeringId": {
+            "types": [
+              "string"
+            ]
+          },
+          "programmeIdentityId": {
+            "types": [
+              "string"
+            ]
+          },
+          "referenceProgrammeId": {
+            "types": [
+              "string"
+            ]
+          },
+          "displayLabel": {
+            "types": [
+              "string"
+            ]
+          },
+          "qualificationLevel": {
+            "types": [
+              "string"
+            ]
+          },
+          "postgraduateRoute": {
+            "types": [
+              "null",
+              "string"
+            ]
+          },
+          "campus": {
+            "types": [
+              "string"
+            ]
+          },
+          "deliveryVariant": {
+            "types": [
+              "string"
+            ]
+          },
+          "studyModesObserved": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "advertisedIntakePattern": {
+            "types": [
+              "string",
+              "null"
+            ]
+          },
+          "intakeStatus": {
+            "types": [
+              "string"
+            ]
+          },
+          "admissionConfirmed": {
+            "types": [
+              "boolean"
+            ],
+            "booleanValues": [
+              false
+            ]
+          },
+          "necFields": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "offeringStatus": {
+            "types": [
+              "string"
+            ]
+          },
+          "responsibleUnit": {
+            "types": [
+              "string"
+            ]
+          },
+          "currentAccreditation": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "required": [
+                "row",
+                "sourceUrl",
+                "state",
+                "qualification",
+                "creditsPrinted",
+                "nec",
+                "periodPrinted",
+                "references"
+              ],
+              "properties": {
+                "row": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "sourceUrl": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "state": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "qualification": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "creditsPrinted": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "nec": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "periodPrinted": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "references": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "academicCapabilities": {
+            "types": [
+              "object"
+            ],
+            "required": [
+              "programmeReference",
+              "indicativeFeeReference",
+              "scholarshipInformation",
+              "fundingRouteInformation",
+              "programmeTotalBudget",
+              "optionalTaxSimulation",
+              "depositAndCashSeparation",
+              "courseTuition",
+              "periodTuition",
+              "fullProgrammeSimulation",
+              "electiveChoiceSimulation",
+              "transferSimulation",
+              "replacementExemptionSimulation",
+              "retakeSimulation",
+              "officialScholarshipEligibility",
+              "fictionalScholarshipSimulation",
+              "officialScholarshipReduction",
+              "scholarshipScenarioComparison",
+              "modelledCostTimeline",
+              "officialPaymentSchedule",
+              "refundAndDepositReturn",
+              "academicFeasibility",
+              "extendedStudyCosts"
+            ],
+            "properties": {
+              "programmeReference": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "indicativeFeeReference": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "scholarshipInformation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "fundingRouteInformation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "programmeTotalBudget": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "optionalTaxSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "depositAndCashSeparation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "courseTuition": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "periodTuition": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "fullProgrammeSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "electiveChoiceSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "transferSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "replacementExemptionSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "retakeSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "officialScholarshipEligibility": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "fictionalScholarshipSimulation": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "officialScholarshipReduction": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "scholarshipScenarioComparison": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "modelledCostTimeline": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "officialPaymentSchedule": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "refundAndDepositReturn": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "academicFeasibility": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              },
+              "extendedStudyCosts": {
+                "types": [
+                  "object"
+                ],
+                "required": [
+                  "assessmentStatus",
+                  "activationAuthorized"
+                ],
+                "properties": {
+                  "assessmentStatus": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "activationAuthorized": {
+                    "types": [
+                      "boolean"
+                    ],
+                    "booleanValues": [
+                      false
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "operationalPaths": {
+            "types": [
+              "object"
+            ],
+            "required": [
+              "programmeBudget",
+              "courseSimulation",
+              "researchPlanning"
+            ],
+            "properties": {
+              "programmeBudget": {
+                "types": [
+                  "string"
+                ]
+              },
+              "courseSimulation": {
+                "types": [
+                  "string"
+                ]
+              },
+              "researchPlanning": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "simulationMapping": {
+            "types": [
+              "null",
+              "object"
+            ],
+            "required": [
+              "programmeId",
+              "variantId",
+              "modelVersion"
+            ],
+            "properties": {
+              "programmeId": {
+                "types": [
+                  "string"
+                ]
+              },
+              "variantId": {
+                "types": [
+                  "string"
+                ]
+              },
+              "modelVersion": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "legacyProgrammeMapping": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "legacyProgrammeKey",
+          "legacyRecordId",
+          "legacyVersionId",
+          "programmeIdentityId",
+          "defaultOfferingId",
+          "referenceProgrammeId",
+          "simulationMapping"
+        ],
+        "properties": {
+          "legacyProgrammeKey": {
+            "types": [
+              "string"
+            ]
+          },
+          "legacyRecordId": {
+            "types": [
+              "string"
+            ]
+          },
+          "legacyVersionId": {
+            "types": [
+              "string"
+            ]
+          },
+          "programmeIdentityId": {
+            "types": [
+              "string"
+            ]
+          },
+          "defaultOfferingId": {
+            "types": [
+              "string"
+            ]
+          },
+          "referenceProgrammeId": {
+            "types": [
+              "string"
+            ]
+          },
+          "simulationMapping": {
+            "types": [
+              "null",
+              "object"
+            ],
+            "required": [
+              "programmeId",
+              "variantId",
+              "modelVersion",
+              "enabled"
+            ],
+            "properties": {
+              "programmeId": {
+                "types": [
+                  "string"
+                ]
+              },
+              "variantId": {
+                "types": [
+                  "string"
+                ]
+              },
+              "modelVersion": {
+                "types": [
+                  "string"
+                ]
+              },
+              "enabled": {
+                "types": [
+                  "boolean"
+                ],
+                "booleanValues": [
+                  true
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "feeRecordScopeLinks": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "recordId",
+          "offeringIds",
+          "scopeState",
+          "amountKind",
+          "tuitionAmount",
+          "otherChargesAmount",
+          "depositAmountIncluded",
+          "taxAmount",
+          "sourceObservationIds"
+        ],
+        "properties": {
+          "recordId": {
+            "types": [
+              "string"
+            ]
+          },
+          "legacyScopes": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "required": [
+                "programmeKey",
+                "studentCategory",
+                "studyVariant",
+                "intakeStatus",
+                "intakeId"
+              ],
+              "properties": {
+                "programmeKey": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "studentCategory": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "studyVariant": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "intakeStatus": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "intakeId": {
+                  "types": [
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "offeringIds": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "scopeState": {
+            "types": [
+              "string"
+            ]
+          },
+          "amountKind": {
+            "types": [
+              "string"
+            ]
+          },
+          "tuitionAmount": {
+            "types": [
+              "null"
+            ]
+          },
+          "otherChargesAmount": {
+            "types": [
+              "null"
+            ]
+          },
+          "depositAmountIncluded": {
+            "types": [
+              "null"
+            ]
+          },
+          "taxAmount": {
+            "types": [
+              "null"
+            ]
+          },
+          "sourceObservationIds": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "feeEffectivePeriod": {
+            "types": [
+              "string"
+            ]
+          },
+          "studyMode": {
+            "types": [
+              "string"
+            ]
+          },
+          "applicantCategory": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "curriculumSummaries": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "offeringId",
+          "classification",
+          "currentApplicableVersionId",
+          "completeApplicableCurriculumVerified",
+          "partialVersionCount",
+          "sourceIds",
+          "missingEvidence",
+          "detailedCalculationAuthorized",
+          "rawBodiesLoaded"
+        ],
+        "properties": {
+          "offeringId": {
+            "types": [
+              "string"
+            ]
+          },
+          "classification": {
+            "types": [
+              "string"
+            ]
+          },
+          "currentApplicableVersionId": {
+            "types": [
+              "null"
+            ]
+          },
+          "completeApplicableCurriculumVerified": {
+            "types": [
+              "boolean"
+            ],
+            "booleanValues": [
+              false
+            ]
+          },
+          "partialVersionCount": {
+            "types": [
+              "number"
+            ]
+          },
+          "sourceIds": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "missingEvidence": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "detailedCalculationAuthorized": {
+            "types": [
+              "boolean"
+            ],
+            "booleanValues": [
+              false
+            ]
+          },
+          "rawBodiesLoaded": {
+            "types": [
+              "boolean"
+            ],
+            "booleanValues": [
+              false
+            ]
+          }
+        }
+      }
+    },
+    "feeScopeHolds": {
+      "types": [
+        "array"
+      ],
+      "items": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "observationId",
+          "reason",
+          "disposition"
+        ],
+        "properties": {
+          "observationId": {
+            "types": [
+              "string"
+            ]
+          },
+          "offeringIds": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "reason": {
+            "types": [
+              "string"
+            ]
+          },
+          "disposition": {
+            "types": [
+              "string"
+            ]
+          },
+          "offeringId": {
+            "types": [
+              "string"
+            ]
+          },
+          "evidence": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "required": [
+                "sourceUrl",
+                "locator",
+                "sourceSHA256",
+                "retrievedAt",
+                "publicationDate"
+              ],
+              "properties": {
+                "sourceUrl": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "locator": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "sourceSHA256": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "retrievedAt": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "publicationDate": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fundingRules": {
+      "types": [
+        "object"
+      ],
+      "required": [
+        "eligibilityDetermination",
+        "programmeCategoryEligibilityFilteringApplied",
+        "currentOpenInferred",
+        "loansAndSavingsReduceLiability",
+        "heldPrivateVersionIds"
+      ],
+      "properties": {
+        "eligibilityDetermination": {
+          "types": [
+            "string"
+          ]
+        },
+        "programmeCategoryEligibilityFilteringApplied": {
+          "types": [
+            "boolean"
+          ],
+          "booleanValues": [
+            false
+          ]
+        },
+        "currentOpenInferred": {
+          "types": [
+            "boolean"
+          ],
+          "booleanValues": [
+            false
+          ]
+        },
+        "loansAndSavingsReduceLiability": {
+          "types": [
+            "boolean"
+          ],
+          "booleanValues": [
+            false
+          ]
+        },
+        "heldPrivateVersionIds": {
+          "types": [
+            "array"
+          ],
+          "items": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "sources": {
+      "types": [
+        "object"
+      ],
+      "dictionaryValues": {
+        "types": [
+          "object"
+        ],
+        "required": [
+          "sourceId",
+          "url",
+          "title",
+          "collectedAt",
+          "checkedAt",
+          "reviewedAt",
+          "sourceSHA256",
+          "effectivePeriod"
+        ],
+        "properties": {
+          "sourceId": {
+            "types": [
+              "string"
+            ]
+          },
+          "url": {
+            "types": [
+              "string"
+            ]
+          },
+          "title": {
+            "types": [
+              "string"
+            ]
+          },
+          "collectedAt": {
+            "types": [
+              "string"
+            ]
+          },
+          "checkedAt": {
+            "types": [
+              "string"
+            ]
+          },
+          "reviewedAt": {
+            "types": [
+              "null"
+            ]
+          },
+          "sourceSHA256": {
+            "types": [
+              "string"
+            ]
+          },
+          "effectivePeriod": {
+            "types": [
+              "string"
+            ]
+          },
+          "publicationDate": {
+            "types": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

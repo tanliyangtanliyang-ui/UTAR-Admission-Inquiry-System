@@ -1,74 +1,44 @@
 # Module 3 REST API
 
-Run `npm.cmd start` from the Module 3 directory. The default base URL is
-`http://127.0.0.1:3000/api/module3`. Stop the development server with Ctrl+C.
-`npm.cmd run api:smoke` starts and closes its own temporary loopback listener.
+## Session-only study budget planning
 
-## Proposed five-member integration
+`POST /api/module3/reference/programme-budget` retains the undergraduate/foundation contract. `POST /api/module3/reference/postgraduate-budget` adds qualified postgraduate total-budget scenarios, version `postgraduate-total-budget-v1`. Both require explicit `mode: "academic_reference"`, exact `offeringId`, `studentCategory`, optional supported `studyMode`, integer `planningMonths` (1–240), and decimal-string `monthlyLivingExpenses`, `additionalExpenses`, `personalBudget`, `hypotheticalScholarship`, `hypotheticalLoan`. No fee override, inferred zero, query parameters or extra assumptions are accepted. Invalid input returns 400; missing/held references return structured unavailable with null totals; unexpected internal failures return sanitized 500.
 
-Start inside `module3/` with Node 26 (see `.node-version`), `npm.cmd ci`, then
-`npm.cmd run test:portable`. On Unix or GitHub Actions use `npm ci` and
-`npm run test:portable` from the same directory. The command needs no database,
-private documents or credentials. It runs financial, HTTP, mocked administration
-and portability tests plus static checks of the five SQL migrations. The portable
-finance runner supplies one fictional unpublished-record fixture to the original
-finance tests. `finance:evidence:test` uses the locally retained negative input.
+Available responses use `academic_budget_planning`, exact two-decimal monetary strings, one-decimal backend coverage, a capped presentation bar and separate shortfall/surplus. Hypothetical scholarship reduces cost up to the indicative programme fee; loans add funding. Official calculations, eligibility determination and detailed simulation authorization remain disabled. The frontend requires a complete review and explicit confirmation before POST; edits invalidate it. Personal assumptions and budget cards are not saved in passive history.
 
-The standalone default loads the local adapter when provisioned. `MODULE3_RUNTIME=simulation`
-disables database services. `MODULE3_RUNTIME=team` can use the separately provisioned
-loopback student-reader account in `.env.example`. Incomplete reader settings leave
-official information unavailable. The local Windows identity and verifier remain
-under `database/local` and belong to the standalone adapter.
+Postgraduate `financialStructure` distinguishes `coursework`, `mixed_mode`, `research_masters`, `doctoral` and labels `programme_total_budget` versus `research_total_budget`. Published duration is source-linked reference text. Annual/semester/milestone schedules, extension, thesis/examination, additional international charges, deposits and tax amounts are null, never zero. Planning months apply only to assumed living expenses. No total is apportioned into purported university instalments.
 
-- **Shared Express.** Import `createModule3Router` from `module3/src/app` and mount it at `/api/module3` before any host-wide JSON parser or catch-all. The router provides request limits, `/admin` and its own error responses. A Node host can also use `createFinancialService` from `module3/src/finance/service` with the same request fields and its own trusted published reader.
-- **Gateway.** Keep `npm start` as a loopback service and proxy `/api/module3` through the shared backend, retaining the original path and response. Prefer direct mounting if the team already shares Express. Prefer a gateway if runtimes or release schedules differ.
-- **Shared administrator identity.** After the host verifies its session or token, compose `createSharedAdministrator` from `module3/src/admin/auth` with `readVerifiedIdentity`, an exact issuer, a team namespace key and the repository's server-side actor lookup. Pass it as `admin.resolveAdministrator` with the restricted repository. The stable lookup key is `shared:<issuerKey>:<base64url(subject)>`. Module 3 roles come from its own active actor mapping. The host owns login and logout, and actor provisioning requires separate approval.
+`GET /api/module3/reference/planning-capabilities?mode=academic_reference[&offeringId=...]` returns 138 unique offering assessments or the selected offering, category/mode-specific qualified total-budget availability, held-scope reasons, route structures and the existing registry's detailed-simulation flag. It is separate from immutable research metadata. Unknown IDs return no offerings; official/simulation mode and unsupported query fields are rejected. All responses are `no-store`. Neither endpoint grants simulation consent or activates models.
 
-### Shared context proposal
+## Financial planning response additions
 
-| Context | Module 3 mapping |
-|---|---|
-| Programme, faculty and campus | Module 1 supplies stable `programmeKey`, `facultyKey` and `campusKey`. A server mapping for the selected programme and campus resolves to `programmeId: "utar-ise-kampar"` for the current Module 3 scope. The team's IDs remain to be agreed. |
-| Intake and category | Carry `intakeKey` and `studentCategory` with the selected offering. Map `malaysian` and `international` to Module 3's `Malaysian` and `international`. Keep unknown intake unknown. `simulation-cohort` is a synthetic identifier. |
-| Admission and qualifications | Module 2 can hand over admission state, qualification type and only the result fields relevant to preliminary matching. Map approved qualification keys to supported values such as STPM, A-Level or UEC. Forward only the API's accepted `facts` fields and preserve unknown values. |
-| Session and authentication | Use an opaque conversation ID for context. The backend validates authenticated identity separately. Keep administrator subjects, roles and credentials out of chatbot slots and student payloads. |
-| HTTP, money and mode | Use JSON, decimal strings for MYR and the documented HTTP error envelope with `error.code` and `error.message`. Handle `status: unavailable`, `reason` and `information: null` as an official outcome. Send `simulation` only after an explicit choice and keep outputs labelled. |
+Existing estimate requests and endpoints are unchanged. Simulation estimates add `financialIdentity` (programme, campus, category, scope/period and model version) and `timeline`. A timeline is available only for full-programme scope; its exact period amounts aggregate the same charge lines and scholarship allocations. It is explicitly not an official payment schedule. Unresolved award reductions, net liability and cash remain null in every period.
 
-### Proposed monorepo and database ownership
+Integrated results add `scholarships.comparisonScenarios`: the no-award baseline, single fictional awards and explicitly authorized fixture combinations. Amounts reuse the existing allocator; eligibility and benefit calculability are separate statuses. Original `comparisons` and selected award fields remain compatible. Providers add consent-gated comparison/award selection actions; displayed/restored financial cards never grant consent or restore executable controls. No official rules, publication state or model assumptions were changed.
 
-Keep `module1/` programme and faculty, `module2/` admissions and applications,
-`module3/` tuition and scholarships, `module4/` facilities and student life,
-and `module5/` application status and contact information. Proposed shared areas
-are `frontend/`, `chatbot/`, `shared/`, `database/`, `tests/`, `.github/` and a
-root README and ignore file. The initial proposal is a private repository with
-`main` stable, `develop` for integration, and `feature/module1` through
-`feature/module5` reviewed through pull requests and the relevant checks.
+## Current academic reference and conversation contract
 
-Start with separate schemas to keep migration names, tables, procedures,
-authorities and grants isolated. If the team agrees on common academic masters,
-map programme, faculty, campus, offering/intake and category keys through
-`shared/`; retain local foreign-key targets and separate administrator IDs.
-A common physical schema needs a reviewed migration order, collision inventory,
-foreign-key ownership, roles and independent-governance design before combining
-anything. Initialize from reviewed migrations and separately authorized seed data.
+Existing endpoints retain their official/simulation semantics. Use the credential-free academic launcher in README.md for the portable demonstration. Database operations require separate authorization.
 
-Request each teammate's current repository, layout, languages and versions,
-schema, API examples, identifiers, chatbot state, frontend ownership and
-authentication approach before choosing the final integration and branch model.
-At the GitHub handoff, review the proposed staging list and share the selected
-application files only. The workstation `.git` directory and tool snapshots stay local.
+Run `node scripts/serve-academic.js --port 3122` and open `/module3/fees?reference=academic`. This credential-free loopback runtime does not open MySQL. Six GET reference resources under `/api/module3/reference/` are `programmes`, `programme-fees`, `fee-groups`, `scholarships`, `financial-assistance` and `curriculum-summaries`. They require `mode=academic_reference` and accept the existing information selectors plus the academic offering selectors documented below. Grouped fee references remain unavailable; unsupported exact intakes return unavailable. The official routes never fall back to this projection.
 
-### Proposed shared Rasa wiring
+Available responses have `schemaVersion:1`, `classification:academic_reference_information`, typed `records` with public data, reference scope, source URLs/capture dates and limitations, and `independentHumanApproval:false`. No database publication is asserted. Funding records have no established programme/category eligibility filtering. An available response means retrievable information, not an open application or an eligible applicant. Current-opportunity ranking, safe presentation consolidation and claim-specific sources are the reference dialogue/UI layer; the 665-record projection preserves all 162 baseline fee records and 180 funding records.
 
-Use `module3_ask_tuition`, `module3_find_scholarship`, `module3_ask_funding` and
-`module3_confirm_simulation`. Reuse the team's programme, campus, intake,
-student category and qualification entities and slots. Keep financial mode,
-fee scope and course codes in `m3_mode`, `m3_fee_scope` and `m3_course_codes`.
-Route after programme or admission selection to `action_module3_estimate_fees`,
-`action_module3_match_scholarships` or `action_module3_read_financial_information`,
-calling the student API. Ask for a missing selection once and reuse known context.
-If official information is unavailable, explain the gap. Offer simulation as a
-separate choice, and fall back to the team router for unrelated requests.
+The provider keeps `start/sendText/act/reset/cancel/snapshot`. Optional additive `recordPresented(response, claimIds)` reports the identities actually displayed; old providers may omit it. Academic messages may include `presentationId`, `selection` and `focus` for presentation, never permission or calculation. Reference quick replies use `referenceTopic`, `referenceScheme` and `referenceProgramme`; they cannot grant simulation consent. Named inquiries preserve source-backed scheme context, and no statistical or entity match grants an award.
+
+Source replies cite displayed claims by default. Show more updates those identities. Sources deduplicate exact/equivalent URL plus captured-content hash; different documents on the same domain remain separate. Capture/check dates never become a factual human review date.
+
+Academic reference retrieval does not approve or publish private observations. Genuine independent review, source approval, applicability and freshness remain required for official publication. No historical correction or deployment permission is granted by these API documents.
+
+## Portable runtime and future integration
+
+The canonical implementation is backend/ (Express and finance), frontend/assets/ (page tools, API adapter and renderers), frontend/chatbot/ (providers and window UI), nlp/ (frozen classifier/corpus/model), and tests/. config/frontend-assets.js maps these files to stable /module3/assets/ URLs. Legacy src/, public/module3/ and test/ trees are not delivered as duplicate implementations.
+
+The academic launcher serves http://127.0.0.1:3122/module3/fees?reference=academic on loopback, without a database or private configuration. Choose another available port if needed. Removing the reference query selects the separate guarded official retrieval path. The general backend/server.js entry supports separately configured runtimes; it is not required for the database-free demo. npm.cmd run api:smoke starts and closes its own temporary listener.
+
+createAdmissionProvider({api}) exposes start(), sendText(text), act(action), cancel(), reset(), snapshot() and optional recordPresented(). It owns each conversation's active scope, personal assumptions, revision-bound confirmation, offer-bound simulation consent and cancellation. The financial API adapter requires academic-reference mode for budgets and explicit client consent for simulation. The stateless HTTP calculators validate mode, scope, registry and inputs; they do not store or attest human consent.
+
+Future Module 1 integration is not implemented. Agree global routing/delegation, one financial-state owner per conversation, multi-turn clarification, typed message rendering, error/cancellation handling, source classification, same-origin/base-URL deployment and privacy/reset lifecycles with its developer. Existing envelope tests exercise a feasibility fixture only and do not establish Module 1's current contract. Do not serialize provider state, restore executable historical actions, infer consent from history, or equate a synthetic award with genuine eligibility.
 
 ### Checks that remain local
 
@@ -81,7 +51,7 @@ observation IDs and public source references. Retained documents, original model
 paths and private form hashes stay local.
 
 Use `mode=simulation` or `mode=official` in GET queries and `mode` in POST JSON.
-`/health` needs no mode. Module 3 currently serves programme `utar-ise-kampar`.
+`/health` needs no mode. The original simulation routes serve programme `utar-ise-kampar`; the five informational discovery routes support broader controlled identities.
 Omitting `programmeId` selects that programme. Use `Malaysian` or `international`
 for `studentCategory`. Simulation requires an explicit selection from the caller.
 
@@ -187,3 +157,52 @@ unexpected failures 500. A result with missing information is a 200 response.
 The local server grants no cross-origin browser access. A browser client can
 use a same-origin proxy. Rasa and the team service can call the API server-side
 from the same machine during local development.
+
+
+## Official informational integration (M3-5A-3)
+
+The original ten routes and all simulation contracts remain unchanged. Additive GET resources under `/api/module3/information/` are `programmes`, `programme-fees`, `fee-groups`, `scholarships`, and `financial-assistance`. Every request requires `mode=official`; optional filters are `programmeId`, `studentCategory` (Malaysian/international), `studyVariant`, `intakeId`, and `search` (100 characters maximum). IDs are controlled identifiers, not free-text programme names.
+
+Available responses use `schemaVersion: 1`, `classification: published_official_information`, and `records`. Each record carries its version ID, typed data, exact scope, limitations, publication/review status and public source dates. Unknown intake remains `intakeStatus: unknown` and cannot match a requested genuine intake. Grouped ranges never imply individual prices. Closed awards remain identifiable informational records; unknown benefits remain null. No informational record authorizes fee calculation, eligibility matching, award reduction, or loan discounts. Missing migrations, readers, approvals, scope, freshness or records return `status: unavailable`, `information: null`, and `records: []`.
+
+Migration `006_official_information.sql` is source only. It adds versioned informational records/scopes/evidence with independent review, immutable history, atomic publication and public read views, reusing existing administrators, sources, factual reviews and freshness policy. Database execution, narrowly scoped grants, actual imports, human reviews and publication require separate authorization. Curators must never receive direct state, review, publication-pointer or history DML privileges. Runtime readers need SELECT only on the two new `v_student_information*` views. There is no candidate-file fallback or public preview switch.
+
+Engineering validation: `npm run test:portable`. The optional explicit browser entry `node tests/serve-information-fixtures.js` starts a loopback-only, in-memory, fictional demonstration. It imports neither database runtime nor private evidence. Its API and UI identify `engineering_test_fixture`; production database readers do not enable that classification. No test publication mechanism targets a database. These tests do not establish Assignment 2 P01/P02 expected-success compliance or actual publication. The submitted Rasa commitment remains subject to academic acceptance of the Option E deviation below.
+
+### Standalone native JavaScript NLP prototype (Option E)
+
+The Module 3 admission provider now combines a locally trained classifier with deterministic entities, context and consent. This is a standalone alternative to the Assignment 2 Rasa implementation, requiring academic acceptance; it does not impose the team's shared NLP architecture. Python/Rasa/scikit-learn/Miniforge work is deferred. The original deterministic provider remains available and an external provider can still be injected into `initChatbot`. No package dependency, external inference service or API key was added.
+
+`npm run nlp:train` writes the compact static model; `npm run nlp:check` checks exact reproduction; `npm run nlp:evaluate` prints validation, held-out, per-intent, confusion-matrix, rejection and deterministic/hybrid comparison metrics. The synthetic English corpus contains 360 training, 84 validation and 120 held-out inquiries, plus 10 mixed-goal probes. It contains no personal conversations or financial answers. Question frames are manually separated; exact-duplicate, family and strong trigram-overlap guards supplement this separation. Independent human paraphrase review and user evaluation remain outstanding. Do not tune on the held-out examples; use a new untouched set after model changes.
+
+Training fits only training vocabulary/IDF: `idf=log((N+1)/(df+1))+1`, `tf=1+log(count)`, followed by L2 normalization. Multinomial Naive Bayes sums normalized TF-IDF features by class with additive smoothing `alpha=0.5` and uniform class priors. Inference adds log priors and weighted log likelihoods; max-shifted softmax ranks intents. These scores are not calibrated probabilities of correctness. Validation selects minimum score, margin and known-feature coverage (currently 0.22, 0.02, 0.20). Empty/unseen inputs, domain guards and mixed-goal handling can reject a request; narrow deterministic anchors remain a fallback. A predicted label cannot grant simulation consent, decide an award, publish information or compute a financial amount. Those boundaries remain in the existing provider and Express services.
+
+Frozen 120-example evaluation: model top-choice supported accuracy 95%, overall selective accuracy 85%, macro precision/recall/F1 0.924/0.845/0.871. Hybrid overall accuracy 85%, supported-intent accuracy 82%, macro F1 0.857; it rejected 20/20 out-of-scope examples and 10/10 mixed-goal probes. The deterministic interpreter alone scored 41.7% overall accuracy and 0.376 macro F1 on these same synthetic inquiries. The hybrid misses the preliminary 85% supported-intent target; scholarship discovery and overlapping award/fee wording remain limitations. These are engineering results, not production NLP or Assignment 2 human evaluation. Financial action correctness is tested separately by the portable suite; P01/P02 official expected-success cases remain blocked by missing approved applicable rules.
+
+### Programme-model selection and capabilities (Phase 5 additive contract)
+
+- `GET /api/module3/capabilities` takes no query parameters and returns `classification: programme_capabilities` with public programme/variant capability descriptors and name/code-only course identities. This is not financial mode selection or consent.
+- Existing simulation discovery queries and POST estimate/matching bodies additionally accept `variantId` and `modelVersion`. ISE defaults remain compatible when omitted. Explicit disabled programme/variant or incompatible version requests fail; there is no fallback to ISE.
+- Simulation discovery responses include `variantId`; `/model` adds `capabilities`, `programme`, `studyPeriods`, `categoriesSupported`, `applicability` and assumption provenance. Estimate financial identity includes `variantId`. Existing monetary fields, routes, algorithms and model version remain unchanged.
+- Only `utar-ise-kampar / conventional / ig-hybrid-v1` simulates. CS and both SE variants remain informational references. Reference `studyVariant: full_time` and simulation `variantId: conventional` are distinct namespaces, not an implicit model conversion.
+- Unknown model versions cannot reinterpret stored financial cards. History stores only existing allowlisted passive display trees and identity headings, never consent, live configuration or scholarship profile facts.
+
+## University-wide academic offering selectors (Phase 6B.2)
+
+The five reference routes additionally accept `programmeIdentityId`, `offeringId`, `campus` (`Kampar`/`Sungai Long`), `qualificationLevel` (`foundation`/`undergraduate`/`postgraduate`), `deliveryVariant` (`conventional`/`2u2i`/`work_based_learning`) and `studyMode` (`full_time`/`part_time`). All are exact filters combined with existing `programmeId`, `studentCategory`, `studyVariant`, `intakeId` and `search`; unsupported fields or invalid enum values return 400.
+
+Programme discovery can return several choices; each record includes `academicOffering` metadata with its unique offering ID and display label. For fees, an explicit selector matching multiple offerings returns unavailable with `reason:ambiguous_academic_offering` and `offeringChoices`. Multiple study modes require an explicit selection (`reason:ambiguous_study_mode`). A new reference programme ID also uses offering-aware selection. Fee-linked modes do not establish admission availability.
+
+Example: `GET /api/module3/reference/programmes?mode=academic_reference&qualificationLevel=postgraduate&campus=Kampar`. Select one returned offering ID, then query `programme-fees?mode=academic_reference&offeringId=ID&studentCategory=international&studyMode=full_time`.
+
+All 79 legacy programme keys and qualified legacy `studyVariant` queries remain supported. The 2u2i offering reuses its existing SE quote records without assigning them to conventional SE. Four qualified non-WBL records remain available through legacy selectors and have no confirmed core offering link. Unspecified undergraduate fee modes are not inferred from programme descriptions.
+
+Foundation conflicts, Environmental Technology international full-time conflict, and Sungai Long Data Science scope holds remain unavailable. An unavailable full-time quote never falls back to part-time. Exact unverified intake IDs remain unavailable; January 2027 fee applicability is not confirmed admission. `feeApplicability` reports unknown tax, deposit inclusion and decomposition as null. Group fees remain unavailable.
+
+The two approved dataset JSON values are SHA-256 pinned after UTF-8 `JSON.stringify(value)` without a trailing newline; the closed academic metadata schema and foreign keys are validated separately. Updating these datasets requires a new reviewed contract and pins. Raw research bodies, partial course rows and historical structures are not loaded or served. Detailed curriculum rows are not served; the separate curriculum-summaries route below provides bounded evidence summaries. Official routes, synthetic models, capabilities and publication authority are unchanged; ISE remains the sole enabled simulation.
+
+## Academic reference intelligence (Phase 6C)
+
+`GET /api/module3/reference/curriculum-summaries?mode=academic_reference&offeringId=ID` returns a bounded, read-only curriculum evidence summary for an exact offering. Optional `studyMode` selects supported descriptive scope; no student category is needed. Ambiguous offerings, unconfirmed intakes and unsupported modes remain unavailable. Legacy `studyVariant` and search selectors are not curriculum scope mappings: use the exact offering ID. Subjects and course codes remain null because the portable datasets contain summaries, not subject rows. Qualification credit observations do not establish exact mode/cohort applicability. This resource is unavailable in official mode and cannot authorize calculations.
+
+Unavailable academic responses add `unavailability.code/title/message` without changing legacy reason codes. Client comparisons resolve up to four offerings independently and calculate only qualified differences between retained totals using integer cents. Funding relevance is a conservative presentation classification from explicit retained wording; unknown scope, individual eligibility and current application availability are never inferred. General funding browsing remains separate. Reference intelligence does not grant calculation authority. The separate budget routes above provide qualified total-budget planning; no additional detailed simulation programme is enabled. The two accepted datasets and ISE financial implementation are unchanged.

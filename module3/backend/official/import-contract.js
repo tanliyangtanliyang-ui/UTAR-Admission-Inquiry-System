@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {hash,canonical}=require('../../scripts/information-candidates');
+const hex=/^[a-f0-9]{64}$/;
+// Same canonical JSON identities as controlled-import-batch / execute-controlled-import.
+function sourceKey(s){return 'source:'+hash(s.url);}
+function snapshotKey(s){return 'snapshot:'+hash([s.url,s.collectedAt,s.sha256]);}
+function checkKey(s){return 'check:'+hash([s.url,s.checkedAt]);}
+function reference(planHash,kind,s){assert(hex.test(planHash),'Invalid provenance plan digest');const key={source:sourceKey,snapshot:snapshotKey,check:checkKey}[kind];assert(key,'Unknown provenance kind');const result='sha256:'+planHash+':'+key(s);assertReference(result,planHash,kind,s);return result;}
+function assertReference(value,planHash,kind,s){assert(hex.test(planHash));const key={source:sourceKey,snapshot:snapshotKey,check:checkKey}[kind];assert(key);assert.equal(value,'sha256:'+planHash+':'+key(s),'Provenance identity/digest mismatch');assert(new RegExp('^sha256:[a-f0-9]{64}:'+kind+':[a-f0-9]{64}$').test(value),'Invalid typed provenance');}
+const coverage=(planHash,item,e)=>'private-plan:sha256:'+planHash+'/'+item.key+'/'+e.coverageHash;
+function componentEvidence(item,snapshots,sources){return item.evidence.map(e=>({snapshotId:snapshots.get(e.sourceId),sha256:sources.find(s=>s.key===e.sourceId).sha256,fieldPaths:e.fields.map(f=>f.fieldPath),locator:'Private candidate field evidence '+e.coverageHash}));}
+function validatePlan(plan,planHash,now=new Date()){
+ const errors=[];const check=(label,fn)=>{try{fn();}catch(e){errors.push(label+': '+e.message);}};const text=(v,n)=>assert(typeof v==='string'&&v.trim()&&[...v].length<=n,'Missing/oversize text');const date=v=>assert(typeof v==='string'&&/^\d{4}-\d\d-\d\dT.*(?:Z|\+00:00)$/.test(v)&&Number.isFinite(Date.parse(v))&&Date.parse(v)<=now.getTime(),'Invalid/future UTC time');
+ check('plan hash',()=>assert.equal(hash(plan),planHash));const sources=new Map(plan.sources.map(s=>[s.key,s])),programmes=new Set(plan.programmes.map(p=>p.key)),seen=new Set();
+ for(const s of plan.sources)check('source '+s.key,()=>{text(s.key,240);text(s.url,2048);text(s.finalURL,2048);for(const u of [s.url,s.finalURL]){assert(/^[\x21-\x7e]+$/.test(u),'URL must be ASCII');const parsed=new URL(u);assert(parsed.protocol==='https:'&&!parsed.username&&!parsed.password);}text(s.title,255);text(s.authority,255);date(s.collectedAt);if(s.checkedAt)date(s.checkedAt);assert(hex.test(s.sha256));assert(Number.isInteger(s.httpStatus)&&s.httpStatus>=100&&s.httpStatus<=599);assert(typeof s.accessible==='boolean');assert(!s.accessible||(s.httpStatus>=200&&s.httpStatus<=399));for(const k of ['source','snapshot',...(s.checkedAt?['check']:[])])reference(planHash,k,s);});
+ for(const p of plan.programmes)check('programme '+p.key,()=>{text(p.key,80);assert(/^[a-z0-9_-]+$/.test(p.key));text(p.name,255);text(p.campus,160);assert(['kampar','sungai-long'].includes(p.campusCode));assert(p.activeOnInsert===false&&p.offeringMode==='unconfirmed');});
+ for(const item of [...plan.records,...plan.observations]){
+  check('record '+item.key,()=>{text(item.key,120);assert(/^[\x21-\x7e]+$/.test(item.key));assert(!seen.has(item.key.toLowerCase()),'Duplicate record identity');seen.add(item.key.toLowerCase());assert(item.payload&&typeof item.payload==='object'&&!Array.isArray(item.payload));assert(item.evidence.length>0&&item.evidence.length<=128);const deps=new Set();for(const e of item.evidence){assert(sources.has(e.sourceId),'Missing source dependency');assert(!deps.has(e.sourceId),'Duplicate evidence');deps.add(e.sourceId);assert(Array.isArray(e.fields)&&e.fields.length>0);assert.equal(hash(e.fields),e.coverageHash,'Field evidence digest mismatch');assert(e.fields.every(f=>typeof f.fieldPath==='string'&&f.fieldPath.length>0));text(coverage(planHash,item,e),500);}if(item.scopes){assert(item.state==='draft');assert(/^\d{4}-\d\d-\d\d$/.test(item.visibilityFrom)&&Number.isFinite(Date.parse(item.visibilityFrom)));assert(Array.isArray(item.limitations)&&item.limitations.length>0);for(const scope of item.scopes){assert(programmes.has(scope.programmeKey));assert(['Malaysian','international'].includes(scope.studentCategory));text(scope.studyVariant,120);assert(scope.intakeStatus==='unknown'&&scope.intakeId===null);}}else{date(item.observedAt);assert(item.kind==='financial_policy');}});
+ }
+ assert.equal(errors.length,0,'Planned import contract errors ('+errors.length+'): '+errors.join(' | '));return {sources:plan.sources.length,records:plan.records.length,observations:plan.observations.length};
+}
+module.exports={sourceKey,snapshotKey,checkKey,reference,assertReference,coverage,componentEvidence,validatePlan,canonical,hash};

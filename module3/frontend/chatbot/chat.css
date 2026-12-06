@@ -1,0 +1,1247 @@
+/* Chat styles stay within the existing Module 3 admission surface. */
+/* Phase 8 uses one financial identity across the page and conversation. */
+html.m3-chat-viewport-lock,
+html.m3-chat-viewport-lock body {
+   overflow: hidden;
+   overscroll-behavior: none
+}
+
+.m3-site .m3-chat-launcher {
+   position: fixed;
+   right: 26px;
+   bottom: 24px;
+   z-index: 1000;
+   background: var(--m3-purple);
+   color: white;
+   border: 0;
+   border-radius: 28px;
+   padding: 16px 22px;
+   box-shadow: 0 8px 30px #30253f30;
+   max-width: calc(100vw - 32px);
+   font-weight: 600
+}
+
+.m3-site .m3-chat-panel {
+   position: fixed;
+   z-index: 1001;
+   right: auto;
+   bottom: auto;
+   margin: 0;
+   max-width: none;
+   max-height: none;
+   display: flex;
+   flex-direction: column;
+   background: #fff;
+   border: 1px solid var(--m3-line);
+   border-radius: 16px;
+   box-shadow: 0 12px 65px #30253f30;
+   overflow: hidden;
+   container-type: size;
+   container-name: m3-chat-window
+}
+
+.m3-site .m3-chat-header {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   padding: 14px 16px;
+   background: var(--m3-purple);
+   color: #fff;
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-header small {
+   display: block;
+   font-size: .74rem
+}
+
+.m3-site .m3-chat-controls {
+   display: flex;
+   gap: 4px
+}
+
+.m3-site .m3-chat-window-button {
+   font-size: .76rem;
+   background: #fff1;
+   border: 1px solid #ffffff80;
+   border-radius: 6px;
+   color: #fff;
+   padding: 6px
+}
+
+.m3-site .m3-chat-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+   padding: 8px 12px;
+   border-bottom: 1px solid var(--m3-line);
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-toolbar button {
+   border: 0;
+   background: var(--m3-pale);
+   color: var(--m3-purple);
+   font-size: .74rem;
+   padding: 6px 8px;
+   border-radius: 5px
+}
+
+.m3-site .m3-chat-mode {
+   font-size: .73rem;
+   background: #fcfbf8;
+   padding: 7px 12px;
+   margin: 0;
+   border-bottom: 1px solid var(--m3-line);
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-history {
+   flex: 1;
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+   padding: 16px;
+   display: flex;
+   flex-direction: column;
+   align-items: stretch;
+   gap: 14px
+}
+
+.m3-site .m3-chat-message {
+   padding: 12px 14px;
+   border-radius: 10px;
+   font-size: .87rem;
+   line-height: 1.55;
+   max-width: 100%;
+   min-width: 0;
+   overflow-wrap: anywhere;
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-message p:last-child {
+   margin-bottom: 0
+}
+
+.m3-site .m3-chat-assistant {
+   background: var(--m3-pale);
+   align-self: stretch
+}
+
+.m3-site .m3-chat-user {
+   background: var(--m3-purple);
+   color: white;
+   align-self: flex-end;
+   max-width: 90%;
+   white-space: pre-wrap
+}
+
+.m3-site .m3-chat-replies {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 7px;
+   margin-top: 10px
+}
+
+.m3-site .m3-chat-reply {
+   border: 1px solid #cfc2e4;
+   color: var(--m3-purple);
+   background: white;
+   border-radius: 7px;
+   padding: 7px 10px;
+   font-size: .8rem;
+   text-align: left
+}
+
+.m3-site .m3-chat button:disabled {
+   opacity: .55;
+   cursor: default
+}
+
+.m3-site .m3-chat-compose {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) auto;
+   gap: 6px;
+   padding: 12px;
+   background: #fff;
+   border-top: 1px solid var(--m3-line);
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-compose label {
+   grid-column: 1/-1;
+   font-size: .78rem;
+   font-weight: 600
+}
+
+.m3-site .m3-chat-compose textarea {
+   width: 100%;
+   min-width: 0;
+   resize: none;
+   font: inherit;
+   font-size: .88rem;
+   padding: 9px;
+   border: 1px solid #cfc2e4;
+   border-radius: 8px;
+   color: var(--m3-ink);
+   background: white
+}
+
+.m3-site .m3-chat-compose textarea:focus-visible {
+   outline: 2px solid var(--m3-purple);
+   outline-offset: 2px
+}
+
+.m3-site .m3-chat-compose .m3-button {
+   align-self: stretch;
+   padding: 10px 14px
+}
+
+.m3-site .m3-chat-panel>small {
+   font-size: .66rem;
+   padding: 0 12px 7px;
+   color: var(--m3-muted);
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-loading {
+   padding: 4px 16px;
+   margin: 0;
+   color: var(--m3-purple);
+   font-size: .8rem
+}
+
+.m3-site .m3-chat .m3-result {
+   padding: 4px 0;
+   margin: 0;
+   background: transparent;
+   border: 0
+}
+
+.m3-site .m3-chat .m3-money-list {
+   grid-template-columns: minmax(0, 1fr) auto;
+   font-size: .85rem
+}
+
+.m3-site .m3-chat .m3-money-list dd {
+   white-space: nowrap
+}
+
+.m3-site .m3-chat .m3-details {
+   margin-top: 12px
+}
+
+.m3-site .m3-chat .m3-table-wrap {
+   max-width: 100%;
+   overflow: auto
+}
+
+.m3-site .m3-chat table {
+   min-width: 620px
+}
+
+.m3-site .m3-chat-facts label {
+   display: block;
+   font-size: .8rem;
+   margin: 9px 0
+}
+
+.m3-site .m3-chat-facts input,
+.m3-site .m3-chat-facts select {
+   display: block;
+   width: 100%;
+   min-width: 0;
+   padding: 8px;
+   border: 1px solid #cfc2e4;
+   border-radius: 6px;
+   background: white;
+   color: var(--m3-ink)
+}
+
+.m3-site .m3-chat-facts button {
+   margin-top: 8px;
+   font-size: .8rem
+}
+
+@media(max-width:600px) {
+   .m3-site .m3-chat-history {
+      padding: 10px
+   }
+
+   .m3-site .m3-chat-header {
+      padding: 10px
+   }
+
+   .m3-site .m3-chat-message {
+      padding: 10px
+   }
+
+   .m3-site .m3-chat .m3-money-list {
+      font-size: .78rem
+   }
+
+   .m3-site .m3-chat-controls {
+      gap: 3px
+   }
+
+   .m3-site .m3-chat-window-button {
+      padding: 5px;
+      font-size: .72rem
+   }
+
+   .m3-site .m3-chat-launcher {
+      right: 16px;
+      bottom: 16px
+   }
+}
+
+/* Module 3 financial conversation: consistent purple identity. */
+.m3-site .m3-chat-launcher {
+   background: var(--m3-purple);
+   box-shadow: 0 8px 28px #6042a635;
+   border-radius: 28px
+}
+
+.m3-site .m3-chat-panel {
+   --m3-purple: #6042a6;
+   --m3-ink: #30253f;
+   --m3-muted: #655d70;
+   --m3-line: #e3deeb;
+   --m3-pale: #f1edf8;
+   border-color: #e3deeb;
+   border-radius: 18px;
+   color: var(--m3-ink);
+   font-family: 'Segoe UI', system-ui, sans-serif
+}
+
+.m3-site .m3-chat-header {
+   background: var(--m3-purple);
+   gap: 9px
+}
+
+.m3-site .m3-chat-avatar {
+   display: grid;
+   place-items: center;
+   flex: 0 0 32px;
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+   background: #fff;
+   color: #6042a6;
+   font-weight: 800;
+   box-shadow: 0 2px 8px #14234330
+}
+
+.m3-site .m3-chat-title {
+   flex: 1;
+   min-width: 0
+}
+
+.m3-site .m3-chat-title strong {
+   font-size: .94rem;
+   line-height: 1.3;
+   display: block
+}
+
+.m3-site .m3-chat-title small {
+   font-size: .69rem;
+   line-height: 1.4;
+   opacity: .9;
+   margin-top: 3px
+}
+
+.m3-site .m3-chat-controls {
+   flex-shrink: 0
+}
+
+.m3-site .m3-chat-toolbar {
+   background: #fff;
+   padding: 7px 10px;
+   gap: 5px
+}
+
+.m3-site .m3-chat-toolbar button,
+.m3-site .m3-chat-size-options>summary {
+   border-radius: 16px;
+   color: #244c83;
+   background: #edf3fa
+}
+
+.m3-site .m3-chat-mode {
+   background: #faf8fd;
+   color: #354f70;
+   font-size: .76rem;
+   padding: 8px 14px;
+   line-height: 1.45
+}
+
+.m3-site .m3-chat-history {
+   background: #f0f4f8;
+   gap: 12px;
+   padding: 14px
+}
+
+.m3-site .m3-chat-message {
+   font-size: .88rem;
+   line-height: 1.55
+}
+
+.m3-site .m3-chat-assistant {
+   background: #fff;
+   border: 1px solid #dfe7f0;
+   border-radius: 15px 15px 15px 4px;
+   box-shadow: 0 1px 3px #6042a609;
+   color: #334155
+}
+
+.m3-site .m3-chat-user {
+   background: var(--m3-purple);
+   border-radius: 15px 15px 4px 15px;
+   box-shadow: 0 2px 5px #8061c922;
+   max-width: 88%
+}
+
+.m3-site .m3-chat-classification {
+   display: block;
+   font-size: .7rem;
+   font-weight: 700;
+   letter-spacing: .02em;
+   color: #35557b;
+   margin-bottom: 8px
+}
+
+.m3-site .m3-chat-message[data-classification="engineering_test_fixture"] {
+   border-left: 4px solid #aa6a17;
+   background: #fff9ed
+}
+
+.m3-site .m3-chat-message[data-classification="engineering_test_fixture"] .m3-chat-classification {
+   color: #80500b
+}
+
+.m3-site .m3-chat-message[data-classification="information_unavailable"] {
+   border-left: 4px solid #8595a7
+}
+
+.m3-site .m3-chat-message[data-classification="published_official_information"] {
+   border-left: 4px solid #2a8064
+}
+
+.m3-site .m3-chat-reply {
+   border-radius: 18px;
+   border: 1px solid #8aaddd;
+   color: #6042a6;
+   padding: 7px 11px;
+   background: #fff;
+   line-height: 1.35
+}
+
+.m3-site .m3-chat-reply:hover:not(:disabled) {
+   background: #edf4ff;
+   border-color: #8061c9
+}
+
+.m3-site .m3-chat .m3-details>summary {
+   color: #244c83;
+   line-height: 1.45
+}
+
+.m3-site .m3-chat-compose {
+   padding: 10px 12px;
+   gap: 7px;
+   align-items: end
+}
+
+.m3-site .m3-chat-compose textarea {
+   border-radius: 18px;
+   border-color: #d1ddea;
+   padding: 10px 12px;
+   line-height: 1.45
+}
+
+.m3-site .m3-chat-compose .m3-button {
+   background: #6042a6;
+   border-radius: 18px;
+   border: 0;
+   min-height: 44px;
+   padding: 10px 15px
+}
+
+.m3-site .m3-chat-panel>small {
+   color: #60728a;
+   padding: 0 12px 9px;
+   font-size: .68rem;
+   background: #fff
+}
+
+.m3-site .m3-chat-loading {
+   color: #6042a6;
+   background: #f0f4f8;
+   padding: 7px 14px;
+   font-size: .8rem
+}
+
+.m3-site .m3-chat-loading::after {
+   content: ' …';
+   animation: m3-chat-pulse 1.3s ease-in-out infinite
+}
+
+@keyframes m3-chat-pulse {
+   50% {
+      opacity: .35
+   }
+}
+
+@media(prefers-reduced-motion:reduce) {
+   .m3-site .m3-chat-loading::after {
+      animation: none
+   }
+}
+
+.m3-site .m3-chat-financial-summary p {
+   margin: 0 0 8px
+}
+
+.m3-site .m3-chat-financial-summary .m3-chat-amount {
+   display: block;
+   font-size: clamp(1.65rem, 5cqw, 2.25rem);
+   line-height: 1.2;
+   color: #6042a6;
+   margin: 6px 0 14px;
+   overflow-wrap: anywhere
+}
+
+.m3-site .m3-chat-amount-label {
+   font-size: .84rem;
+   font-weight: 600
+}
+
+.m3-site .m3-chat-disclaimer {
+   font-size: .76rem;
+   color: #53657b;
+   line-height: 1.5
+}
+
+.m3-site .m3-chat .m3-table-wrap {
+   max-width: 100%
+}
+
+@container m3-chat-window (max-width:400px) {
+   .m3-site .m3-chat-header {
+      gap: 6px;
+      padding-left: 28px
+   }
+
+   .m3-site .m3-chat-avatar {
+      flex-basis: 26px;
+      width: 26px;
+      height: 26px;
+      font-size: .8rem
+   }
+
+   .m3-site .m3-chat-title strong {
+      font-size: .82rem
+   }
+
+   .m3-site .m3-chat-title small {
+      font-size: .63rem
+   }
+
+   .m3-site .m3-chat-window-button {
+      font-size: .68rem;
+      padding: 4px
+   }
+
+   .m3-site .m3-chat-toolbar {
+      padding: 6px 8px
+   }
+
+   .m3-site .m3-chat-mode {
+      font-size: .7rem;
+      padding: 6px 10px
+   }
+
+   .m3-site .m3-chat-history {
+      padding: 10px
+   }
+}
+
+/* Pointer and keyboard resizing are scoped to the chatbot, never its provider. */
+.m3-site .m3-chat-toolbar {
+   position: relative
+}
+
+.m3-site .m3-chat-header {
+   padding-left: 30px
+}
+
+.m3-site .m3-chat-window-button {
+   min-height: 32px
+}
+
+.m3-site .m3-chat-resize {
+   position: absolute;
+   z-index: 4;
+   padding: 0;
+   margin: 0;
+   border: 0;
+   background: transparent;
+   color: #d5c7ec;
+   touch-action: none
+}
+
+.m3-site .m3-chat-resize-left {
+   left: 0;
+   top: 28px;
+   bottom: 12px;
+   width: 12px;
+   cursor: ew-resize
+}
+
+.m3-site .m3-chat-resize-top {
+   top: 0;
+   left: 28px;
+   right: 12px;
+   height: 12px;
+   cursor: ns-resize
+}
+
+.m3-site .m3-chat-resize-corner {
+   left: 0;
+   top: 0;
+   width: 28px;
+   height: 28px;
+   cursor: nwse-resize;
+   border-radius: 14px 0 8px 0
+}
+
+.m3-site .m3-chat-resize-left::after {
+   content: "";
+   position: absolute;
+   left: 3px;
+   top: 45%;
+   height: 40px;
+   width: 3px;
+   background: currentColor;
+   border-radius: 3px
+}
+
+.m3-site .m3-chat-resize-top::after {
+   content: "";
+   position: absolute;
+   top: 3px;
+   left: 45%;
+   width: 40px;
+   height: 3px;
+   background: currentColor;
+   border-radius: 3px
+}
+
+.m3-site .m3-chat-resize-corner::after {
+   content: "";
+   position: absolute;
+   left: 7px;
+   top: 7px;
+   width: 12px;
+   height: 12px;
+   border-top: 2px solid currentColor;
+   border-left: 2px solid currentColor;
+   border-radius: 4px 0 0 0
+}
+
+.m3-site .m3-chat-resize:hover {
+   background: #b39bc52b
+}
+
+.m3-site .m3-chat-resize:focus-visible {
+   outline: 2px solid #a17ad6;
+   outline-offset: -3px;
+   background: #b39bc52b
+}
+
+.m3-site .m3-chat-resizing,
+.m3-site .m3-chat-resizing * {
+   user-select: none !important
+}
+
+.m3-site .m3-chat-size-options {
+   font-size: .74rem
+}
+
+.m3-site .m3-chat-size-options>summary {
+   padding: 6px 8px;
+   border-radius: 5px;
+   color: var(--m3-purple);
+   background: var(--m3-pale)
+}
+
+.m3-site .m3-chat-size-options>div {
+   position: absolute;
+   z-index: 6;
+   top: 100%;
+   left: 8px;
+   right: 8px;
+   background: #fff;
+   border: 1px solid var(--m3-line);
+   border-radius: 8px;
+   padding: 12px;
+   box-shadow: 0 5px 20px #30253f20
+}
+
+.m3-site .m3-chat-size-options p {
+   margin-bottom: 8px
+}
+
+.m3-site .m3-chat-panel .m3-chat-compose {
+   margin: 0
+}
+
+@container m3-chat-window (max-width:390px) {
+   .m3-site .m3-chat-header {
+      padding: 10px 8px 10px 28px
+   }
+
+   .m3-site .m3-chat-header strong {
+      font-size: .88rem
+   }
+
+   .m3-site .m3-chat-header small {
+      font-size: .65rem
+   }
+
+   .m3-site .m3-chat-controls {
+      gap: 3px
+   }
+
+   .m3-site .m3-chat-window-button {
+      padding: 5px;
+      font-size: .72rem
+   }
+
+   .m3-site .m3-chat-history {
+      padding: 10px
+   }
+
+   .m3-site .m3-chat-message {
+      padding: 10px
+   }
+
+   .m3-site .m3-chat .m3-money-list {
+      font-size: .78rem
+   }
+}
+
+@container m3-chat-window (max-height:450px) {
+   .m3-site .m3-chat-header {
+      padding-top: 6px;
+      padding-bottom: 6px
+   }
+
+   .m3-site .m3-chat-header small {
+      display: none
+   }
+
+   .m3-site .m3-chat-toolbar {
+      padding: 4px 8px;
+      gap: 4px
+   }
+
+   .m3-site .m3-chat-toolbar button,
+   .m3-site .m3-chat-size-options>summary {
+      padding: 4px 6px;
+      font-size: .7rem
+   }
+
+   .m3-site .m3-chat-mode {
+      font-size: .68rem;
+      padding: 4px 8px
+   }
+
+   .m3-site .m3-chat-compose {
+      padding: 6px 8px;
+      gap: 4px
+   }
+
+   .m3-site .m3-chat-compose label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%)
+   }
+
+   .m3-site .m3-chat-compose textarea {
+      height: 42px;
+      min-height: 42px;
+      line-height: 1.3;
+      padding: 5px
+   }
+
+   .m3-site .m3-chat-compose .m3-button {
+      padding: 6px 10px
+   }
+
+   .m3-site .m3-chat-panel>small {
+      display: none
+   }
+}
+
+@media(pointer:coarse) and (min-width:601px) {
+   .m3-site .m3-chat-resize-left {
+      width: 22px
+   }
+
+   .m3-site .m3-chat-resize-top {
+      height: 22px
+   }
+
+   .m3-site .m3-chat-resize-corner {
+      width: 32px;
+      height: 32px
+   }
+
+   .m3-site .m3-chat-history {
+      padding-left: 24px
+   }
+
+   .m3-site .m3-chat-header {
+      padding-top: 24px;
+      padding-left: 34px
+   }
+}
+
+/* True maximization fills the visible browser content area, not the display. */
+.m3-site .m3-chat-panel.m3-chat-maximized {
+   inset: 0;
+   margin: 0;
+   max-width: none;
+   max-height: none;
+   border: 0;
+   border-radius: 0;
+   box-shadow: none;
+   width: 100dvw;
+   height: 100dvh
+}
+
+.m3-site .m3-chat-maximized .m3-chat-header {
+   padding-top: max(10px, env(safe-area-inset-top, 0px));
+   padding-left: max(16px, env(safe-area-inset-left, 0px));
+   padding-right: max(16px, env(safe-area-inset-right, 0px))
+}
+
+.m3-site .m3-chat-maximized .m3-chat-history {
+   min-height: 0;
+   overflow: auto;
+   overscroll-behavior: contain;
+   padding-left: max(14px, env(safe-area-inset-left, 0px));
+   padding-right: max(14px, env(safe-area-inset-right, 0px))
+}
+
+.m3-site .m3-chat-maximized .m3-chat-compose {
+   padding-left: max(12px, env(safe-area-inset-left, 0px));
+   padding-right: max(12px, env(safe-area-inset-right, 0px))
+}
+
+.m3-site .m3-chat-panel.m3-chat-maximized>small {
+   padding-bottom: max(9px, env(safe-area-inset-bottom, 0px))
+}
+
+@container m3-chat-window (max-height:450px) {
+   .m3-site .m3-chat-maximized .m3-chat-header {
+      padding-top: max(6px, env(safe-area-inset-top, 0px))
+   }
+
+   .m3-site .m3-chat-maximized .m3-chat-compose {
+      padding-bottom: max(6px, env(safe-area-inset-bottom, 0px))
+   }
+}
+
+/* The window stays edge-to-edge; only its reading column is constrained. */
+@container m3-chat-window (min-width:960px) {
+   .m3-site .m3-chat-maximized .m3-chat-history {
+      padding-left: max(16px, calc((100% - 880px)/2));
+      padding-right: max(16px, calc((100% - 880px)/2))
+   }
+
+   .m3-site .m3-chat-maximized .m3-chat-compose {
+      padding-left: max(12px, calc((100% - 880px)/2));
+      padding-right: max(12px, calc((100% - 880px)/2))
+   }
+
+   .m3-site .m3-chat-maximized .m3-chat-toolbar,
+   .m3-site .m3-chat-maximized .m3-chat-mode,
+   .m3-site .m3-chat-panel.m3-chat-maximized>small {
+      padding-left: max(12px, calc((100% - 880px)/2));
+      padding-right: max(12px, calc((100% - 880px)/2))
+   }
+}
+
+.m3-site .m3-chat .m3-information-card {
+   padding: 12px 0;
+   min-width: 0;
+   border-bottom: 1px solid var(--m3-line)
+}
+
+.m3-site .m3-chat .m3-information-card:last-child {
+   border-bottom: 0
+}
+
+.m3-site .m3-chat .m3-official-amount {
+   display: block;
+   color: #6042a6;
+   font-size: 1.8rem;
+   line-height: 1.25;
+   margin: 12px 0
+}
+
+.m3-site .m3-chat-needed {
+   padding-left: 20px;
+   font-size: .82rem
+}
+
+.m3-site .m3-chat .m3-information-card>p {
+   margin-bottom: 9px
+}
+
+
+/* Financial summary presentation */
+
+.m3-site .m3-chat-financial-summary {
+   display: grid;
+   gap: 8px;
+   min-width: 0;
+}
+
+.m3-site .m3-chat-financial-summary .m3-money-list {
+   margin: 4px 0 8px;
+   width: 100%;
+   max-width: none;
+   font-variant-numeric: tabular-nums;
+}
+
+.m3-site .m3-chat-financial-summary .m3-chat-amount {
+   font-size: clamp(1.7rem, 5cqw, 2.4rem);
+   letter-spacing: -0.035em;
+   margin: 2px 0 12px;
+   color: #6042a6;
+}
+
+.m3-site .m3-chat-financial-summary .m3-chat-savings {
+   color: #237a57;
+   font-weight: 700;
+}
+
+.m3-site .m3-chat-cash-box {
+   padding: 14px 16px;
+   border: 1px solid #e3deeb;
+   border-radius: 12px;
+   background: #f1edf8;
+   font-variant-numeric: tabular-nums;
+}
+
+.m3-site .m3-chat-cash-box p {
+   font-size: 0.8rem;
+   font-weight: 600;
+   color: #53657b;
+   margin: 0 0 5px;
+}
+
+.m3-site .m3-chat-cash-box strong {
+   display: block;
+   font-size: clamp(1.3rem, 4cqw, 1.8rem);
+   line-height: 1.3;
+   color: #6042a6;
+   overflow-wrap: anywhere;
+}
+
+.m3-site .m3-chat-financial-notice {
+   padding: 12px 14px;
+   border-left: 3px solid #c38a25;
+   border-radius: 4px 10px 10px 4px;
+   background: #fffaf0;
+   color: #725018;
+   font-size: 0.82rem;
+}
+
+.m3-site .m3-chat-financial-notice strong {
+   display: block;
+   margin-bottom: 6px;
+}
+
+.m3-site .m3-chat-financial-notice p {
+   margin: 0 0 6px;
+}
+
+.m3-site .m3-chat-financial-notice p:last-child {
+   margin-bottom: 0;
+}
+
+@container m3-chat-window (max-width: 400px) {
+   .m3-site .m3-chat-cash-box {
+      padding: 12px;
+   }
+
+   .m3-site .m3-chat-financial-notice {
+      padding: 10px 12px;
+   }
+}
+
+.m3-site .m3-chat-financial-config {
+   display: grid;
+   gap: 10px;
+   min-width: 0;
+   padding: 14px;
+   border: 1px solid #e3deeb;
+   border-radius: 12px;
+   background: #faf8fd;
+}
+
+.m3-site .m3-chat-financial-config>strong {
+   font-size: 1.05rem;
+   color: #6042a6
+}
+
+.m3-site .m3-chat-financial-config>p {
+   margin: 0;
+   font-size: .82rem
+}
+
+.m3-site .m3-chat-financial-config label {
+   margin: 0;
+   min-width: 0
+}
+
+.m3-site .m3-chat-financial-config input:not([type="checkbox"]),
+.m3-site .m3-chat-financial-config select {
+   display: block;
+   width: 100%;
+   min-width: 0;
+   min-height: 40px;
+   margin: 5px 0 7px;
+   padding: 9px 10px;
+   border: 1px solid #cdd9e9;
+   border-radius: 8px;
+   background: #fff;
+   color: #30253f;
+   font-size: .84rem;
+}
+
+.m3-site .m3-chat-financial-config .m3-check {
+   padding: 6px 0;
+   font-size: .83rem
+}
+
+.m3-site .m3-chat-financial-config .m3-check input {
+   accent-color: #6042a6
+}
+
+.m3-site .m3-config-course-list {
+   max-height: 240px;
+   overflow: auto;
+   overscroll-behavior: contain;
+   border: 1px solid #e3deeb;
+   border-radius: 8px;
+   background: #fff;
+   padding: 7px 10px;
+}
+
+.m3-site .m3-chat-financial-config .m3-details {
+   margin: 0;
+   border-color: #e3deeb
+}
+
+.m3-site .m3-chat-financial-config .m3-details summary {
+   padding: 10px 0
+}
+
+.m3-site .m3-chat-financial-config fieldset {
+   margin: 8px 0;
+   padding: 10px;
+   border-color: #e3deeb;
+   border-radius: 8px
+}
+
+.m3-site .m3-chat-financial-config .m3-outline-button {
+   font-size: .78rem;
+   padding: 8px 12px;
+   min-height: 36px;
+   justify-content: center
+}
+
+.m3-site .m3-chat-financial-config .m3-button {
+   background: #6042a6;
+   justify-content: center;
+   border-radius: 10px;
+   white-space: normal
+}
+
+.m3-site .m3-chat-financial-config .m3-config-error {
+   color: #a12727;
+   font-weight: 600;
+   margin: 0
+}
+
+.m3-site .m3-chat-financial-config .m3-config-error:empty {
+   display: none
+}
+
+@container m3-chat-window (max-width:400px) {
+   .m3-site .m3-chat-financial-config {
+      padding: 10px;
+      gap: 8px
+   }
+}
+/* Module 3 financial decision support; scoped to result components. */
+.m3-financial-planning { display:grid; gap:14px; min-width:0; }
+.m3-financial-planning h3 { color:#6b45a2; margin:0; }
+.m3-decision-card { border:1px solid #ded6ec; border-left:4px solid #865bc2; border-radius:12px; padding:14px; min-width:0; }
+.m3-decision-card h4 { margin:0 0 8px; }
+.m3-decision-card .m3-money-list { max-width:none; font-variant-numeric:tabular-nums; }
+
+.m3-timeline-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+.m3-timeline-grid h5 { font-size:1rem; margin:0 0 12px; color:#6b45a2; }
+.m3-timeline-grid .m3-money-list { display:block; }
+.m3-timeline-grid dt { margin-top:8px; }
+.m3-timeline-grid dd { margin:2px 0 8px; font-weight:600; }
+/* Academic reference cards retain the shared purple identity and bounded tables. */
+.m3-site .m3-chat [data-classification="academic_reference_information"] .m3-official-amount { color:var(--m3-purple); }
+.m3-site .m3-chat .m3-table-wrap td:last-child { white-space:normal; }
+.m3-site .m3-chat .m3-table-wrap:focus-visible { outline:2px solid var(--m3-purple); outline-offset:3px; }
+.m3-site .m3-chat .m3-table-wrap th { color:var(--m3-purple); }
+.m3-site .m3-chat .m3-information-card, .m3-site .m3-chat .m3-table-wrap { overflow-wrap:anywhere; }
+.m3-site .m3-chat [data-classification="academic_reference_information"] .m3-official-amount { color:#6742a5; white-space:nowrap; font-size:1.6rem; }
+.m3-site .m3-chat .m3-table-wrap table { min-width:720px; }
+.m3-site .m3-chat .m3-table-wrap th { color:#6742a5; }
+.m3-site .m3-chat .m3-table-wrap td:nth-child(2) { min-width:145px; }
+
+/* Phase 6D: answer-first comparisons and passive, collapsible previous results. */
+.m3-site .m3-chat [data-restored-group] { border:1px solid #d8cde9; border-radius:10px; padding:10px; margin:10px 0 18px; background:#faf7ff; }
+.m3-site .m3-chat [data-restored-group]>summary { color:#57328f; font-weight:650; cursor:pointer; }
+.m3-site .m3-chat [data-restored-group] .m3-chat-message { margin:10px 0; }
+.m3-site .m3-chat summary:focus-visible { outline:2px solid #6742a5; outline-offset:3px; }
+@media(max-width:600px) {
+ .m3-site .m3-chat .m3-reference-comparison table { min-width:0; }
+ .m3-site .m3-chat .m3-reference-comparison thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .m3-site .m3-chat .m3-reference-comparison tbody,.m3-site .m3-chat .m3-reference-comparison tr,.m3-site .m3-chat .m3-reference-comparison td { display:block; width:auto; min-width:0; }
+ .m3-site .m3-chat .m3-reference-comparison tr { margin:12px 0; padding:8px 10px; border-left:3px solid #9272bd; background:#fcfaff; }
+ .m3-site .m3-chat .m3-reference-comparison td { padding:3px 0; border:0; }
+ .m3-site .m3-chat .m3-reference-comparison .m3-official-amount { font-size:1.4rem; margin:5px 0; }
+}
+
+@media(min-width:601px) {
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison table { min-width:0; }
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison tbody,.m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison tr,.m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison td { display:block; width:auto; min-width:0; }
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison tr { margin:12px 0; padding:8px 10px; border-left:3px solid #9272bd; background:#fcfaff; }
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison td { padding:3px 0; border:0; }
+ .m3-site .m3-chat .m3-chat-panel:not(.m3-chat-maximized) .m3-reference-comparison .m3-official-amount { font-size:1.4rem; margin:5px 0; }
+}
+
+/* Budget scenarios are session-only and share the existing financial UI. */
+.m3-site .m3-chat .m3-budget-dashboard { min-width:0; overflow-wrap:anywhere; }
+.m3-site .m3-chat .m3-budget-hero { background:#6742a5; color:#fff; border-radius:14px; padding:18px; margin:15px 0; }
+.m3-site .m3-chat .m3-budget-hero p { color:#fff; margin:5px 0; }
+.m3-site .m3-chat .m3-budget-amount { display:block; font-size:1.85rem; line-height:1.2; color:#fff; }
+.m3-site .m3-chat .m3-budget-hero progress { width:100%; height:14px; accent-color:#e5d8ff; }
+.m3-site .m3-chat .m3-budget-shortfall { color:#a3293c; font-size:1.5rem; }
+.m3-site .m3-chat .m3-budget-balance { color:#296746; font-size:1.5rem; }
+.m3-site .m3-chat .m3-budget-dashboard label { display:block; margin:12px 0 5px; font-size:.85rem; font-weight:600; }
+.m3-site .m3-chat .m3-budget-dashboard input { box-sizing:border-box; width:100%; min-width:0; padding:10px; border:1px solid #b9abc9; border-radius:8px; font:inherit; color:#24202b; background:white; }
+.m3-site .m3-chat .m3-budget-dashboard input:focus-visible { outline:2px solid #6742a5; outline-offset:2px; }
+.m3-site .m3-chat .m3-budget-dashboard button { margin-top:12px; }
+.m3-site .m3-chat .m3-budget-dashboard .m3-money-list { grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; font-size:.85rem; }
+
+/* Assistant workspace: geometry remains owned by chat-window in floating and
+   maximized modes. Embedded mode changes only the presentation container. */
+.m3-site .m3-chat { --m3-purple:#6042a6;--m3-ink:#30253f;--m3-muted:#655d70;--m3-line:#e3deeb;--m3-pale:#f1edf8; }
+.m3-site .m3-chat .m3-chat-panel { color:var(--m3-ink);border-color:var(--m3-line);box-shadow:0 8px 30px #30253f16; }
+.m3-site .m3-chat[data-layout="embedded"] .m3-chat-panel:not(.m3-chat-maximized) { position:relative;left:0!important;top:0!important;width:100%!important;height:clamp(480px,calc(100dvh - 240px),840px)!important;border-radius:18px;z-index:1; }
+.m3-site .m3-chat[data-layout="embedded"] .m3-chat-panel:not(.m3-chat-maximized) .m3-chat-resize,
+.m3-site .m3-chat[data-layout="embedded"] .m3-chat-panel:not(.m3-chat-maximized) .m3-chat-size-options { display:none; }
+.m3-site .m3-chat[data-layout="embedded"] .m3-chat-launcher { position:static;box-shadow:none;margin:12px 0; }
+.m3-site .m3-chat .m3-chat-header { background:#6042a6;padding:14px 20px;gap:12px; }
+.m3-site .m3-chat .m3-chat-title { min-width:0;flex:1; }
+.m3-site .m3-chat .m3-chat-header strong { font-size:1.05rem; }
+.m3-site .m3-chat .m3-chat-header small { font-size:.875rem;color:#fff; }
+.m3-site .m3-chat .m3-chat-window-button { font-size:.875rem;min-height:40px;padding:8px;background:#ffffff12; }
+.m3-site .m3-chat .m3-chat-avatar { background:#fff;color:#6042a6; }
+.m3-site .m3-chat .m3-chat-toolbar { padding:8px 18px;gap:8px;background:#fff;position:relative; }
+.m3-site .m3-chat .m3-chat-toolbar button,.m3-site .m3-chat .m3-chat-size-options>summary { font-size:.875rem;min-height:40px;padding:8px 10px; }
+.m3-site .m3-chat .m3-chat-mode { font-size:.875rem;padding:8px 20px;background:#faf8fd;color:#655d70; }
+.m3-site .m3-chat .m3-chat-history { background:#faf9fc;padding:24px;gap:16px;position:relative;scroll-padding:20px; }
+.m3-site .m3-chat .m3-chat-message { font-size:1rem;line-height:1.6;padding:16px 20px;border-radius:14px;box-shadow:none; }
+.m3-site .m3-chat .m3-chat-assistant { background:#fff;border:1px solid #e3deeb; }
+.m3-site .m3-chat .m3-chat-user { background:#6042a6;max-width:85%;color:#fff; }
+.m3-site .m3-chat .m3-chat-reply { font-size:.95rem;min-height:44px;padding:9px 14px;border:1px solid #b6a5d4;border-radius:10px;color:#6042a6;background:#fff; }
+.m3-site .m3-chat .m3-chat-reply:hover:not(:disabled) { background:#f1edf8; }
+.m3-site .m3-chat .m3-chat-reply:disabled { opacity:.55; }
+.m3-site .m3-chat .m3-chat-compose { padding:12px 20px;gap:8px;background:#fff; }
+.m3-site .m3-chat .m3-chat-compose label { font-size:.875rem;color:#655d70; }
+.m3-site .m3-chat .m3-chat-compose textarea { font-size:1rem;line-height:1.5;min-height:54px;padding:12px 14px;border-radius:12px;border-color:#b6a5d4; }
+.m3-site .m3-chat .m3-chat-compose .m3-button { background:#6042a6;min-height:48px;font-size:1rem;border-radius:12px; }
+.m3-site .m3-chat .m3-chat-privacy { padding:0 20px 10px;background:#fff;color:#655d70;font-size:.875rem;flex-shrink:0; }
+.m3-site .m3-chat .m3-chat-privacy summary { min-height:30px; }
+.m3-site .m3-chat .m3-chat-privacy small { display:block;font-size:.875rem;line-height:1.5;padding:6px 0; }
+.m3-site .m3-chat .m3-chat-disclaimer,.m3-site .m3-chat .m3-chat-financial-notice,.m3-site .m3-chat .m3-chat-classification { font-size:.875rem;line-height:1.5; }
+.m3-site .m3-chat .m3-result { padding:0;border:0;background:transparent; }
+.m3-site .m3-chat .m3-information-card { padding:12px 0;border-bottom:1px solid #e3deeb; }
+.m3-site .m3-chat .m3-information-card strong { font-size:1.08rem; }
+.m3-site .m3-chat .m3-information-card .m3-official-amount { font-size:1.8rem; }
+.m3-site .m3-chat .m3-money-list { font-size:1rem;max-width:none;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;font-variant-numeric:tabular-nums; }
+.m3-site .m3-chat .m3-money-list dd { color:#30253f;font-weight:650;overflow-wrap:anywhere;min-width:0; }
+.m3-site .m3-chat .m3-details { margin:10px 0;border-color:#e3deeb; }
+.m3-site .m3-chat .m3-details>summary { padding:12px 0;font-size:.95rem;min-height:44px;color:#6042a6;font-weight:600; }
+.m3-site .m3-chat .m3-source-row p { font-size:.875rem;line-height:1.5; }
+.m3-site .m3-chat .m3-table-wrap { overflow:auto;max-width:100%;min-width:0; }
+.m3-site .m3-chat .m3-table-wrap table { font-size:.95rem; }
+.m3-site .m3-chat .m3-budget-dashboard h3 { margin:0 0 8px;font-size:1.3rem;color:#30253f; }
+.m3-site .m3-chat .m3-budget-identity { color:#655d70;margin-bottom:14px; }
+.m3-site .m3-chat .m3-budget-overview { display:grid;grid-template-columns:minmax(0,1.7fr) minmax(180px,1fr);gap:16px;margin:16px 0; }
+.m3-site .m3-chat .m3-budget-hero { margin:0;padding:22px;background:#6042a6; }
+.m3-site .m3-chat .m3-budget-hero p { font-size:1rem; }
+.m3-site .m3-chat .m3-budget-amount { font-size:clamp(1.7rem,4cqw,2.4rem);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+.m3-site .m3-chat .m3-budget-hero progress { appearance:none;border:0;border-radius:12px;height:10px;background:#ffffff40;margin:12px 0 0;overflow:hidden; }
+.m3-site .m3-chat .m3-budget-hero progress::-webkit-progress-bar { background:#ffffff40;border-radius:12px; }
+.m3-site .m3-chat .m3-budget-hero progress::-webkit-progress-value { background:#e6dcfa;border-radius:12px; }
+.m3-site .m3-chat .m3-budget-hero progress::-moz-progress-bar { background:#e6dcfa; }
+.m3-site .m3-chat .m3-budget-status { display:flex;flex-direction:column;justify-content:center;padding:18px;background:#f1edf8;border-radius:12px;min-width:0; }
+.m3-site .m3-chat .m3-budget-status h4 { margin:0 0 8px;font-size:1rem; }
+.m3-site .m3-chat .m3-budget-status p { font-size:.875rem;color:#655d70; }
+.m3-site .m3-chat .m3-budget-shortfall { color:#a3293c;font-size:1.7rem;font-variant-numeric:tabular-nums; }
+.m3-site .m3-chat .m3-budget-balance { color:#246442;font-size:1.7rem;font-variant-numeric:tabular-nums; }
+.m3-site .m3-chat .m3-budget-notice { color:#655d70;font-size:.875rem;margin:14px 0 8px; }
+.m3-site .m3-chat .m3-budget-dashboard .m3-money-list { font-size:1rem; }
+.m3-site .m3-chat .m3-budget-dashboard form { display:grid;grid-template-columns:1fr 1fr;gap:12px 16px; }
+.m3-site .m3-chat .m3-budget-field { min-width:0; }
+.m3-site .m3-chat .m3-budget-field label { font-size:.95rem;margin:4px 0 8px; }
+.m3-site .m3-chat .m3-budget-field input { font-size:1rem;min-height:46px; }
+.m3-site .m3-chat .m3-budget-dashboard form>details,.m3-site .m3-chat .m3-budget-dashboard form>button,.m3-site .m3-chat .m3-budget-dashboard form>.m3-config-error { grid-column:1/-1; }
+.m3-site .m3-chat .m3-budget-dashboard form>.m3-config-error:empty { display:none; }
+.m3-site .m3-chat .m3-budget-dashboard form>.m3-config-error { color:#a3293c; }
+.m3-site .m3-chat .m3-chat-financial-config,.m3-site .m3-chat .m3-chat-facts { font-size:1rem; }
+.m3-site .m3-chat .m3-chat-financial-config .m3-check,.m3-site .m3-chat .m3-chat-financial-config label,.m3-site .m3-chat .m3-chat-facts label { font-size:.95rem; }
+.m3-site .m3-chat .m3-chat-financial-config input,.m3-site .m3-chat .m3-chat-financial-config select,.m3-site .m3-chat .m3-chat-facts input,.m3-site .m3-chat .m3-chat-facts select { font-size:1rem;min-height:44px; }
+.m3-site .m3-chat :is(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #8061c9;outline-offset:3px; }
+@container m3-chat-window (min-width:960px) {
+ .m3-site .m3-chat .m3-chat-maximized :is(.m3-chat-history,.m3-chat-compose,.m3-chat-toolbar,.m3-chat-mode,.m3-chat-privacy) { padding-left:max(24px,calc((100% - 1240px)/2));padding-right:max(24px,calc((100% - 1240px)/2)); }
+}
+@container m3-chat-window (max-width:620px) {
+ .m3-site .m3-chat .m3-budget-overview { grid-template-columns:1fr; }
+ .m3-site .m3-chat .m3-budget-status { padding:14px 16px; }
+ .m3-site .m3-chat .m3-budget-status p { margin-bottom:6px; }
+ .m3-site .m3-chat .m3-chat-history { padding:14px; }
+ .m3-site .m3-chat .m3-chat-message { padding:14px; }
+ .m3-site .m3-chat .m3-chat-toolbar,.m3-site .m3-chat .m3-chat-mode,.m3-site .m3-chat .m3-chat-compose,.m3-site .m3-chat .m3-chat-privacy { padding-left:12px;padding-right:12px; }
+ .m3-site .m3-chat .m3-chat-header { padding:12px; }
+ .m3-site .m3-chat .m3-chat-avatar { display:none; }
+ .m3-site .m3-chat .m3-chat-controls { flex-shrink:0; }
+ .m3-site .m3-chat .m3-chat-window-button { padding:6px;font-size:.875rem; }
+ .m3-site .m3-chat .m3-budget-dashboard form { grid-template-columns:1fr; }
+ .m3-site .m3-chat .m3-money-list { gap:8px 12px;font-size:.95rem; }
+ .m3-site .m3-chat .m3-chat-user { max-width:95%; }
+ .m3-site .m3-chat .m3-chat-replies { gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .m3-site .m3-chat * { scroll-behavior:auto;animation:none;transition:none; } }
+
+@container m3-chat-window (max-width:400px) { .m3-site .m3-chat .m3-chat-header small { display:none; } }

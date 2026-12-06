@@ -50,3 +50,10 @@ coverage/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Workstation-only compatibility junctions for the pre-refactor running process.
+# Remove their previously tracked entries with the documented manual Git steps.
+/src/
+/public/
+/test/
+/data/nlp/

@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { cents, decimal, round, percentage } = require('../src/finance/money');
+const { cents, decimal, round, percentage } = require('../backend/finance/money');
 
 const academic = require('../database/staging/academic.json');
 const fees = require('../database/staging/fees.json');

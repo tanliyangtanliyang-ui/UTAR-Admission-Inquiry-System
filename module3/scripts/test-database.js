@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const mysql = require('mysql2');
 const { local, connection, identity, redact } = require('./local-mysql');
-const { createDatabasePool } = require('../src/database');
+const { createDatabasePool } = require('../backend/database');
 const db = 'utar_module3_test';
 const prefix = `SYNTH_${crypto.randomBytes(5).toString('hex')}`;
 const results = [];
@@ -152,11 +152,11 @@ async function extendedTests(ev) {
     } finally { await governor.query('SET SESSION timestamp=DEFAULT'); await reader.query('SET SESSION timestamp=DEFAULT'); }
   });
   await test('bounded query timeout cleans up the pooled connection', async () => {
-    const config = require('../src/config'); const pool = createDatabasePool(config.database, { queryTimeoutMs: 50 });
+    const config = require('../backend/config'); const pool = createDatabasePool(config.database, { queryTimeoutMs: 50 });
     try { await denied(() => pool.query('SELECT SLEEP(1)'), ['PROTOCOL_SEQUENCE_TIMEOUT']); } finally { await pool.end(); }
   });
   await test('read-only pool initializes UTC on each checkout', async () => {
-    const config = require('../src/config'); const pool = createDatabasePool(config.database);
+    const config = require('../backend/config'); const pool = createDatabasePool(config.database);
     try { assert.equal(await scalar(pool, 'SELECT @@session.time_zone'), '+00:00'); await denied(() => pool.query('SELECT * FROM content_versions')); } finally { await pool.end(); }
   });
   await test('duplicate primary key rejected independently of natural keys', async () => {
@@ -164,7 +164,7 @@ async function extendedTests(ev) {
     await denied(() => insert(owner, 'campuses', { campus_id: campus, campus_code: `${prefix}_DUP_PK`, campus_name: 'SYNTHETIC duplicate primary key' }), ['ER_DUP_ENTRY']);
   });
   await test('pool acquisition is bounded and late leases are cleaned up', async () => {
-    const config = require('../src/config'); const pool = createDatabasePool(config.database, { acquireTimeoutMs: 80, queryTimeoutMs: 1000 });
+    const config = require('../backend/config'); const pool = createDatabasePool(config.database, { acquireTimeoutMs: 80, queryTimeoutMs: 1000 });
     try {
       const workers = Promise.allSettled(Array.from({ length: 5 }, () => pool.query('SELECT SLEEP(0.3)')));
       await denied(() => pool.query('SELECT 1'), ['DB_ACQUIRE_TIMEOUT']);

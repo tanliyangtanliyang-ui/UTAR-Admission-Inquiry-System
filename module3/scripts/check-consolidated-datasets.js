@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { cents, scaled } = require('../src/finance/money');
+const { cents, scaled } = require('../backend/finance/money');
 
 const root = path.resolve(__dirname, '..');
 const defaultManifest = 'data/consolidated/manifest.json';
@@ -185,7 +185,7 @@ function validateBundle(manifest) {
       assert(artifact && classes.includes(artifact.class) && !keys.has(key) && !paths.has(artifact.file), `Dataset separation or duplicate artifact: ${key}`);
       keys.add(key);
       paths.add(artifact.file);
-      const prefixes = partition === 'A' ? ['database/staging/'] : partition === 'B' ? ['data/simulation/'] : ['test/', 'scripts/test-database.js'];
+      const prefixes = partition === 'A' ? ['database/staging/'] : partition === 'B' ? ['data/simulation/'] : ['tests/', 'scripts/test-database.js'];
       const { resolved, bytes } = readPinned(artifact.file, artifact.sha256, prefixes);
       if (artifact.file.endsWith('.json')) documents[key] = JSON.parse(bytes.toString('utf8'));
       // Never load executable test fixtures. Only the pinned, trusted award data module is loaded.

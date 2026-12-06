@@ -1,7 +1,7 @@
 'use strict';
 
-const { createDatabasePool } = require('../src/database');
-const config = require('../src/config');
+const { createDatabasePool } = require('../backend/database');
+const config = require('../backend/config');
 async function check() {
   const pool = createDatabasePool(config.database);
   try {

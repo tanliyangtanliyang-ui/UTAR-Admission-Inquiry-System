@@ -5,9 +5,9 @@ const fs = require('node:fs');
 const readline = require('node:readline');
 const { Writable } = require('node:stream');
 const { randomBytes } = require('node:crypto');
-const { localDevelopmentPool, loginPath } = require('../src/runtime');
-const { createAdminRepository } = require('../src/admin/repository');
-const { hashPassword } = require('../src/admin/auth');
+const { localDevelopmentPool, loginPath } = require('../backend/runtime');
+const { createAdminRepository } = require('../backend/admin/repository');
+const { hashPassword } = require('../backend/admin/auth');
 const { verifiedWindowsIdentity } = require('./provenance-operations');
 const local = require('./local-mysql');
 
