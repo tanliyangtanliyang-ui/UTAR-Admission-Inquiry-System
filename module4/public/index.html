@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Facilities &amp; Student Life | UTAR Kampar</title>
+  <link rel="stylesheet" href="./bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./campus.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container py-4 py-md-5">
+      <p class="campus-label">Universiti Tunku Abdul Rahman · Kampar Campus</p>
+      <h1>Campus Facilities &amp; Student Life</h1>
+      <p class="lead mb-0">Explore campus, find a place to live, and discover student life at UTAR.</p>
+    </div>
+  </header>
+  <div class="container campus-layout">
+    <aside class="campus-sidebar">
+      <button class="sidebar-toggle" type="button" aria-controls="campus-navigation" aria-expanded="false">Menu</button>
+      <nav id="campus-navigation" class="section-nav" aria-label="Campus information" hidden>
+        <a href="#facilities">Campus facilities</a>
+        <a href="#campus-tour">Virtual campus tour</a>
+        <a href="#accommodation">Accommodation</a>
+        <a href="#student-life">Student life &amp; support</a>
+      </nav>
+    </aside>
+    <main class="pb-5">
+    <section id="facilities">
+      <h2 class="mb-3">Explore campus facilities</h2>
+      <form class="filters row g-3 align-items-end" id="facility-form">
+        <label class="col-md-6">Search by keyword<input class="form-control" name="q" type="search" placeholder="e.g. library" maxlength="200"></label>
+        <label class="col-md-4">Category<select class="form-select" name="category"><option value="">All categories</option><option>Library</option><option>Campus landmarks</option><option>Laboratories</option><option>Sports</option><option>Student services</option><option>Faculties</option><option>Teaching facilities</option><option>Dining</option><option>Transport</option></select></label>
+        <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+      </form>
+      <p id="facility-status" role="status" class="status"></p>
+      <div id="facility-results" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3"></div>
+    </section>
+    <section id="campus-tour">
+      <h2>Virtual campus tour</h2>
+      <a class="btn btn-outline-primary" href="https://study.utar.edu.my/virtual-campus-tour.php">Open UTAR virtual campus tour</a>
+    </section>
+    <section id="accommodation">
+      <h2>Find accommodation</h2>
+      <p>Compare rentals near Kampar Campus. Confirm the final rent and availability with the provider.</p>
+      <form id="housing-form" class="filters">
+        <div class="row g-3">
+          <label class="col-md-4">Maximum room rent (RM/month)<input class="form-control" name="budget" type="number" min="0" max="100000" step=".01"></label>
+          <label class="col-md-4">Room type<select class="form-select" name="roomType"><option value="">Any room type</option><option>Single</option><option>Twin</option><option>Shared</option><option>Studio</option></select></label>
+          <label class="col-md-4">Maximum distance (km)<input class="form-control" name="distance" type="number" min="0" max="100000" step=".01"></label>
+        </div>
+        <fieldset class="mt-3">
+          <legend class="fs-6">Required amenities</legend>
+          <div id="amenities" class="d-flex flex-wrap gap-3"></div>
+        </fieldset>
+        <p class="small text-secondary mt-3 mb-0">The budget filter uses published room-level rates, including advertised starting prices. Provider-only ranges appear when no budget or room type is selected.</p>
+        <div class="d-flex gap-2 mt-3"><button class="btn btn-primary">Apply filters</button><button class="btn btn-outline-secondary" type="reset">Clear filters</button></div>
+      </form>
+      <p id="housing-status" role="status" class="status"></p>
+      <div class="compare-bar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <span id="selection-status" aria-live="polite">Select at least two listings to compare.</span>
+        <button id="compare" type="button" class="btn btn-primary" disabled>Compare selected</button>
+      </div>
+      <div id="housing-results" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3"></div>
+      <div id="comparison" tabindex="-1" class="mt-3"></div>
+    </section>
+    <section id="student-life">
+      <h2>Student life &amp; support</h2>
+      <form class="filters row g-3 align-items-end" id="life-form">
+        <label class="col-md-4">Topic<select class="form-select" name="type"><option value="clubs">Clubs &amp; societies</option><option value="events">Campus events</option><option value="international">International student support</option><option value="faqs">Frequently asked questions</option><option value="contacts">Department contacts</option></select></label>
+        <label class="col-md-3" id="club-category">Club category<select class="form-select" name="category"><option value="">All categories</option><option>Course-based</option><option>Culture, arts &amp; interests</option><option>Sports, recreation &amp; volunteering</option></select></label>
+        <label class="col-md-3" id="faq-category" hidden>FAQ category<select class="form-select" name="category" disabled><option value="">All questions</option><option>Accommodation</option><option>Campus safety</option></select></label>
+        <label class="col-md">Search by keyword<input class="form-control" name="q" type="search" maxlength="200"></label>
+        <div class="col-md-auto"><button class="btn btn-primary w-100">Search</button></div>
+      </form>
+      <p id="life-status" role="status" class="status"></p>
+      <div id="life-results" class="row row-cols-1 row-cols-md-2 g-3"></div>
+    </section>
+    </main>
+  </div>
+</body>
+</html>
