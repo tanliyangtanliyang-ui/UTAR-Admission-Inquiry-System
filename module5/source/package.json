@@ -1,0 +1,22 @@
+{
+  "name": "utar-admission-chatbot-m5",
+  "version": "1.0.0",
+  "description": "UCCA2513 Module 5: Admission Status Tracking & Contact Support Module",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mysql2": "^3.11.3",
+    "nodemailer": "^6.9.15",
+    "socket.io": "^4.8.0"
+  }
+}

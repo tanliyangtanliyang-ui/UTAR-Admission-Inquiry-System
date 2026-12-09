@@ -55,3 +55,12 @@ Thumbs.db
 **/database/backups/
 *.dmp
 my.ini
+
+# Integrated demonstration local state (never distribute)
+/integration/runtime/
+/integration/phase*-verification.json
+/integration/phase*-activation.json
+/integration/phase*-implementation.json
+/integration/source-manifest.json
+/integration/assistant-source-manifest.json
+/integration/demo-verification.json
