@@ -40,8 +40,8 @@
     },
     {
       "path": "integration/demo-guide.md",
-      "bytes": 14675,
-      "sha256": "90848466925cfd3a414d45fd53e8fdeaf593f050fdca3e951ead4472217f8c19"
+      "bytes": 14716,
+      "sha256": "05ec2d87f2b6e3bbc281b861f5eefe271715e730bdf761638ca7351ae794bbe4"
     },
     {
       "path": "integration/enabled-assistants.json",
@@ -140,8 +140,8 @@
     },
     {
       "path": "integration/tests/demo-cases.cjs",
-      "bytes": 16633,
-      "sha256": "26ad1d24e4f7caf6f94141ff69d179e88ca1c428f057b97b879456a536b57f14"
+      "bytes": 16663,
+      "sha256": "41e9472624fbfce211d530bdddb37abea5aba2ace98a8b04bcf3ee296edb0113"
     },
     {
       "path": "integration/tests/demo-driver.cjs",
@@ -155,8 +155,8 @@
     },
     {
       "path": "integration/tests/demo-verify.cjs",
-      "bytes": 9008,
-      "sha256": "33d1cb20b375440fdf32eae103efa7f2917872c99553e76b6075e50c6224d814"
+      "bytes": 9131,
+      "sha256": "a7ebef694fe25a6377bf1875fbc9d8bc2b92eb99be7ce50e73640c8bbd63499e"
     },
     {
       "path": "integration/tests/frontend-loader.cjs",
@@ -180,8 +180,8 @@
     },
     {
       "path": "module1/backend/public/app.js",
-      "bytes": 11360,
-      "sha256": "d9bed9dad9ebe52a985aab83d2143821db976e5530e03c57294b5e5ace604d70"
+      "bytes": 11432,
+      "sha256": "09a637d0dfe5978c318d9f7c621b9814db8127d5bffa0949226ba7b06a41a424"
     },
     {
       "path": "module1/backend/public/conversation-state.mjs",
@@ -230,13 +230,13 @@
     },
     {
       "path": "module1/backend/public/specialized-providers.mjs",
-      "bytes": 18343,
-      "sha256": "6cb4b0678b9061f1ceb45ed536b0c2068c304d949e4fc717e857bccb8e976d6e"
+      "bytes": 17473,
+      "sha256": "6a5d13db7df79a1f388288a4cbe0a0141daaccbd3d4b8e51c63f99701decf5ef"
     },
     {
       "path": "module1/backend/public/specialized-view.mjs",
-      "bytes": 12039,
-      "sha256": "8075e07ef0563e8b2d939f8363c17be60851f3b860995e4a369bed299a093209"
+      "bytes": 13794,
+      "sha256": "7a3468f28a85957c5ebb35adc25769488442e896c7992c5d0a1b87025416f4ce"
     },
     {
       "path": "module1/backend/public/unichat-logo.png",

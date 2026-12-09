@@ -20,16 +20,35 @@ function ui(){
 function descendants(node){return[node,...node.children.flatMap(descendants)]}
 function textContent(node){return descendants(node).map(child=>child.text).join(' ')}
 
-test('club directory displays every result in the chosen category with its links',async()=>{
+test('club directory filters in the same message and preserves the selection on rerender',async()=>{
  const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
  const controls=ui(),root=controls.el('div');
- const records=require('../fixtures/student-clubs.json').filter(club=>club.campus==='Sungai Long'&&club.category==='Course-based');
- renderSpecialized(root,{module:'module4',data:{clubDirectory:true,records}},controls);
- const nodes=descendants(root);
- assert(records.length>6);
- assert.equal(nodes.filter(node=>node.tag==='article').length,records.length);
- assert.equal(nodes.filter(node=>node.tag==='a').length,records.length+records.filter(club=>club.details_url).length);
- assert(!textContent(root).includes('More matching references'));
+ const create=controls.el;
+ let change;
+ controls.el=(...args)=>{
+  const node=create(...args);
+  if(node.tag==='select')node.addEventListener=(_event,listener)=>{change=listener};
+  return node;
+ };
+ const records=require('../fixtures/student-clubs.json').filter(club=>club.campus==='Sungai Long');
+ const message={module:'module4',data:{campus:'Sungai Long',clubDirectory:true,records}};
+ renderSpecialized(root,message,controls);
+ const select=descendants(root).find(node=>node.tag==='select');
+ const cards=node=>descendants(node).filter(child=>child.tag==='article');
+ assert.equal(cards(root).length,0);
+ select.value='Course-based';
+ change();
+ const courseBased=records.filter(club=>club.category==='Course-based');
+ assert.equal(cards(root).length,courseBased.length);
+ assert.equal(descendants(root).filter(node=>node.tag==='a').length,courseBased.length+courseBased.filter(club=>club.details_url).length);
+ select.value='Non-course-based';
+ change();
+ assert.equal(cards(root).length,records.length-courseBased.length);
+ assert.equal(descendants(root).find(node=>node.tag==='select'),select);
+ const rebuilt=controls.el('div');
+ renderSpecialized(rebuilt,message,controls);
+ assert.equal(descendants(rebuilt).find(node=>node.tag==='select').value,'Non-course-based');
+ assert.equal(cards(rebuilt).length,cards(root).length);
 });
 
 test('housing comparison places the selected properties in columns with corresponding values',async()=>{

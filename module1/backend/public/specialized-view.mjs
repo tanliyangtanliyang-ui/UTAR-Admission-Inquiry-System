@@ -162,16 +162,8 @@ function renderHousingComparison(records,ui){
  return wrap;
 }
 
-export function renderSpecialized(root,message,ui){
- const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
- root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
- if(d.contextNotice){const context=ui.el('details',null,'uc-admission-context');context.append(ui.el('summary','Programme applicability'),ui.el('p',d.contextNotice));root.append(context)}
- const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
- const text=structured?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
-
- if(message.module==='module4'&&d.housingComparison&&d.records?.length>1){
-  root.append(renderHousingComparison(d.records,ui));
- }else if(Array.isArray(d.records)){
+function renderRecords(root,message,ui){
+ const d=message.data;
   if(!d.records.length)root.append(ui.el('p','No retained records match these filters. Availability and missing fields are not assumed.'));
   const cards=message.module==='module4'&&d.records.length>1?ui.el('div',null,'uc-campus-card-grid'):root;
   for(const r of d.clubDirectory?d.records:d.records.slice(0,6)){
@@ -197,6 +189,61 @@ export function renderSpecialized(root,message,ui){
   }
   if(cards!==root)root.append(cards);
   if(!d.clubDirectory&&d.records.length>6){const more=ui.el('details');more.append(ui.el('summary','More matching references'));renderSpecialized(more,{...message,data:{records:d.records.slice(6)}},ui);root.append(more)}
+}
+
+const clubSelections=new WeakMap();
+
+function renderClubDirectory(root,message,ui){
+ const data=message.data,records=data.records||[];
+ const categories=[...new Set(records.map(record=>record.category))].filter(Boolean);
+ const otherCategories=categories.filter(category=>category!=='Course-based');
+ const filters=[
+  ...categories.filter(category=>category==='Course-based'),
+  ...(otherCategories.length?['Non-course-based',...otherCategories]:[])
+ ];
+ const label=ui.el('label',null,'uc-exact-comparison');
+ label.append(ui.el('span','Club category for '+data.campus));
+ const select=ui.el('select');
+ select.setAttribute('data-local-filter','');
+ const status=ui.el('p');
+ status.setAttribute('role','status');
+ const results=ui.el('div');
+ for(const category of ['',...filters]){
+  const option=ui.el('option',category||'Choose a category');
+  option.value=category;
+  select.append(option);
+ }
+ select.value=clubSelections.get(data)||'';
+ function updateResults(){
+  const category=select.value;
+  clubSelections.set(data,category);
+  results.replaceChildren();
+  status.textContent='';
+  status.hidden=!category;
+  if(!category)return;
+  const matches=records.filter(record=>category==='Non-course-based'?record.category!=='Course-based':record.category===category);
+  status.textContent=matches.length+' '+(matches.length===1?'club':'clubs');
+  renderRecords(results,{...message,data:{...data,records:matches}},ui);
+ }
+ select.addEventListener('change',updateResults);
+ label.append(select);
+ root.append(label,status,results);
+ updateResults();
+}
+
+export function renderSpecialized(root,message,ui){
+ const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
+ root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
+ if(d.contextNotice){const context=ui.el('details',null,'uc-admission-context');context.append(ui.el('summary','Programme applicability'),ui.el('p',d.contextNotice));root.append(context)}
+ const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
+ const text=structured?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
+
+ if(message.module==='module4'&&d.clubDirectory){
+  renderClubDirectory(root,message,ui);
+ }else if(message.module==='module4'&&d.housingComparison&&d.records?.length>1){
+  root.append(renderHousingComparison(d.records,ui));
+ }else if(Array.isArray(d.records)){
+  renderRecords(root,message,ui);
  }
  if(d.housingAlternatives?.length){const extra=ui.el('details');extra.append(ui.el('summary','Possible matches and unknown values (not definite matches)'));for(const record of d.housingAlternatives){const item=ui.el('p',record.name+' — '+(record.filterMatch==='possible'?'Possible match: part of the retained range may fit; confirm the exact room and price.':'Unknown: a required retained value is missing; confirm before relying on it.'));extra.append(item);if(record.rent_from!=null&&record.rent_to!=null)extra.append(ui.el('p','Retained rent range: RM'+record.rent_from+'–'+record.rent_to));else if(record.monthly_rent!=null)extra.append(ui.el('p',(record.is_starting_price?'Retained starting rent: RM':'Retained monthly rent: RM')+record.monthly_rent));else extra.append(ui.el('p','Exact rent needs confirmation.'));if(record.distance_km!=null)extra.append(ui.el('p','Retained distance: '+record.distance_km+' km'));if(record.source_url)extra.append(ui.link('Retained housing source',record.source_url))}root.append(extra)}
  if(d.applicant){const a=d.applicant;root.append(ui.el('h4',a.name+' — FICTIONAL'),ui.el('p',a.reference),ui.el('p','Demonstration status: '+a.status))}

@@ -369,8 +369,8 @@ module.exports=[
     "feature": "Student clubs",
     "question": "Which student clubs are retained for Kampar?",
     "context": "Reset",
-    "inputs": "Select Course-based and General interest in turn, then open a club source.",
-    "expected": "Category buttons precede results; Engineering Society and Japanese Culture Club appear under their respective categories.",
+    "inputs": "Use the category dropdown to switch between Course-based and General interest in the same message.",
+    "expected": "The category dropdown precedes results; Engineering Society and Japanese Culture Club appear under their respective categories.",
     "evidence": "UTAR Department of Student Affairs directories",
     "status": "PENDING"
   },
