@@ -21,7 +21,7 @@ export function initOfficialInformation(root, { api = createFinancialApi() } = {
   }
   function programmeOptions(){
     const selected=programme.value;programme.replaceChildren();option(programme,'',api.academicReference?'Select a source-backed programme':'Select a published programme');const term=search.value.trim().toLowerCase();
-    const rows=catalogue.filter(r=>[r.data.name,r.academicOffering?.displayLabel,r.academicOffering?.qualificationLevel,...(r.data.aliases||[])].filter(Boolean).some(s=>s.toLowerCase().includes(term)));
+    const rows=catalogue.filter(r=>[r.data.name,r.data.faculty,r.academicOffering?.displayLabel,r.academicOffering?.qualificationLevel,...(r.data.aliases||[])].filter(Boolean).some(s=>s.toLowerCase().includes(term)));
     for(const [id,label] of new Map(rows.map(r=>[r.scope.programmeId,r.academicOffering?.displayLabel||r.data.name+' · '+r.data.campus])).entries())option(programme,id,label);
     if([...programme.options].some(o=>o.value===selected))programme.value=selected;
     programme.disabled=!catalogue.length;selectors();

@@ -445,6 +445,43 @@
 .m3-site .m3-result p:last-child {
   margin-bottom:0
 }
+.m3-site .m3-result .m3-funding-conditions {
+  margin:8px 0;
+  padding-left:1.35rem
+}
+.m3-site .m3-result .m3-funding-conditions li {
+  margin:0 0 .55rem
+}
+.m3-site .m3-result .m3-funding-conditions ul {
+  margin:.25rem 0;
+  padding-left:1.2rem
+}
+.m3-site .m3-result .m3-funding-conditions li > strong,
+.m3-site .m3-result .m3-funding-meta strong {
+  display:inline;
+  margin-bottom:0
+}
+.m3-site .m3-result .m3-funding-section-title {
+  margin-top:.75rem;
+  margin-bottom:.35rem;
+  font-size:.88rem;
+  color:var(--m3-purple)
+}
+.m3-site .m3-result .m3-funding-tracks {
+  display:grid;
+  gap:.65rem;
+  margin:.45rem 0
+}
+.m3-site .m3-result .m3-funding-track {
+  padding:.55rem .75rem;
+  border:1px solid var(--m3-line);
+  border-radius:8px;
+  background:#fff
+}
+.m3-site .m3-result .m3-funding-track > strong {
+  color:var(--m3-purple);
+  margin-bottom:.3rem
+}
 .m3-site .m3-result[data-state="error"] {
   border-color:#a44432;
   background:#fff3ee

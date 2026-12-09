@@ -903,6 +903,46 @@ html.m3-chat-viewport-lock body {
 .m3-site .m3-chat .m3-information-card>p {
    margin-bottom: 9px
 }
+.m3-site .m3-chat .m3-information-card .m3-funding-conditions li>strong,
+.m3-site .m3-chat .m3-information-card .m3-funding-meta strong {
+   display: inline;
+   font-size: inherit;
+   margin-bottom: 0
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-section-title {
+   display: block;
+   margin: .85rem 0 .35rem;
+   font-size: .92rem;
+   color: var(--m3-purple)
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-tracks {
+   display: grid;
+   gap: .7rem;
+   margin: .5rem 0
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-track {
+   padding: .6rem .8rem;
+   border: 1px solid var(--m3-line);
+   border-radius: 10px;
+   background: #faf8fd
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-track>strong {
+   display: block;
+   font-size: .9rem;
+   color: var(--m3-purple);
+   margin-bottom: .35rem
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-conditions {
+   margin: .35rem 0;
+   padding-left: 1.3rem
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-conditions li {
+   margin: 0 0 .45rem
+}
+.m3-site .m3-chat .m3-information-card .m3-funding-conditions ul {
+   margin: .3rem 0;
+   padding-left: 1.2rem
+}
 
 
 /* Financial summary presentation */

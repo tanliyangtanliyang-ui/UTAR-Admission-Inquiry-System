@@ -60,7 +60,9 @@ function render(state){
   if(m.type==='mixed'){
    for(const [name,module]of [['Handle financial topic','module3'],['Switch to general','module1']]){const b=ui.el('button',name);b.type='button';b.addEventListener('click',()=>core.chooseMixed(module));content.append(b)}
   }
-  for(const action of m.actions||[]){const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));content.append(b)}
+  const actionHost=row.owner==='module2'&&(m.actions||[]).length?ui.el('div',null,'uc-admission-actions'):content;
+  for(const action of m.actions||[]){const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));actionHost.append(b)}
+  if(actionHost!==content)content.append(actionHost);
   if(!valid)for(const n of content.querySelectorAll('button,input,select,textarea'))n.disabled=true;
   const node=ui.message(content,row.role==='user'?'user':'bot',row.createdAt);node.dataset.owner=row.owner;node.dataset.rowId=String(row.id);fragment.append(node);
  }

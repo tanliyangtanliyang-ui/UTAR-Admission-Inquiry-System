@@ -17,23 +17,28 @@ export function createReferenceDialogue({api,getContext,setContext,onProgrammeCh
  const read=(resource,p={},signal)=>api.readInformation('information/'+resource,p,signal);
  async function load(signal){if(!programmes){const d=await read('programmes',{},signal);programmes=d.records||[];}return programmes;}
  async function awards(signal){if(!funding){const [a,b]=await Promise.all([read('scholarships',{},signal),read('financial-assistance',{},signal)]);funding=consolidateFunding([...(a.records||[]),...(b.records||[])]);}return funding;}
+ const facultyLabel=value=>typeof value==='string'?value.replace(/\s+/g,' ').trim().replace(/\bL\s+ee Kong Chian\b/i,'Lee Kong Chian').replace(/\s*\([^)]*\)\s*$/,'').trim():null;
+ function fundingView(r,profile){const record={...r,fundingRelevance:fundingRelevance(r,profile,academicFacts,programmes||[])},byFaculty=new Map();const add=(faculty,name,basis)=>{faculty=facultyLabel(faculty);if(!faculty)return;let item=byFaculty.get(faculty);if(!item){item={faculty,programmes:new Set(),bases:new Set()};byFaculty.set(faculty,item);}if(name)item.programmes.add(name);item.bases.add(basis);};if(typeof r.data.faculty==='string')add(r.data.faculty,null,'faculty-listed');for(const restriction of record.fundingRelevance.restrictions||[])for(const id of restriction.programmeIdentityIds||[]){const p=(programmes||[]).find(row=>row.academicOffering?.programmeIdentityId===id);if(p?.data.faculty)add(p.data.faculty,p.data.name,restriction.kind==='preferred_programmes'?'preferred':'programme-listed');}return{...record,facultyAssociations:[...byFaculty.values()].map(item=>({faculty:item.faculty,programmes:[...item.programmes],bases:[...item.bases]}))};}
  function remember(data){last=data;shown=data.records.slice(0,data.selection==='named'?data.records.length:4).map(r=>r.id+':'+r.versionId);data.presentationId='reference-'+(++presentation);presentations.set(data.presentationId,data);return data;}
  function recordPresented(data,ids){const response=presentations.get(data.presentationId);if(response){last=response;shown=[...new Set(ids)];}}
  function sourcePacket(all=false){if(!last)return packet([text('Which programme or funding scheme would you like a source for?', [topic('Programme fees','fees'),topic('Scholarships','scholarships')])]);const records=!last.records.length&&last.supportingRecords?last.supportingRecords:all?last.records:last.records.filter(r=>shown.includes(r.id+':'+r.versionId));return packet([{type:'sources',data:{...last,records,sourceRecords:deduplicateSources(records),sourceScope:all?'complete_requested_result':'claims_presented',notice:!last.records.length?'These sources support the programme listing only. They do not establish the withheld fee or resolve the fee conflict.':'These are retained official sources, not a fresh live website retrieval.'}}]);}
  function reset(){activeTopic='fees';academicFacts={};selected=null;last=null;shown=[];failed=null;request=null;comparisonState=null;provided={};informationType='fees';revision++;presentations.clear();}
  function followups(r){return [topic('Benefits','benefits'),topic('Requirements','requirements'),topic('Sources','sources'),...(r.kind==='scholarship_information'?[topic('Other scholarships','scholarships')]:[topic('Other funding options','assistance')])];}
  async function scheme(r,focus=null){
+  await load();
   activeTopic=r.kind==='scholarship_information'?'scholarships':'assistance';informationType=activeTopic;
-  r={...r,fundingRelevance:fundingRelevance(r,inquiryContext(),academicFacts,programmes)};
+  r=fundingView(r,inquiryContext());
   selected={...r,sources:[...r.sources].sort((a,b)=>{const score=s=>{const url=s.url.toLowerCase();if(/faq|external-scholarships?|external-loans?|types-of-scholarships/.test(url))return -5;const terms=normalizeReference(r.data.title).split(' ').filter(w=>w.length>3&&!['scholarship','students','undergraduate'].includes(w));return terms.filter(t=>normalizeReference(decodeURIComponent(url)).includes(t)).length+(url.endsWith('.php')?1:0);};return score(b)-score(a);})};r=selected;failed=null;const data=remember({schemaVersion:1,status:'available',mode:'academic_reference',classification:'academic_reference_information',selection:'named',focus,records:[r],programmeCategoryEligibilityFilteringApplied:false});
   const messages=[{type:'official',resource:'information/'+(r.kind==='scholarship_information'?'scholarships':'financial-assistance'),data}];
   if(focus==='qualification'&&r.versionId==='258')messages.unshift(text('For STPM, the general tuition-scholarship matrix lists 3 As for 100%, 2 As for 50% and 1 A for 25%. Medicine and health-science programmes use separate criteria. This is source information, not a decision that you qualify.'));
   if(focus==='qualification')messages.unshift(text('The retained criteria below are general information. Your qualification or grades alone do not establish an individual award or a permitted fee reduction.'));
   messages.push(text('What would you like to check about this scheme?',followups(r)));return packet(messages);
  }
- async function discover(kind,past=false,signal,general=false){
+ async function discover(kind,past=false,signal,general=false,searchTerm=null){
+  await load(signal);
   selected=null;failed=null;activeTopic=kind==='scholarship_information'?'scholarships':'assistance';informationType=activeTopic;const profile=inquiryContext(),contextual=Boolean(profile.fields.qualificationLevel.value||profile.fields.studentCategory.value),all=(await awards(signal)).filter(r=>r.kind===kind);
-  let records=selectFunding(all,{onlyPast:past,includePast:past}).map(r=>({...r,fundingRelevance:fundingRelevance(r,profile,academicFacts,programmes)}));
+  let records=selectFunding(all,{onlyPast:past,includePast:past}).map(r=>fundingView(r,profile));
+  if(searchTerm==='grant')records=records.filter(r=>/\bgrants?\b/i.test(r.data.title||r.data.name||''));
   if(contextual&&!general&&!past)records=records.filter(r=>['potentially_relevant','additional_information_required'].includes(r.fundingRelevance.status));
   records.sort((a,b)=>(a.fundingRelevance.status==='additional_information_required'?0:1)-(b.fundingRelevance.status==='additional_information_required'?0:1));
   const data=remember({schemaVersion:1,status:'available',mode:'academic_reference',classification:'academic_reference_information',selection:past?'past':general?'general_browse':'discovery',presentationProgrammes:unique((programmes||[]).filter(r=>r.scope.programmeId===getContext().programmeId)),records,emptyMessage:records.length?null:(past?'No retained past scheme matches this selection.':contextual&&!general?'The retained evidence does not establish a relevant funding scheme for this inquiry. This does not establish that no funding exists; current applications and individual eligibility remain unconfirmed.':'No relevant funding reference is established for this selection; current applications remain unconfirmed.'),fundingScope:general?'General browse, not personalized recommendations.':contextual?'References with an explicit connection to the inquiry; remaining requirements are unknown.':'General discovery; no student profile has been established.',programmeCategoryEligibilityFilteringApplied:false});
@@ -126,7 +131,7 @@ export function createReferenceDialogue({api,getContext,setContext,onProgrammeCh
  async function turn(value,{signal}={}){
   const raw=value.trim(),n=normalizeReference(raw),c=getContext();
   provided=Object.fromEntries([['studentCategory',/\b(?:malaysian|international|local|domestic|foreign|overseas)\b/.test(n)],['studyMode',/\b(?:full|part) time\b/.test(n)],['campus',/\b(?:kampar|sungai long)\b/.test(n)],['deliveryVariant',/\b(?:conventional|2u2i|work based learning|wbl)\b/.test(n)],['qualification',/\b(?:undergraduate|foundation|bachelor|master|phd|doctor|msc|mphil|postgraduate)\b/.test(n)]].filter(([,yes])=>yes).map(([k])=>[k,'explicit']));
-  const explicitTopic=/\b(?:fees?|tuition|cost|price|estimate|calculate)\b/.test(n)?'fees':/\b(?:curriculum|curricula|study structures?|subjects?|duration|credits)\b/.test(n)?'curriculum':/\b(?:financial assistance|funding|loans?|assistance|ptptn|mara|epf)\b/.test(n)?'assistance':/\b(?:scholarships?|awards?)\b/.test(n)?'scholarships':null;
+  const explicitTopic=/\b(?:fees?|tuition|cost|price|estimate|calculate)\b/.test(n)?'fees':/\b(?:curriculum|curricula|study structures?|subjects?|duration|credits)\b/.test(n)?'curriculum':/\b(?:financial assistance|funding|loans?|assistance|ptptn|mara|epf)\b/.test(n)?'assistance':/\b(?:scholarships?|awards?|grants?)\b/.test(n)?'scholarships':null;
   const inheritedTopic=!explicitTopic&&/^(?:how about|what about|and |change (?:back )?to|full time|part time|malaysian|international)/.test(n);
   if(explicitTopic)activeTopic=explicitTopic;
   informationType=activeTopic;
@@ -168,6 +173,7 @@ export function createReferenceDialogue({api,getContext,setContext,onProgrammeCh
   if(resolution.matches.length&&/\b(?:fees?|tuition|cost|price|how much|switch|change)\b/.test(n)||resolution.explicitQualification&&/\b(?:fees?|cost|tuition)\b/.test(n))selected=null;
   const sourceRequest=/\b(?:sources?|references?|where.*(?:information|figures?|answer).*from|where did you get|evidence)\b/.test(n);
   const sourceAll=/\b(?:all|complete|entire)\b.*\b(?:sources?|references?|catalogue)\b/.test(n);
+  if(/^(?:(?:utar )?(?:student|study|education|university) )?grants?$/.test(n))return discover('scholarship_information',false,signal,true,'grant');
   const fundingFollow=inheritedTopic&&['scholarships','assistance'].includes(activeTopic)&&(!selected||resolution.matches.length||resolution.explicitQualification||/\b(?:malaysian|international|full time|part time)\b/.test(n));
   const schemeIntent=fundingFollow||/\b(?:scholarships?|grants?|rebates?|funding|assistance|loans?|ptptn|mara|tesp|epf|kwsp|achievers|sibling|requirements|conditions|benefits|cover)\b/.test(n);
   const schemeFollow=!['fees','curriculum'].includes(explicitTopic)&&selected&&/\b(?:it|its|they|their|requirements|conditions|benefits|cover|stpm|a level|uec|foundation|four as|4 as|three as|3 as|deadline)\b/.test(n);
@@ -179,7 +185,7 @@ export function createReferenceDialogue({api,getContext,setContext,onProgrammeCh
    if(rows.length){const same=rows.length===1&&old.programmeId===rows[0].scope.programmeId;await onProgrammeChange();setContext(rows.length===1?{programmeId:rows[0].scope.programmeId,offeringId:rows[0].academicOffering.offeringId,...(category?{studentCategory:category}:{}),...(mode||same&&old.studyMode?{studyMode:mode||old.studyMode}:{})}:category?{studentCategory:category}:{});request={kind:'funding_context',rows};}
    else if(resolution.explicitQualification&&!named.length&&!schemeFollow){
     await onProgrammeChange();selected=null;academicFacts={};setContext(category?{studentCategory:category}:{});
-    const generic=n.replace(/\b(?:what|which|scholarships?|available|for|international|malaysian|phd|doctor|masters?|bachelor|undergraduate|postgraduate|students?|programmes?|me|are|how|about|any|funding|financial|assistance|loans?)\b/g,'').trim()==='';
+    const generic=n.replace(/\b(?:what|which|scholarships?|available|for|international|malaysian|phd|doctor|masters?|bachelor|foundation|undergraduate|postgraduate|students?|programmes?|me|are|how|about|any|funding|financial|assistance|loans?)\b/g,'').trim()==='';
     const population=generic?unique(programmes).filter(p=>resolution.qualificationTypes.length?resolution.qualificationTypes.includes(qualificationType(p.data.name)):/\bundergraduate\b/.test(n)?p.academicOffering.qualificationLevel==='undergraduate':p.academicOffering.qualificationLevel==='postgraduate'):[];
     request={kind:'funding_context',rows:population};unknownFundingScope=!generic;
    }
@@ -190,8 +196,8 @@ export function createReferenceDialogue({api,getContext,setContext,onProgrammeCh
   if(named.length===1){if(sourceRequest){await scheme(named[0]);return sourcePacket();}return scheme(named[0],/stpm|as\b|cgpa/.test(n)?'qualification':/cover|benefit/.test(n)?'benefits':/requirement|condition/.test(n)?'requirements':null);}
   if(named.length>1){failed='scheme';return packet([text('I found more than one scheme. Which one do you mean?',named.slice(0,5).map(r=>identify(r.data.title,r.id)))]);}
   if(schemeFollow){if(sourceRequest)return sourcePacket(sourceAll);return scheme(selected,/stpm|as\b|cgpa/.test(n)?'qualification':/cover|benefit/.test(n)?'benefits':/requirement|condition/.test(n)?'requirements':null);}
-  if(/\b(?:scholarships?|funding|financial assistance|loans?)\b/.test(n)&&!/(?:named|called|tell me about)/.test(n)&&!/^browse all /.test(n)&&!/(?:past|expired|historical|closed)/.test(n)){
-   return discover(/scholarship/.test(n)?'scholarship_information':'financial_assistance',false,signal);
+  if(/\b(?:scholarships?|grants?|funding|financial assistance|loans?)\b/.test(n)&&!/(?:named|called|tell me about)/.test(n)&&!/^browse all /.test(n)&&!/(?:past|expired|historical|closed)/.test(n)){
+   return discover(/scholarship|grant/.test(n)?'scholarship_information':'financial_assistance',false,signal);
   }
   return programmeTurn(raw,resolution,signal);
  }

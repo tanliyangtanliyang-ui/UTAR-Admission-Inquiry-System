@@ -8,6 +8,259 @@ export function element(tag, text, className) {
   return node;
 }
 
+export function cleanFundingText(value) {
+  let text=String(value??'').normalize('NFKC').replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n').trim();
+  if(!text)return '';
+  text=text
+    .replace(/(\d)\.\s+(\d)/g,'$1.$2')
+    .replace(/(\d\.\d)\s+(0{1,2})\b/g,'$1$2')
+    .replace(/(\d)\s*[-–—]\s*(?=\d)/g,'$1–')
+    .replace(/\bm\s+onthly\b/g,'monthly')
+    .replace(/\ba\s+nnual\b/g,'annual')
+    .replace(/\bp\s+lacement\b/g,'placement')
+    .replace(/\bMala\s+y\s+sian\b/g,'Malaysian')
+    .replace(/\bsupervisio\s+n\b/g,'supervision')
+    .replace(/\bfinancial\s+ly\b/g,'financially')
+    .replace(/\bm\s+ust\b/g,'must')
+    .replace(/\bb\s+y\b/g,'by')
+    .replace(/\bd\s+o\s+not\b/g,'do not')
+    .replace(/\bi\s+n\s+(?=extra-curricular)/g,'in ')
+    .replace(/\bTzu-\s+Chi\b/g,'Tzu-Chi')
+    .replace(/\bSelected Programmed\s*:/gi,'Selected Programmes:')
+    .replace(/\/=\s*p\.?a\.?/gi,' p.a.')
+    .replace(/\/\s*=\s*p\.?a\.?/gi,' p.a.')
+    .replace(/\(\s+/g,'(')
+    .replace(/\s+\)/g,')')
+    .replace(/[ \t]+([,.;:?!])/g,'$1')
+    .replace(/[ \t]{2,}/g,' ')
+    .trim();
+  return /^[-–—•●▪\s]+$/.test(text)?'':text;
+}
+
+function fundingTracks(values) {
+  const raw=(Array.isArray(values)?values:[values]).map(cleanFundingText).filter(Boolean);
+  if(!raw.length)return [];
+  if(raw.some(x=>x.includes('|'))){
+    const expanded=raw.flatMap(x=>x.split(/\s*\|\s*/)).map(cleanFundingText).filter(Boolean);
+    const seen=new Set(),unique=[];
+    for(const part of expanded){
+      const key=part.toLowerCase().replace(/\s+/g,' ').trim();
+      if(!seen.has(key)){seen.add(key);unique.push(part);}
+    }
+    return unique.map(u=>[u]);
+  }
+  return [raw];
+}
+
+function fundingConditionParts(value) {
+  let text=cleanFundingText(value);
+  if(!text)return[];
+  // Protect "Qualification - requirement" key-value dashes before splitting dash-bullets.
+  text=text.replace(/\b(STPM\/A-Level|STPM|A-Level|Foundation|Matriculation\/Diploma|Diploma\/Matriculation)\s+-\s+(?=(?:minimum|CGPA|cumulative)\b)/gi,'$1: ')
+    .replace(/(^|\n)\s*(?:[-–—•●▪]\s*)+/g,'$1')
+    .replace(/\s+(?:[-–—]|[•●▪])\s+(?=[A-Z0-9("']|\([a-z0-9]+\)|[a-z]{1,3}[.)]\s)/g,'\n')
+    .replace(/([.?!])\s+(?=(?:Selected Programmes|Eligible Programmes|Preferred programme of study|Scholarship Eligibility)\s*:)/gi,'$1\n');
+  const topStarters=[
+    'Open to full-time students','Open to students who are in Year','Minimum CGPA of',
+    'Applicants actively involve','Priority may be given','Applicants must not be holding',
+    'Applicable to applicants','The final list of sponsored','Selected sponsored students may',
+    'Community service with Taiwan','Annual disbursement capped','Covers programme fees',
+    'Internship compulsory and career','First/Second year undergraduates must'
+  ];
+  const topRe=new RegExp('(\\S+)\\s+(?=(?:'+topStarters.join('|')+'))','g');
+  text=text.replace(topRe,(m,prev)=>/^(?:or|and|of|in|for|with|as|by|to|the|a|an|(?:\(?[a-z]{1,3}|\d{1,2})[.)]\)?)$/i.test(prev)?m:prev+'\n');
+  return text.split(/\n+/).map(part=>part.replace(/^\s*(?:[-–—•●▪]\s*)+/,'').trim()).filter(Boolean);
+}
+
+function splitFundingSubClauses(body) {
+  let s=body.replace(/\s+(?=Foundation in (?:Science|Arts) leading to:)/gi,'\n');
+  s=s.replace(/(\S+)\s+(?=Bachelor\s+(?:of|in)\s+)/g,(m,prev)=>
+    /^(?:pursuing|into|for|in|the|or|and|to|a|an|any|following|selected|below|full-time|part-time|this|each|their|related|first|undergraduate|:)$/i.test(prev)?m:prev+'\n');
+  const subStarters=[
+    'The student shall','Enrolled into','Active participation in',
+    'Applicants actively involved','Unified Examination of Chinese Schools',
+    'Foundation:','Australian TER:','STPM:\\s*minimum','Matriculation/Diploma:',
+    'A-Level:\\s*minimum','Recognized foundation/Diploma','International Baccalaureate:',
+    'Economics/Actuarial','Marketing/Business','Engineering \\(',
+    'Engineering and Technology \\(','Information Technology and Computing \\(',
+    'Information Technology/Computer Science','Information Technology, Information Systems',
+    'Business and Management \\(','Environment and Safety \\(',
+    'Biology/Food Science','Built Environment and Construction Management',
+    'Quantity Surveying\\b','Property and Real Estate Management',
+    'Technology and Digital\\b','Business and Finance\\b',
+    'Sustainability and Environmental Science','Psychology and Human Resource Management',
+    'Electrical Engineering\\b','Civil Engineering/Mechanical Engineering',
+    'ICT \\(','Accounting/Finance/Commerce','Data Science, Computer Science',
+    'Business, Finance, and related fields','Multimedia\\b','Human Resource\\b',
+    'IT Related programmes','BBA \\(Honours\\)'
+  ];
+  const subRe=new RegExp('(\\S+)\\s+(?=(?:'+subStarters.join('|')+'))','g');
+  s=s.replace(subRe,(m,prev)=>
+    /^(?:or|and|of|in|for|with|as|by|to|the|a|an|following|below|studies|programmes|qualification|qualifications|:)$/i.test(prev)?m:prev+'\n');
+  if(/(?:,\s*OR\s+){2,}/.test(s))s=s.replace(/,\s*OR\s+/g,'\n');
+  let lines=s.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length===1&&lines[0].length>220){
+    const sent=lines[0].replace(/([a-z0-9)])\.\s+(?=[A-Z][a-z])/g,(m,prev)=>
+      /^(?:Sdn|Bhd|Dr|Mr|Ms|Mrs|Prof|Ir|No|St|vs|etc|e\.g|i\.e|p\.a|B\.B\.S|M\.B\.B\.S)$/i.test(prev)?m:prev+'.\n');
+    const parts=sent.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    if(parts.length>1)lines=parts;
+  }
+  return lines;
+}
+
+function enumeratedFundingItems(value) {
+  const matches=[...value.matchAll(/(^|\s)\(?([a-z]{1,3}|\d{1,2})[.)]\)?\s+/gi)];
+  if(matches.length<2)return null;
+  const markers=matches.map(match=>match[2].toLowerCase());
+  const roman=['i','ii','iii','iv','v','vi','vii','viii','ix','x','xi','xii','xiii','xiv','xv','xvi','xvii','xviii','xix','xx'];
+  const alpha=markers[0]==='a'&&markers.every((marker,index)=>{
+    if(marker.length!==1)return false;
+    const code=marker.charCodeAt(0);
+    if(code<97||code>122)return false;
+    if(index===0)return true;
+    const prev=markers[index-1].charCodeAt(0);
+    return code>=prev&&code-prev<=2;
+  });
+  const romanList=!alpha&&markers[0]==='i'&&markers.every((marker,index)=>{
+    const pos=roman.indexOf(marker);
+    if(pos<0)return false;
+    if(index===0)return true;
+    const prev=roman.indexOf(markers[index-1]);
+    return pos>=prev&&pos-prev<=2;
+  });
+  const numeric=markers[0]==='1'&&markers.every((marker,index)=>{
+    const num=Number(marker);
+    if(!Number.isInteger(num)||num<1)return false;
+    if(index===0)return true;
+    const prev=Number(markers[index-1]);
+    return num>=prev&&num-prev<=2;
+  });
+  if(!alpha&&!romanList&&!numeric)return null;
+  const prefix=value.slice(0,matches[0].index).trim();
+  if(/^(?:No\.|CGPA|Year|Band|Semester|Trimester)$/i.test(prefix.split(/\s+/).pop()||''))return null;
+  return{
+    prefix,
+    items:matches.map((match,index)=>{
+      let item=value.slice(match.index+match[0].length,matches[index+1]?.index??value.length).trim();
+      if(numeric)item=item.replace(/;\s*and\s*$/i,'').trim();
+      return item;
+    }).filter(Boolean)
+  };
+}
+
+function appendFundingText(target,value) {
+  const label=/^([^:]{2,80}):\s*(.*)$/.exec(value);
+  if(!label){target.append(element('span',value));return;}
+  target.append(element('strong',label[1]+':'));
+  if(label[2])target.append(element('span',' '+label[2]));
+}
+
+function appendFundingListItem(list,value) {
+  const item=element('li'),group=/^([^:()]{2,60})\s*\(([^()]+)\)$/.exec(value);
+  if(group&&group[2].includes(',')&&!/^\s*(?:Priority|including|e\.g\.|i\.e\.|for|except|subject|up to|at least)/i.test(group[2])){
+    item.append(element('strong',group[1].trim()));
+    const sublist=element('ul');
+    for(const entry of group[2].split(',').map(part=>part.trim()).filter(Boolean))sublist.append(element('li',entry));
+    item.append(sublist);
+    list.append(item);
+    return;
+  }
+  const label=/^([^:]{2,80}):\s*(.+)$/.exec(value);
+  if(label){
+    const enumeration=enumeratedFundingItems(label[2]);
+    if(enumeration){
+      item.append(element('strong',label[1]+':'));
+      if(enumeration.prefix)item.append(element('span',' '+enumeration.prefix));
+      const sublist=element('ul');
+      for(const entry of enumeration.items)appendFundingListItem(sublist,entry);
+      item.append(sublist);
+      list.append(item);
+      return;
+    }
+    const subs=splitFundingSubClauses(label[2]);
+    if(subs.length>1){
+      item.append(element('strong',label[1]+':'));
+      const sublist=element('ul');
+      for(const sub of subs)appendFundingListItem(sublist,sub);
+      item.append(sublist);
+      list.append(item);
+      return;
+    }
+  }
+  appendFundingText(item,value);
+  list.append(item);
+}
+
+function renderFundingTrackList(target,values) {
+  const list=element('ul',null,'m3-funding-conditions');
+  for(const value of values){
+    for(const part of fundingConditionParts(value)){
+      const enumeration=enumeratedFundingItems(part);
+      if(enumeration){
+        const item=element('li');
+        if(enumeration.prefix)appendFundingText(item,enumeration.prefix);
+        const sublist=element('ul');
+        for(const entry of enumeration.items)appendFundingListItem(sublist,entry);
+        item.append(sublist);list.append(item);
+        continue;
+      }
+      const label=/^([^:]{2,80}):\s*(.+)$/.exec(part);
+      if(label){
+        appendFundingListItem(list,part);
+        continue;
+      }
+      const subs=splitFundingSubClauses(part);
+      if(subs.length>1){
+        for(const sub of subs)appendFundingListItem(list,sub);
+      }else appendFundingListItem(list,part);
+    }
+  }
+  if(list.children.length)target.append(list);
+  return list;
+}
+
+export function renderFundingConditions(target,values) {
+  const tracks=fundingTracks(values);
+  if(!tracks.length)return null;
+  if(tracks.length===1)return renderFundingTrackList(target,tracks[0]);
+  const container=element('div',null,'m3-funding-tracks');
+  for(const [index,track]of tracks.entries()){
+    const block=element('section',null,'m3-funding-track');
+    block.append(element('strong','Option '+(index+1)));
+    renderFundingTrackList(block,track);
+    container.append(block);
+  }
+  target.append(container);
+  return container;
+}
+
+export function fundingPreviewText(value,maxLength=220) {
+  const tracks=fundingTracks(value);
+  if(!tracks.length)return '';
+  const flattened=tracks.map((track,idx)=>{
+    const parts=track.flatMap(fundingConditionParts).flatMap(part=>{
+      const enumeration=enumeratedFundingItems(part);
+      if(enumeration)return [enumeration.prefix,enumeration.items.join('; ')].filter(Boolean);
+      return splitFundingSubClauses(part);
+    });
+    const joined=parts.join(' · ');
+    return tracks.length>1?'Option '+(idx+1)+': '+joined:joined;
+  }).filter(Boolean).join(' | ');
+  if(!flattened||flattened.length<=maxLength)return flattened;
+  const trimmed=flattened.slice(0,Math.max(20,maxLength-1)).replace(/\s+\S*$/,'').trim();
+  return (trimmed||flattened.slice(0,maxLength-1).trim())+'…';
+}
+
+function hasStructuredFundingDetail(value,maxLength=220) {
+  const tracks=fundingTracks(value);
+  if(!tracks.length)return false;
+  if(tracks.length>1)return true;
+  const parts=tracks[0].flatMap(fundingConditionParts);
+  if(parts.length>1)return true;
+  if(parts[0]&&splitFundingSubClauses(parts[0]).length>1)return true;
+  return cleanFundingText(value).length>maxLength;
+}
+
 export function renderBudgetReview(target,message){
  target.replaceChildren(element('h3','Confirm your study budget'),element('p',programmeName(message.programme.data)+' · '+message.programme.data.campus+' · '+message.studentCategory+(message.studyMode?' · '+message.studyMode.replaceAll('_',' '):'')));
  if(message.changeNotice)target.append(element('p',message.changeNotice));
@@ -129,13 +382,22 @@ export function renderOfficial(target, result, resource = 'programme-information
         for (const [label, key] of [['Tuition range', 'tuition'], ['Other fees', 'otherFees'], ['Published total range', 'totalFees']]) card.append(element('p', label + ': ' + money(p[key].minimum) + ' – ' + money(p[key].maximum)));
         card.append(element('p', 'Shared group only. Endpoints and midpoints are not individual programme prices. Components are not automatically summed.'), element('p', 'Tax: ' + (p.taxNote ?? 'Unconfirmed')));
       } else if (record.kind === 'scholarship_information') {
-        card.append(element('p', 'Benefit / coverage: ' + (p.benefit ?? 'Unconfirmed — not zero')), element('p', 'Availability: ' + (p.availability ?? 'Confirm with the sponsor')));
+        const benefitPreview=fundingPreviewText(p.benefit,220);
+        card.append(element('p', 'Benefit / coverage: ' + (benefitPreview || 'Unconfirmed — not zero')), element('p', 'Availability: ' + (cleanFundingText(p.availability) || 'Confirm with the sponsor')));
         const conditions = detail('Criteria, deadlines and restrictions', card);
-        for (const [label, key] of [['Sponsor', 'sponsor'], ['Duration', 'durationNote'], ['Renewal', 'renewal'], ['Application / deadline', 'deadline'], ['Stacking restrictions', 'stacking']]) conditions.append(element('p', label + ': ' + (p[key] ?? 'Unconfirmed — not zero')));
-        const list = element('ul'); for (const condition of p.conditions) list.append(element('li', condition)); conditions.append(list, element('p', 'Informational conditions only. No eligibility decision or monetary reduction has been calculated.'));
+        if (hasStructuredFundingDetail(p.benefit, 220)) {
+          conditions.append(element('strong', 'Benefit and coverage', 'm3-funding-section-title'));
+          renderFundingConditions(conditions, p.benefit);
+        }
+        for (const [label, key] of [['Sponsor', 'sponsor'], ['Duration', 'durationNote'], ['Renewal', 'renewal'], ['Application / deadline', 'deadline'], ['Stacking restrictions', 'stacking']]) conditions.append(element('p', label + ': ' + (cleanFundingText(p[key]) || 'Unconfirmed — not zero')));
+        if (p.conditions?.length) {
+          conditions.append(element('strong', 'Eligibility and conditions', 'm3-funding-section-title'));
+          renderFundingConditions(conditions, p.conditions);
+        }
+        conditions.append(element('p', 'Informational conditions only. No eligibility decision or monetary reduction has been calculated.'));
       } else if (record.kind === 'financial_assistance') {
-        card.append(element('p', p.routeType.replaceAll('_', ' ')), element('p', p.description ?? 'Provider-specific conditions require confirmation.'));
-        for (const condition of p.conditions || []) card.append(element('p', condition));
+        card.append(element('p', p.routeType.replaceAll('_', ' ')), element('p', fundingPreviewText(p.description, 220) || 'Provider-specific conditions require confirmation.'));
+        if (p.conditions?.length) renderFundingConditions(card, p.conditions);
         card.append(element('p', ['loan', 'savings_withdrawal'].includes(p.routeType) ? 'Financing does not reduce educational liability.' : 'Any award or amount requires the provider’s decision.'));
       }
       if (record.sources[0]) {
@@ -489,16 +751,31 @@ function renderAcademicReference(target, result, resource, programme, displayLim
       if(record.fundingRelevance)card.append(element('p',fundingSummary(record.fundingRelevance)),element('p','Benefit type: '+record.fundingRelevance.financialBenefitType.replaceAll('_',' ')));
       if (record.referenceRelevanceNote) card.append(element('p', record.referenceRelevanceNote));
       if (p.routeType && !record.fundingRelevance) card.append(element('p', p.routeType === 'savings_withdrawal' ? 'Education savings withdrawal' : p.routeType === 'loan' ? 'Study loan' : p.routeType.replaceAll('_', ' ')));
-      card.append(element('p', (p.benefit&&p.benefit.length>220?p.benefit.slice(0,215)+'… Full benefit below.':p.benefit) || ((p.routeType === 'loan' || p.routeType === 'savings_withdrawal') ? 'Helps finance education; provider requirements apply.' : 'The available source does not specify the benefit.')));
+      const benefitPreview=fundingPreviewText(p.benefit,220);
+      const summaryBenefit=benefitPreview||((p.routeType==='loan'||p.routeType==='savings_withdrawal')?'Helps finance education; provider requirements apply.':'The available source does not specify the benefit.');
+      card.append(element('p', summaryBenefit + (hasStructuredFundingDetail(p.benefit, 220) && benefitPreview.endsWith('…') ? ' Full benefit below.' : '')));
       if(!record.fundingRelevance&&p.conditions?.length)card.append(element('p','Programme, academic and provider requirements apply; expand requirements below.'));
       if (p.routeType === 'loan' || p.routeType === 'savings_withdrawal') card.append(element('p', 'Financing does not reduce your tuition liability.'));
       else if(!record.fundingRelevance)card.append(element('p', 'General criteria only; individual eligibility and an award are not determined.'));
       const conditions = detail(result.focus === 'benefits' ? 'Full benefit and conditions' : 'Requirements, benefit and application dates', card);
       if(record.fundingRelevance&&fundingSummary(record.fundingRelevance)!==record.fundingRelevance.note)conditions.append(element('p',record.fundingRelevance.note));
-      if (p.benefit&&p.benefit.length>220) conditions.append(element('p', p.benefit));
-      if (p.conditions?.length) { const list = element('ul'); for (const c of p.conditions) list.append(element('li', c)); conditions.append(list); } else conditions.append(element('p', 'Detailed eligibility conditions need confirmation from the provider.'));
-      for (const [label, key] of [['Application dates', 'deadline'], ['Continuing requirements', 'renewal'], ['Combining awards', 'stacking'], ['Availability', 'availability']]) if (p[key]) conditions.append(element('p', label + ': ' + p[key]));
-      if (result.focus === 'requirements' || result.focus === 'qualification') conditions.open = true;
+      if (hasStructuredFundingDetail(p.benefit, 220)) {
+        conditions.append(element('strong', 'Benefits and coverage', 'm3-funding-section-title'));
+        renderFundingConditions(conditions, p.benefit);
+      }
+      if (p.conditions?.length) {
+        conditions.append(element('strong', 'Eligibility and conditions', 'm3-funding-section-title'));
+        renderFundingConditions(conditions,p.conditions);
+      } else conditions.append(element('p', 'Detailed eligibility conditions need confirmation from the provider.'));
+      for (const [label, key] of [['Application dates', 'deadline'], ['Continuing requirements', 'renewal'], ['Combining awards', 'stacking'], ['Availability', 'availability']]) {
+        const cleaned=cleanFundingText(p[key]);
+        if (cleaned) {
+          const row=element('p',null,'m3-funding-meta');
+          row.append(element('strong',label+':'),element('span',' '+cleaned));
+          conditions.append(row);
+        }
+      }
+      if (['benefits','requirements','qualification'].includes(result.focus)) conditions.open = true;
     }
     const facts = detail('Source dates and important qualifications', card);
     renderSources(facts, deduplicateSources([record]));

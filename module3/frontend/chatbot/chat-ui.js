@@ -10,7 +10,7 @@ const HISTORY_MAX_CHARS = 300000;
 const HISTORY_MAX_RECORDS = 30;
 const HISTORY_MAX_AGE = 12 * 60 * 60 * 1000;
 const HISTORY_TAGS = new Set(['div','section','p','span','strong','small','dl','dt','dd','details','summary','ul','ol','li','table','caption','thead','tbody','tr','th','td','a']);
-const HISTORY_CLASSES = new Set(['m3-result','m3-information-card','m3-simulation-label','m3-official-amount','m3-chat-financial-summary','m3-chat-disclaimer','m3-chat-amount-label','m3-chat-amount','m3-money-list','m3-chat-savings','m3-chat-cash-box','m3-chat-financial-notice','m3-details','m3-table-wrap','m3-reference-comparison','m3-source-row','m3-chat-classification']);
+const HISTORY_CLASSES = new Set(['m3-result','m3-information-card','m3-simulation-label','m3-official-amount','m3-chat-financial-summary','m3-chat-disclaimer','m3-chat-amount-label','m3-chat-amount','m3-money-list','m3-chat-savings','m3-chat-cash-box','m3-chat-financial-notice','m3-details','m3-table-wrap','m3-reference-comparison','m3-source-row','m3-chat-classification','m3-funding-conditions','m3-funding-tracks','m3-funding-track','m3-funding-section-title','m3-funding-meta']);
 function historyLink(value) {
   if (typeof value !== 'string' || value.length > 2048) return null;
   try {

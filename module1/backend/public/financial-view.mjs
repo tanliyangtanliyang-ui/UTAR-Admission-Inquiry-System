@@ -4,26 +4,76 @@ import {createForms} from './financial-forms.mjs';
 function compactFunding(target,message,onPresented){
  const data=message.data,records=[...new Map(data.records.map(r=>[r.id+':'+r.versionId,r])).values()];
  target.append(R.element('h3',/scholarships/.test(message.resource)?'Scholarship references':'Financial assistance'));
- target.append(R.element('p','Retained source references, not an eligibility decision. No current application window is confirmed; check conditions with the sponsor.'));
+ target.append(R.element('p','Reference information only. Current application windows and individual eligibility are unconfirmed.','uc-funding-disclosure'));
  const list=R.element('div');target.append(list);let shown=0;
- const paint=()=>{list.replaceChildren();for(const r of records.slice(0,shown)){
-  const p=r.data||{},card=R.element('article',null,'uc-funding-card');card.append(R.element('h4',p.title||'Funding reference'));
-  card.append(R.element('p',(p.benefit||p.description||'Coverage requires confirmation.').length>190?(p.benefit||p.description).slice(0,187)+'…':p.benefit||p.description||'Coverage requires confirmation.'));
-  card.append(R.element('p','Availability: '+(p.availability||r.availabilityCategory?.replaceAll('_',' ')||'Not established; check with sponsor')));
-  if(['expired','confirmed_closed','historical_reference','conflicting'].includes(r.availabilityCategory))card.append(R.element('strong','Not confirmed currently open.'));
-  if(p.conditions?.length){const condition=String(p.conditions[0]);card.append(R.element('p','Key condition: '+(condition.length>180?condition.slice(0,177)+'…':condition)))}
-  if(p.stacking)card.append(R.element('p','Combining awards: '+p.stacking));
-  if(['loan','savings_withdrawal'].includes(p.routeType))card.append(R.element('p','This provides funding; it does not reduce study costs.'));
-  const details=R.element('details');details.append(R.element('summary','Requirements, application and sources'));
-  if(p.benefit||p.description)details.append(R.element('p',p.benefit||p.description));
-  for(const [key,label]of [['sponsor','Sponsor'],['durationNote','Duration'],['renewal','Renewal'],['deadline','Application timing']])if(p[key])details.append(R.element('p',label+': '+p[key]));
-  const conditions=R.element('ul');for(const x of p.conditions||[])conditions.append(R.element('li',x));details.append(conditions);
-  for(const x of r.limitations||[])if(!/review|human approv|audit|verification workflow|dataset|version|capture/i.test(x))details.append(R.element('p',x));
-  for(const source of r.sources||[]){const href=globalThis.UniChatSecurity.safeUrl(source.url);if(!href)continue;const a=R.element('a','Official source');a.href=href;a.target='_blank';a.rel='noopener noreferrer';details.append(a);if(source.collectedAt)details.append(R.element('p','Source captured: '+source.collectedAt));}
-  card.append(details);list.append(card);
- }if(shown<records.length){const b=R.element('button','More reference options');b.type='button';b.addEventListener('click',()=>{shown+=2;paint()});list.append(b)}
- onPresented?.(data,records.slice(0,shown).map(r=>r.id+':'+r.versionId));
- };shown=2;paint();if(message.supportingText?.length){const extra=R.element('details');extra.append(R.element('summary','Applicability and next steps'));for(const t of message.supportingText)extra.append(R.element('p',t));target.append(extra)}
+ const availability={confirmed_open:'Open in source window · verify dates',recurring_or_continuous:'Recurring · confirm current window',future_window:'Upcoming · verify dates',unconfirmed:'Availability unconfirmed',conflicting:'Conflicting dates · confirm with sponsor',confirmed_closed:'Closed',expired:'Past scheme',historical_reference:'Historical reference'};
+ const boilerplate=/retained official.source information|catalogue listing|general scheme information only|catalogue recurrence|current application|individual eligibility|does not establish|does not confirm admission|official calculation authority/i;
+ const fundingGroups=rows=>{
+  const faculties=new Map(),general=[];
+  for(const r of rows){
+   const associations=[...new Map((r.facultyAssociations||[]).filter(x=>typeof x.faculty==='string'&&x.faculty).map(x=>[x.faculty,x])).values()];
+   if(!associations.length)general.push(r);
+   for(const association of associations){if(!faculties.has(association.faculty))faculties.set(association.faculty,[]);faculties.get(association.faculty).push({record:r,association});}
+  }
+  return[
+   ...[...faculties].map(([title,items])=>({title,items,note:'Retained criteria explicitly name programme(s) in this faculty; this does not establish eligibility for every programme.'})),
+   ...(general.length?[{title:'General / faculty not specified',items:general.map(record=>({record,association:null})),note:'The retained record does not establish a faculty-specific connection. Check its conditions; this does not mean every faculty is eligible.'}]:[])
+  ];
+ };
+ const fundingCard=(r,association)=>{
+  const p=r.data||{},card=R.element('article',null,'uc-funding-card'),summary=R.element('div',null,'uc-funding-summary');
+  summary.append(R.element('h5',p.title||'Funding reference'));
+  summary.append(R.element('span',availability[r.availabilityCategory]||'Availability needs confirmation','uc-funding-status'));
+   const rawCoverage=p.benefit||p.description;
+   const coverage=R.fundingPreviewText(rawCoverage,155)||(['loan','savings_withdrawal'].includes(p.routeType)?'Helps finance education; provider requirements apply.':'Coverage requires confirmation.');
+   summary.append(R.element('p',coverage,'uc-funding-benefit'));
+   card.append(summary);
+   const linked=association?.programmes||[],bases=association?.bases||[];
+   if(linked.length)card.append(R.element('p',(bases.includes('preferred')?'Source mentions preferred programme(s): ':'Source names programme(s): ')+[...new Set(linked)].join(', ')+'. This is not an eligibility decision.','uc-funding-faculty-note'));
+   else if(bases.includes('faculty-listed'))card.append(R.element('p','Faculty listed in the retained record; individual eligibility is unconfirmed.','uc-funding-faculty-note'));
+   if(['loan','savings_withdrawal'].includes(p.routeType))card.append(R.element('p','Funding route; it does not reduce study costs.','uc-funding-note'));
+   const details=R.element('details');
+   details.append(R.element('summary','Eligibility, application and sources'));
+   const cleanedBenefit=R.cleanFundingText(p.benefit);
+   if(cleanedBenefit&&(cleanedBenefit!==coverage||coverage.endsWith('…'))){
+    details.append(R.element('strong','Benefits & coverage','uc-funding-section-title'));
+    R.renderFundingConditions(details,p.benefit);
+   }
+   for(const[key,label]of[['sponsor','Sponsor'],['durationNote','Duration'],['renewal','Renewal'],['deadline','Application timing'],['stacking','Combining awards']]){
+    const val=R.cleanFundingText(p[key]);
+    if(!val)continue;
+    const row=R.element('p',null,'uc-funding-meta');
+    row.append(R.element('strong',label+':'),R.element('span',' '+val));
+    details.append(row);
+   }
+   if(p.conditions?.length){
+    details.append(R.element('strong','Eligibility & conditions','uc-funding-section-title'));
+    R.renderFundingConditions(details,p.conditions);
+   }else details.append(R.element('p','Detailed eligibility conditions require confirmation from the provider.'));
+  for(const x of r.limitations||[])if(!/review|human approv|audit|verification workflow|dataset|version|capture/i.test(x)&&!boilerplate.test(x))details.append(R.element('p',x));
+  for(const source of r.sources||[]){
+   const href=globalThis.UniChatSecurity.safeUrl(source.url);
+   if(!href)continue;
+   const a=R.element('a','Official source');a.href=href;a.target='_blank';a.rel='noopener noreferrer';details.append(a);
+   if(source.collectedAt)details.append(R.element('p','Source captured: '+source.collectedAt.slice(0,10)));
+  }
+  card.append(details);
+  return card;
+ };
+ const paint=()=>{
+  list.replaceChildren();
+  const groups=fundingGroups(records.slice(0,shown)),hasGeneral=groups.some(group=>group.title==='General / faculty not specified');
+  for(const group of groups){
+   const section=R.element('details',null,'uc-funding-group');
+   section.open=group.title==='General / faculty not specified'||groups.length===1||(!hasGeneral&&group===groups[0]);
+   section.append(R.element('summary',group.title),R.element('p',group.note,'uc-funding-group-note'));
+   for(const item of group.items)section.append(fundingCard(item.record,item.association));
+   list.append(section);
+  }
+  if(shown<records.length){const b=R.element('button','More reference options');b.type='button';b.addEventListener('click',()=>{shown+=2;paint()});list.append(b)}
+  onPresented?.(data,records.slice(0,shown).map(r=>r.id+':'+r.versionId));
+ };
+ shown=2;paint();if(message.supportingText?.length){const extra=R.element('details');extra.append(R.element('summary','Applicability and next steps'));for(const t of message.supportingText)extra.append(R.element('p',t));target.append(extra)}
 }
 
 export function renderFinancial(target,message,{dispatch,sendText,recordPresented,isBusy}){

@@ -172,6 +172,62 @@ test('source URL and money formatting preserve exact strings and reject unsafe v
   assert.equal(core.money('9007199254740993.01'), 'RM9,007,199,254,740,993.01');
 });
 
+test('funding conditions split dash-delimited requirements and nest programme lists', t => {
+  fakeDocument(t);
+  const root=new NodeView();
+  renderers.renderFundingConditions(root,['- - Open to Malaysian citizen from age 17-25 years old - Academic requirements: Minimum 3As or CGPA 3.33 in STPM/Matriculation/A-Level/Foundation/Diploma The student shall obtain CGPA of at least 3.33 for 1st semester degree result Enrolled into the programme of study as first degree on full time basis at UTAR Active participation in extracurricular/sport activities - Applicant must not be in receipt of financial aid from other Foundation/other state government/Corporation scholarship or study loan - Monthly household income of RM5,000 and below (B40) - Good track records with no previous alleged/actual criminal case - Preferred programme of study: a) Engineering (Chemical Engineering, Electrical and Electronic Engineering, Electronics Engineering, Industrial Engineering, Materials Engineering, Mechanical Engineering, Mechatronic Engineering) b) Information Technology (Business Information Systems, Computer Engineering, Software Engineering)']);
+  const list=root.children[0],academic=list.children[1],preferred=list.children[5],facultyList=preferred.children[1];
+  assert.equal(list.tag,'ul');
+  assert.equal(list.children.length,6);
+  assert.match(list.children[0].textContent,/Open to Malaysian citizen from age 17[–-]25/);
+  assert.match(academic.textContent,/Academic requirements:/);
+  assert.match(academic.textContent,/3As or CGPA 3.33/);
+  assert.equal(academic.children[1].tag,'ul');
+  assert.equal(academic.children[1].children.length,4);
+  assert.match(preferred.children[0].textContent,/Preferred programme of study:/);
+  assert.equal(facultyList.tag,'ul');
+  assert.equal(facultyList.children.length,2);
+  assert.equal(facultyList.children[0].children[1].children.length,7);
+  assert.equal(facultyList.children[1].children[1].children.length,3);
+  assert.doesNotMatch(root.textContent,/^- -| - Applicant/);
+});
+
+test('funding renderer optimizes all scholarship and financial assistance records cleanly', t => {
+  fakeDocument(t);
+  const { readReference } = require('../backend/academic-reference');
+  assert.equal(renderers.cleanFundingText('-'), '');
+  assert.equal(renderers.cleanFundingText('RM30,000/=p.a. · CGPA 3. 0 00'), 'RM30,000 p.a. · CGPA 3.000');
+  const trimmed=renderers.fundingPreviewText('- First benefit - Second benefit with more words to trim cleanly', 40);
+  assert.doesNotMatch(trimmed, /^-/);
+  assert.match(trimmed, /First benefit · Second benefit/);
+  assert(trimmed.endsWith('…'));
+
+  const scholarships = readReference('scholarship_information', {});
+  const assistance = readReference('financial_assistance', {});
+  for (const response of [scholarships, assistance]) {
+    const root = new NodeView();
+    renderers.renderOfficial(root, response, response.records[0].kind === 'scholarship_information' ? 'information/scholarships' : 'information/financial-assistance', null, 300);
+    assert.doesNotMatch(root.textContent, /Selected Programmed:|3\. 0 00|\/=p\.a\.|Mala y sian|m onthly/);
+  }
+
+  // Multi-track deduplication and Option sections
+  const tracks = new NodeView();
+  renderers.renderFundingConditions(tracks, ['Track A | Track A']);
+  assert.equal(tracks.children[0].tag, 'ul');
+  const multi = new NodeView();
+  renderers.renderFundingConditions(multi, ['1. First condition; and 2. Second condition | 1. Alt first; and 2. Alt second']);
+  assert.equal(multi.children[0].className, 'm3-funding-tracks');
+  assert.equal(multi.children[0].children.length, 2);
+
+  // Source quirks: skipped/repeated enumeration markers and concatenated degree lists
+  const quirks = new NodeView();
+  renderers.renderFundingConditions(quirks, ['Fields: a) One b) Two d) Three']);
+  assert.equal(quirks.children[0].children[0].children[1].children.length, 3);
+  const degrees = new NodeView();
+  renderers.renderFundingConditions(degrees, ['Selected Programmed: Bachelor of Accounting (Honours) Bachelor of Finance (Honours)']);
+  assert.equal(degrees.children[0].children[0].children[1].children.length, 2);
+});
+
 class NodeView {
   constructor(tag = '', text = '') { this.tag = tag; this.value = text; this.children = []; this.dataset = {}; }
   set textContent(value) { this.value = String(value); this.children = []; }

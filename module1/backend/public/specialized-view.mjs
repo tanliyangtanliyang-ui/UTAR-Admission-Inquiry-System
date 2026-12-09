@@ -1,8 +1,77 @@
+function renderAdmissionAnswer(root,card,ui){
+ const sources=items=>[...new Set((items||[]).map(item=>item.source).filter(Boolean))];
+ const sourceDisclosure=items=>{
+  const refs=sources(items);if(!refs.length)return;
+  const details=ui.el('details',null,'uc-admission-sources');
+  details.append(ui.el('summary','Sources ('+refs.length+')'));
+  refs.forEach((url,index)=>details.append(ui.link('Reference '+(index+1),url)));
+  root.append(details);
+ };
+ if(card.type==='eligibility'){
+  const items=card.items||[],passed=items.filter(item=>item.ok===true).length,failed=items.filter(item=>item.ok===false).length,unknown=items.filter(item=>item.ok===null).length;
+  const tone=/does not meet/i.test(card.status)?'not-met':/conditions?/i.test(card.status)?'conditional':/check with admissions/i.test(card.status)?'unconfirmed':'met';
+  const result=ui.el('section',null,'uc-admission-result '+tone);
+  result.setAttribute('aria-label','Hypothetical eligibility result');
+  result.append(ui.el('strong',card.status,'uc-admission-status'));
+  result.append(ui.el('p',items.length?passed+' met · '+failed+' not met · '+unknown+' need confirmation:'+
+   ' counts cover the displayed criteria.':'No matching published criteria were found.'));
+  root.append(result);
+  if(items.length){
+   const details=ui.el('details',null,'uc-admission-details');
+   details.append(ui.el('summary','Review assessment criteria ('+items.length+')'));
+   const list=ui.el('ul',null,'uc-admission-list');
+   for(const item of items){
+    const state=item.ok===true?'Met':item.ok===false?'Not met':'Needs confirmation';
+    const row=ui.el('li',null,item.ok===true?'met':item.ok===false?'not-met':'unconfirmed');
+    row.append(ui.el('strong',state+': '+item.label));
+    if(item.value)row.append(ui.el('span','Answer: '+item.value));
+    if(item.note)row.append(ui.el('span',item.note));
+    list.append(row);
+   }
+   details.append(list);
+   root.append(details);
+  }
+  sourceDisclosure(items);
+  return true;
+ }
+ if(card.type==='steps'){
+  const items=card.steps||[];
+  root.append(ui.el('h4','Application steps'));
+  const list=ui.el('ol',null,'uc-admission-list');
+  for(const item of items){const row=ui.el('li',item.text);if(item.verify)row.append(ui.el('span','Confirm this step with admissions.'));list.append(row)}
+  root.append(list);sourceDisclosure(items);return true;
+ }
+ if(card.type==='checklist'){
+  const items=card.items||[];
+  root.append(ui.el('h4','Documents to prepare'));
+  const list=ui.el('ul',null,'uc-admission-list');
+  for(const item of items){const row=ui.el('li',item.name);if(item.verify)row.append(ui.el('span','Confirm current requirements.'));list.append(row)}
+  root.append(list);sourceDisclosure(items);return true;
+ }
+ if(card.type==='dates'){
+  const items=card.dates||[];
+  root.append(ui.el('h4','Important dates'));
+  const list=ui.el('ul',null,'uc-admission-list');
+  for(const item of items){
+   let when;
+   if(item.days===null)when='No date is stored.';
+   else if(item.kind==='commencement')when=item.days==='Closed'?'Already started on '+item.close_date:'Starts on '+item.close_date+' · '+item.days+' days from today';
+   else when=item.days==='Closed'?'Closed'+(item.close_date?' on '+item.close_date:''):(item.close_date?'Closes '+item.close_date:'Closing date unavailable')+(Number.isInteger(item.days)?' · '+item.days+' days remaining':'');
+   if(item.opens_in)when='Opens '+item.open_date+' · '+when;
+   if(item.note)when+=' '+item.note;
+   const row=ui.el('li',null);row.append(ui.el('strong',item.label),ui.el('span',when));if(item.verify)row.append(ui.el('span','Confirm this date with admissions.'));list.append(row);
+  }
+  root.append(list);sourceDisclosure(items);return true;
+ }
+ return false;
+}
+
 export function renderSpecialized(root,message,ui){
  const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
  root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
- if(d.contextNotice)root.append(ui.el('p',d.contextNotice));
- const text=d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
+ if(d.contextNotice){const context=ui.el('details',null,'uc-admission-context');context.append(ui.el('summary','Programme applicability'),ui.el('p',d.contextNotice));root.append(context)}
+ const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
+ const text=structured?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
 
  if(Array.isArray(d.records)){
   if(!d.records.length)root.append(ui.el('p','No retained records match these filters. Availability and missing fields are not assumed.'));
@@ -26,5 +95,5 @@ export function renderSpecialized(root,message,ui){
  if(d.applicant){const a=d.applicant;root.append(ui.el('h4',a.name+' — FICTIONAL'),ui.el('p',a.reference),ui.el('p','Demonstration status: '+a.status))}
  if(d.support){root.append(ui.el('h4',d.support.state));for(const line of d.support.messages||[])root.append(ui.el('p',line))}
  if(d.contactUrl)root.append(ui.link('Retained contact reference',d.contactUrl));
- if(d.answer?.card?.type==='eligibility')root.append(ui.el('strong','Hypothetical rule result only — not an admission decision.'));
+ if(d.answer?.card?.type==='eligibility'&&!structured)root.append(ui.el('strong','Hypothetical rule result only — not an admission decision.'));
 }

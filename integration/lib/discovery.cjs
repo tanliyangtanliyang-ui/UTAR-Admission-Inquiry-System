@@ -9,7 +9,7 @@ function validateDiscovery(d){
  if(d.campus&&!['Kampar','Sungai Long'].includes(d.campus)||d.studyLevel&&!levels.includes(d.studyLevel))H.fail(400,'INVALID_DISCOVERY');
  for(const k of ['active','broad','clarify'])if(d[k]!==undefined&&typeof d[k]!=='boolean')H.fail(400,'INVALID_DISCOVERY');
  if(v2){for(const[k,allowed]of Object.entries({excludedCampuses:['Kampar','Sungai Long'],excludedLevels:levels,families:familyIds,exactFamilies:familyIds,excludedFamilies:familyIds,excludedModes:['full time','part time'],excludedVariants:['conventional','2u2i']})){if(d[k]!==undefined&&(!Array.isArray(d[k])||d[k].length>allowed.length||new Set(d[k]).size!==d[k].length||d[k].some(x=>!allowed.includes(x))))H.fail(400,'INVALID_DISCOVERY');}
- if(d.goal!==undefined&&d.goal!=='explore'||d.variant!==undefined&&!['conventional','2u2i'].includes(d.variant)||d.studyMode!==undefined&&!['full time','part time'].includes(d.studyMode)||d.faculty!==undefined&&!['FICT','FES','FEGT','FCS','FAM','FAS','FCI','FSc','IPSR','FE','FEd','FBF','LKC FES','MK FMHS'].includes(d.faculty))H.fail(400,'INVALID_DISCOVERY');}
+ if(d.goal!==undefined&&d.goal!=='explore'||d.variant!==undefined&&!['conventional','2u2i'].includes(d.variant)||d.studyMode!==undefined&&!['full time','part time'].includes(d.studyMode)||d.faculty!==undefined&&!['FICT','FES','FEGT','FCS','FAM','FAS','FCI','FSc','IPSR','FE','FEd','FBF','LKC FES','MK FMHS','CFS'].includes(d.faculty))H.fail(400,'INVALID_DISCOVERY');}
  return d;
 }
 function validateRequest(r){

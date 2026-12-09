@@ -10,11 +10,29 @@ class ModuleRouter{
   if(kind)return{type:'text',social:kind,reply:kind==='goodbye'?'Good night, and thanks for chatting with UniChat. Come back whenever you need help with your study plans.':kind==='thanks'?"You're welcome! Let me know if you need anything else.":'Hi! What would you like to explore about studying at UTAR?'};
   const CS=await import('../public/conversation-state.mjs');
   const canonical=discovery?.version===2?CS.fromFrame(discovery):null;
-  const legs=S.comparisonLegs(raw);
-  if(legs){const groups=(await this.service.comparisonGroups(legs,'')).map(g=>({...g,choices:canonical?CS.rankProgrammes(g.choices,{...canonical,include:[],families:[],broad:false}):g.choices}));if(groups.some(g=>!g.choices.length))return{type:'clarification',reason:'unknown_comparison_programme',reply:'I could not identify '+groups.filter(g=>!g.choices.length).map(g=>g.label).join(' and ')+'. Could you give the programme name or campus?',programs:[]};
+  const financialComparison=/\b(?:fees?|tuition|scholarships?|awards?|funding|loans?|financial assistance)\b/i.test(raw);
+  const comparisonCue=/\b(?:compare|comparison|contrast|differences?|side by side|versus|vs\.?|torn between|deciding between|choosing between|choose between|decide between)\b/i.test(raw);
+  const namedPrograms=[...new Set(nlu.entities.filter(e=>e.entity==='program_name').map(e=>e.value.trim()))];
+  const mentionsProgram=/\b(?:programmes?|programs?|degrees?|offerings?|courses?)\b/i.test(raw);
+  const comparisonRequested=comparisonCue&&(mentionsProgram||namedPrograms.length>0)||name==='compare_programs'&&namedPrograms.length===2;
+  let legs=financialComparison?null:namedPrograms.length===2&&comparisonRequested?namedPrograms:S.comparisonLegs(raw);
+  if(!financialComparison&&!legs&&comparisonRequested){
+   if(namedPrograms.length===2)legs=namedPrograms;
+   else return{type:'clarification',reason:'comparison_needs_two_programmes',reply:'Please name two UTAR programmes or exact offerings to compare. I will not choose programmes on your behalf.',programs:[]};
+  }
+  if(legs){
+   const comparisonPreferences=canonical?{...canonical,faculty:null,include:[],families:[],exactFamilies:[],broad:false}:null;
+   const groups=(await this.service.comparisonGroups(legs,'')).map(g=>({...g,choices:comparisonPreferences?CS.rankProgrammes(g.choices,comparisonPreferences):g.choices}));
+   if(groups.some(g=>!g.choices.length))return{type:'clarification',reason:'unknown_comparison_programme',reply:'I could not identify '+groups.filter(g=>!g.choices.length).map(g=>g.label).join(' and ')+'. Could you give the programme name or campus?',programs:[]};
+   const knownLevels=[...new Set(groups.flatMap(g=>{const levels=[...new Set(g.choices.map(p=>p.study_level).filter(Boolean))];return levels.length===1?levels:[]}))];
+   let alignedLevel=null,levelInferred=false;
+   if(knownLevels.length===1){
+    alignedLevel=knownLevels[0];
+    for(const group of groups){const matching=group.choices.filter(p=>p.study_level===alignedLevel);if(matching.length&&matching.length<group.choices.length){group.choices=matching;levelInferred=true;}}
+   }
    if(groups.some(g=>g.choices.length>1))return{type:'clarification',reason:'comparison_selection',reply:'I found more than one offering. Choose the level or pathway you mean.',comparisonGroups:groups,programs:[]};
    const rows=groups.map(g=>g.choices[0]);if(rows[0].program_id===rows[1].program_id)return{type:'clarification',reply:'Those identify the same offering. Which other programme would you like to compare?',programs:[]};
-   return{type:'comparison',programs:rows,reply:'Here are the listed differences.',disclosure};
+   return{type:'comparison',programs:rows,reply:levelInferred?'Here are the listed differences between the '+alignedLevel+' offerings, matched using the unambiguous comparison target.':'Here are the listed differences.',disclosure};
   }
   if(targets[name]&&confidence>=ROUTER_CONFIDENCE_THRESHOLD&&targets[name][1].test(raw))return{type:'module_handoff',handoff:{moduleId:targets[name][0]},reply:'Continue with the specialized assistant.'};
   const all=await this.service.allProgrammes(),named=await this.service.choices(raw);

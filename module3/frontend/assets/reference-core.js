@@ -24,7 +24,8 @@ function degreeText(value){return normalizeReference(value).replace(/\bph d\b|\b
 export function qualificationType(value){const n=degreeText(value);return /^phd\b/.test(n)?'phd':/^postgraduate diploma\b/.test(n)?'postgraduate_diploma':/^master\b/.test(n)?'master':/^foundation\b/.test(n)?'foundation':/^bachelor\b/.test(n)?'bachelor':null;}
 const uniqueProgrammes=rows=>[...new Map(rows.map(r=>[r.academicOffering?.offeringId||r.scope.programmeId,r])).values()];
 export function analyseProgrammeRequest(text,rows){
- const n=degreeText(text).replace(/\b(?:students?|applicants?|studying)\b/g,' ').replace(/\s+/g,' ').trim(),hay=' '+n+' ',unique=uniqueProgrammes(rows),types=[...new Set([...n.matchAll(/\b(postgraduate diploma|phd|master|foundation|bachelor)\b/g)].map(m=>m[1].replace(' ','_')))];
+ const n=degreeText(text).replace(/\b(?:students?|applicants?|studying)\b/g,' ').replace(/\s+/g,' ').trim(),hay=' '+n+' ',unique=uniqueProgrammes(rows),cfs=/\b(?:centre for foundation studies|cfs)\b/.test(n),types=[...new Set([...n.matchAll(/\b(postgraduate diploma|phd|master|foundation|bachelor)\b/g)].map(m=>m[1].replace(' ','_')))];
+ if(cfs&&!types.includes('foundation'))types.push('foundation');
  const level=/\bpostgraduate\b/.test(n)?'postgraduate':/\bundergraduate\b/.test(n)?'undergraduate':null;
  const explicitQualification=types.length>0||!!level;
  const compatible=unique.filter(r=>(!types.length||types.includes(qualificationType(r.data.name)))&&(!level||(r.academicOffering?.qualificationLevel||(/^(master|phd|postgraduate_diploma)$/.test(qualificationType(r.data.name))?'postgraduate':'undergraduate'))===level));
@@ -36,6 +37,7 @@ export function analyseProgrammeRequest(text,rows){
  }
  const exact=hits.filter(h=>!hits.some(x=>x.r.scope.programmeId!==h.r.scope.programmeId&&x.start<=h.start&&x.end>=h.end&&x.length>h.length));let matches=uniqueProgrammes(exact.map(h=>h.r));
  if(!matches.length&&!explicitQualification){const family=['engineering','business administration','information systems','science'].find(f=>hay.includes(' '+f+' '));if(family)matches=compatible.filter(r=>degreeText(r.data.name).includes(family));}
+ if(!matches.length&&types.length===1&&types[0]==='foundation'&&(cfs||afterDegree.replace(/\b(?:programmes?|programs?|courses?|studies|centre)\b/g,' ').trim()===''))matches=compatible;
  const variants=[...(/\bconventional\b/.test(n)?['conventional']:[]),...(/\b2u2i\b/.test(n)?['2u2i']:[]),...(/\bwork based learning\b|\bwbl\b/.test(n)?['work_based_learning']:[])];
  if(variants.length){const identities=new Set(matches.map(r=>r.academicOffering?.programmeIdentityId||r.scope.programmeId));matches=compatible.filter(r=>identities.has(r.academicOffering?.programmeIdentityId||r.scope.programmeId)&&variants.includes(r.academicOffering?.deliveryVariant||'conventional'));}
  const nec=n.match(/\bnec (\d{4})\b/)?.[1];if(nec)matches=matches.filter(r=>r.academicOffering?.necFields.includes(nec));
@@ -50,7 +52,7 @@ const schemeAliases={
  '270':['international family rebate','international sibling rebate'],
  '279':['ptptn'], '280':['mara','tesp'], '281':['epf','kwsp','employee provident fund']
 };
-const ignored=new Set('tell me about the a an utar scholarship scholarships study programme program undergraduate for of and what are is its requirements conditions cover coverage how much does it can i my parents use tuition students available apply at please financial funding assistance information on more'.split(' '));
+const ignored=new Set('tell me about the a an utar scholarship scholarships study programme program undergraduate postgraduate bachelor master phd foundation for of and what are is its requirements conditions cover coverage how much does it can i my parents use tuition students available apply at please financial funding assistance information on more'.split(' '));
 export function resolveSchemes(text,records){
  const n=normalizeReference(text),hay=' '+n+' ';
  const aliasHits=records.filter(r=>(schemeAliases[r.versionId]||[]).some(a=>hay.includes(' '+a+' ')));
