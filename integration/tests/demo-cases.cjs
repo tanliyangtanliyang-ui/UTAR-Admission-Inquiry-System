@@ -213,10 +213,10 @@ module.exports=[
     "id": "A20",
     "module": "module4",
     "feature": "Housing comparison",
-    "question": "Compare the first two definite housing matches.",
+    "question": "Compare JHostel and WeStay.",
     "context": "A19",
-    "inputs": "Use Compare first two housing options directly instead of typing; natural text currently requests this control",
-    "expected": "Compare retained Danish/JHostel records.",
+    "inputs": "Open Compare housing options, select JHostel and WeStay, then select Compare selected options.",
+    "expected": "Compare retained JHostel and WeStay records.",
     "evidence": "campus-seed",
     "status": "PENDING"
   },

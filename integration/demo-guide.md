@@ -25,7 +25,7 @@ Academic prototype.40 primary questions:24 continuous journey,11 special-feature
 |A17|Explain the UTAR Scholarship for Top Achievers for undergraduate students, including conditions and exceptions.|module3 / Named scholarship|Cancel personal plan afterA16|Open Requirements/Benefits/Sources as needed|Named scheme, separate general/health/MBBS matrices; no individual entitlement. / financial-reference|PASS — actual-provider script|
 |A18|Tell me about PTPTN education financing.|module3 / Education financing|A17|Open conditions/source|Loan/referral; not tuition discount or guaranteed financing. / financial-reference|PASS — actual-provider script|
 |A19|Find accommodation near Kampar campus with rent up to RM400 per month and distance within 2 km.|module4 / Housing ranges|A18|Open Possible matches|3 definite Danish/JHostel/WeStay;1 possible Westlake350–425; no vacancy guarantee. / campus-seed|PASS — actual-provider script|
-|A20|Compare the first two definite housing matches.|module4 / Housing comparison|A19|Use Compare first two housing options directly instead of typing; natural text currently requests this control|Compare retained Danish/JHostel records. / campus-seed|PASS — control-led workflow|
+|A20|Compare JHostel and WeStay.|module4 / Housing comparison|A19|Open Compare housing options, select JHostel and WeStay, then select Compare selected options|Compare retained JHostel and WeStay records. / campus-seed|PASS — control-led workflow|
 |A21|Show the library facilities at Kampar.|module4 / Facilities|A20|Open details/source|Main Library and Reading Corner; no invented opening times. / campus-seed|PASS — actual-provider script|
 |A22|Now show the Kampar campus shuttle information.|module4 / Transportation|A21|Open source|Campus bus shuttle reference; timetable unverified; library filter cleared. / campus-seed|PASS — actual-provider script|
 |A23|Show a fictional application status demonstration.|module5 / Status/support|A22|Status meanings; Verify fictional applicantA; Show fictional status; Simulate support escalation; Admission contacts via a new public contact request if needed|Retained definitions; ApplicantA Under Review; simulated queue; no email/officer connection. / fictional-support|PASS — actual-provider script|
@@ -70,7 +70,7 @@ Academic prototype.40 primary questions:24 continuous journey,11 special-feature
 
 ## Live observations and presenter recovery
 
-Use explicit unused amounts (no additional expenses, scholarship or loan), review all6 assumptions and click the current confirmation. A longer acknowledgement can return a generic reply but cannot authorize calculation. Housing comparison is control-driven: click Compare first two housing options directly from the result. If natural text expires that control, retrieve the listing again. A change of private specialist task clears its session; returning requires new private inputs and consent.
+Use explicit unused amounts (no additional expenses, scholarship or loan), review all6 assumptions and click the current confirmation. A longer acknowledgement can return a generic reply but cannot authorize calculation. To compare housing, click Compare housing options from the result, choose two options and click Compare selected options. If natural text expires that control, retrieve the listing again. A change of private specialist task clears its session; returning requires new private inputs and consent.
 
 ## Verification status
 

@@ -20,6 +20,48 @@ function ui(){
 function descendants(node){return[node,...node.children.flatMap(descendants)]}
 function textContent(node){return descendants(node).map(child=>child.text).join(' ')}
 
+test('housing comparison waits for two distinct choices and submits the selected pair',async()=>{
+ const {renderHousingComparisonPicker}=await import('../../module1/backend/public/specialized-view.mjs');
+ const controls=ui(),create=controls.el,submitted=[];
+ controls.el=(...args)=>{
+  const node=create(...args);
+  node.events={};
+  node.value='';
+  node.addEventListener=(name,fn)=>{node.events[name]=fn};
+  node.focus=()=>{};
+  Object.defineProperty(node,'options',{get:()=>node.children});
+  return node;
+ };
+ const picker=renderHousingComparisonPicker({
+  label:'Compare housing options',
+  choices:[{id:'1',name:'Danish House'},{id:'2',name:'JHostel'},{id:'3',name:'WeStay'}]
+ },controls,action=>submitted.push(action));
+ const [toggle,form]=picker.children;
+ const [first,second]=descendants(form).filter(node=>node.tag==='select');
+ const submit=form.children.at(-1);
+ const submitForm=()=>form.events.submit({preventDefault(){}});
+
+ assert.equal(form.hidden,true);
+ toggle.events.click();
+ assert.equal(form.hidden,false);
+ assert.equal(first.value,'');
+ assert.equal(second.value,'');
+ first.value='2';
+ form.events.change();
+ assert.equal(submit.disabled,true);
+ assert.equal(second.options.find(option=>option.value==='2').disabled,true);
+ second.value='2';
+ form.events.change();
+ submitForm();
+ assert.equal(submit.disabled,true);
+ assert.deepEqual(submitted,[]);
+ second.value='3';
+ form.events.change();
+ assert.equal(submit.disabled,false);
+ submitForm();
+ assert.deepEqual(submitted,[{type:'campusCompare',ids:['2','3']}]);
+});
+
 test('admission eligibility is a concise summary with expandable criteria and sources',async()=>{
  const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
  const root=element('div');
