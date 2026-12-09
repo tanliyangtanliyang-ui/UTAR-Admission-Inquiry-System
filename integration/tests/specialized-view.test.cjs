@@ -20,16 +20,52 @@ function ui(){
 function descendants(node){return[node,...node.children.flatMap(descendants)]}
 function textContent(node){return descendants(node).map(child=>child.text).join(' ')}
 
-test('club directory displays every result in the chosen category with its links',async()=>{
+test('housing filters combine room type, required amenities and range ceilings',async()=>{
+ const {filterHousingDirectory,housingComparisonAction}=await import('../../module1/backend/public/specialized-providers.mjs');
+ const listings=[
+  {id:1,room_types:['Single','Studio'],amenities:['Wi-Fi','Laundry'],distance_km:1,monthly_rent:300},
+  {id:2,room_type:'Studio',amenities:['Wi-Fi','Laundry'],distance_km:2,rent_from:350,rent_to:420},
+  {id:3,room_type:'Studio',amenities:['Wi-Fi'],distance_km:1,monthly_rent:200},
+  {id:4,amenities:['Wi-Fi','Laundry'],distance_km:1,monthly_rent:200},
+ ];
+ const filters={roomType:'Studio',amenities:['Wi-Fi','Laundry'],budget:'400',distance:'2'};
+ const result=filterHousingDirectory(listings,filters);
+ assert.deepEqual(result.records.map(record=>record.id),[1]);
+ assert.deepEqual(result.housingAlternatives.map(record=>[record.id,record.filterMatch]),[[2,'possible']]);
+ assert.equal(housingComparisonAction(result.records),null);
+ const widened=filterHousingDirectory(listings,{...filters,budget:'450'});
+ assert.deepEqual(housingComparisonAction(widened.records).choices.map(choice=>choice.id),['1','2']);
+});
+
+test('club directory filters in the same message and preserves the selection on rerender',async()=>{
  const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
  const controls=ui(),root=controls.el('div');
- const records=require('../fixtures/student-clubs.json').filter(club=>club.campus==='Sungai Long'&&club.category==='Course-based');
- renderSpecialized(root,{module:'module4',data:{clubDirectory:true,records}},controls);
- const nodes=descendants(root);
- assert(records.length>6);
- assert.equal(nodes.filter(node=>node.tag==='article').length,records.length);
- assert.equal(nodes.filter(node=>node.tag==='a').length,records.length+records.filter(club=>club.details_url).length);
- assert(!textContent(root).includes('More matching references'));
+ const create=controls.el;
+ let change;
+ controls.el=(...args)=>{
+  const node=create(...args);
+  if(node.tag==='select')node.addEventListener=(_event,listener)=>{change=listener};
+  return node;
+ };
+ const records=require('../fixtures/student-clubs.json').filter(club=>club.campus==='Sungai Long');
+ const message={module:'module4',data:{campus:'Sungai Long',clubDirectory:true,records}};
+ renderSpecialized(root,message,controls);
+ const select=descendants(root).find(node=>node.tag==='select');
+ const cards=node=>descendants(node).filter(child=>child.tag==='article');
+ assert.equal(cards(root).length,0);
+ select.value='Course-based';
+ change();
+ const courseBased=records.filter(club=>club.category==='Course-based');
+ assert.equal(cards(root).length,courseBased.length);
+ assert.equal(descendants(root).filter(node=>node.tag==='a').length,courseBased.length+courseBased.filter(club=>club.details_url).length);
+ select.value='Non-course-based';
+ change();
+ assert.equal(cards(root).length,records.length-courseBased.length);
+ assert.equal(descendants(root).find(node=>node.tag==='select'),select);
+ const rebuilt=controls.el('div');
+ renderSpecialized(rebuilt,message,controls);
+ assert.equal(descendants(rebuilt).find(node=>node.tag==='select').value,'Non-course-based');
+ assert.equal(cards(rebuilt).length,cards(root).length);
 });
 
 test('housing comparison places the selected properties in columns with corresponding values',async()=>{

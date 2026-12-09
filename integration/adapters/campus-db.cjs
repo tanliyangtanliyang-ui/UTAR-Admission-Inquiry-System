@@ -11,7 +11,14 @@ for(const [table,names]of Object.entries(columns))tables[table]=seed[table].flat
  x.source_url=safe(x.source_url);x.campus=/kampar|kpr\.utar/i.test(JSON.stringify(row))?'Kampar':/sungai long|sl\.utar/i.test(JSON.stringify(row))?'Sungai Long':null;
  for(const k of ['photo_url','tour_url','email','phone'])delete x[k];
  x.checked_on=null;
- if(table==='accommodation'){x.amenities=JSON.parse(x.amenities||'[]');const d=seed.accommodation_details.find(d=>d[0]===x.id);x.description=d?.[1]||null;x.brochure_url=safe(d?.[2]);}
+ if(table==='accommodation'){
+  x.amenities=JSON.parse(x.amenities||'[]');
+  const d=seed.accommodation_details.find(d=>d[0]===x.id);
+  x.description=d?.[1]||null;
+  x.brochure_url=safe(d?.[2]);
+  // The retained MH Unilodge listing explicitly names these three options.
+  if(x.id===3&&x.name==='MH Unilodge Hostel')x.room_types=['Single','Ensuite','Studio'];
+ }
  return[x];
 });
 tables.clubs=studentClubs;

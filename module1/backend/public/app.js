@@ -20,8 +20,11 @@ let core,dismissedComparison=null,wasBusy=false,announcedId=null,returnFocus=fal
 for(const [caption,method]of [['Cancel','cancel'],['Reset conversation','reset'],['Withdraw simulation','withdraw']]){const b=ui.el('button',caption);b.type='button';b.dataset.control=method;b.addEventListener('click',()=>{chatInput.value='';comparisonPanel.replaceChildren();core[method]()});toolbar.append(b)}
 chatBox.parentElement.insertBefore(toolbar,chatBox);chatBox.setAttribute('role','log');chatBox.setAttribute('aria-label','Conversation');chatBox.setAttribute('aria-live','off');
 function render(state){
- const nearBottom=chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<80,oldScroll=chatBox.scrollTop;
- const openDetails=new Set([...chatBox.querySelectorAll('[data-row-id]')].flatMap(row=>[...row.querySelectorAll('details')].map((d,i)=>d.open?row.dataset.rowId+':'+i:null).filter(Boolean)));
+ const oldScroll=chatBox.scrollTop;
+ const previousRows=[...chatBox.querySelectorAll('[data-row-id]')];
+ const previousIds=new Set(previousRows.map(row=>row.dataset.rowId));
+ const firstNewReply=state.rows.find(row=>row.role==='assistant'&&!previousIds.has(String(row.id)));
+ const openDetails=new Set(previousRows.flatMap(row=>[...row.querySelectorAll('details')].map((d,i)=>d.open?row.dataset.rowId+':'+i:null).filter(Boolean)));
  const focused=document.activeElement,focusRow=focused?.closest?.('[data-row-id]'),focusIndex=focusRow?[...focusRow.querySelectorAll('button,input,select,textarea,summary,a')].indexOf(focused):-1,focusRowId=focusRow?.dataset.rowId;
 
  const selectedKey=general.snapshot().selected.join('|');
@@ -52,7 +55,7 @@ function render(state){
     form.addEventListener('submit',e=>{e.preventDefault();const ids=selectors.map(x=>x.value);if(ids.every(Boolean)&&ids[0]!==ids[1])dispatch({type:'compareProgrammes',programIds:ids});});content.append(form);
    }
    if(m.data.type==='comparison'){if(activeComparison?.id===row.id&&row.id!==dismissedComparison)comparisonPanel.replaceChildren(ui.comparison(m.data.programs));const inline=ui.el('div',null,'uc-inline-comparison');inline.append(ui.comparison(m.data.programs));content.append(inline);}
-  }else if(m.type==='specialized'){renderSpecialized(content,m,ui);
+  }else if(m.type==='specialized'){renderSpecialized(content,m,ui,dispatch);
   }else if(row.owner==='module3'&&m.type!=='mixed'){
    content.className='uc-financial';
    renderFinancial(content,m,{dispatch,sendText:text=>core.isCurrent(t)&&core.sendText(text),recordPresented:(...args)=>core.isCurrent(t)&&finance.recordPresented(...args),isBusy:()=>core.snapshot().busy});
@@ -61,28 +64,26 @@ function render(state){
    for(const [name,module]of [['Handle financial topic','module3'],['Switch to general','module1']]){const b=ui.el('button',name);b.type='button';b.addEventListener('click',()=>core.chooseMixed(module));content.append(b)}
   }
   const actionHost=row.owner==='module2'&&(m.actions||[]).length?ui.el('div',null,'uc-admission-actions'):content;
-  const clubFilters=m.actions?.some(action=>action.type==='campusClubCategory')?ui.el('div'):null;
-  if(clubFilters){
-   clubFilters.setAttribute('role','group');
-   clubFilters.setAttribute('aria-label','Club categories');
-   content.insertBefore(clubFilters,content.querySelector('.uc-campus-card-grid, .uc-prog-card'));
-  }
   for(const action of m.actions||[]){
    if(action.type==='chooseHousingComparison'){
-    actionHost.append(renderHousingComparisonPicker(action,ui,dispatch));
+    if(!m.data?.housingDirectory)actionHost.append(renderHousingComparisonPicker(action,ui,dispatch));
     continue;
    }
    const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));
-   (action.type==='campusClubCategory'?clubFilters:actionHost).append(b);
+   actionHost.append(b);
   }
   if(actionHost!==content)content.append(actionHost);
-  if(!valid)for(const n of content.querySelectorAll('button,input,select,textarea'))n.disabled=true;
+  if(!valid)for(const n of content.querySelectorAll('button,input,select:not([data-local-filter]),textarea'))n.disabled=true;
   const node=ui.message(content,row.role==='user'?'user':'bot',row.createdAt);node.dataset.owner=row.owner;node.dataset.rowId=String(row.id);fragment.append(node);
  }
  chatBox.replaceChildren(fragment);
  for(const row of chatBox.querySelectorAll('[data-row-id]'))for(const [i,d]of [...row.querySelectorAll('details')].entries())if(openDetails.has(row.dataset.rowId+':'+i))d.open=true;
- if(nearBottom)chatBox.scrollTop=chatBox.scrollHeight;else chatBox.scrollTop=oldScroll;
- const jump=document.getElementById('uc-jump');jump.hidden=nearBottom;jump.onclick=()=>{chatBox.scrollTop=chatBox.scrollHeight;jump.hidden=true};
+ const reply=firstNewReply&&chatBox.querySelector('[data-row-id="'+firstNewReply.id+'"]');
+ if(reply){
+  const topInset=parseFloat(getComputedStyle(chatBox).paddingTop)||0;
+  chatBox.scrollTop+=reply.getBoundingClientRect().top-chatBox.getBoundingClientRect().top-chatBox.clientTop-topInset;
+ }else chatBox.scrollTop=oldScroll;
+ const jump=document.getElementById('uc-jump');jump.hidden=chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<80;jump.onclick=()=>{chatBox.scrollTop=chatBox.scrollHeight;jump.hidden=true};
  const last=state.rows.at(-1);if(!state.busy&&last?.id!==announcedId){document.getElementById('uc-announcement').textContent=ui.announcement(state,last);announcedId=last?.id}
  if(!state.busy&&focusRowId){const row=[...chatBox.querySelectorAll('[data-row-id]')].find(x=>x.dataset.rowId===focusRowId),target=row?.querySelectorAll('button,input,select,textarea,summary,a')[focusIndex];if(target&&!target.disabled)target.focus({preventScroll:true});else if(returnFocus)chatInput.focus({preventScroll:true})}
  if(wasBusy&&!state.busy&&returnFocus){chatInput.focus({preventScroll:true});returnFocus=false}wasBusy=state.busy;

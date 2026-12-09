@@ -1,3 +1,5 @@
+import {filterHousingDirectory,housingComparisonAction,housingRoomTypes} from './specialized-providers.mjs';
+
 function renderAdmissionAnswer(root,card,ui){
  const sources=items=>[...new Set((items||[]).map(item=>item.source).filter(Boolean))];
  const sourceDisclosure=items=>{
@@ -139,7 +141,7 @@ function renderHousingComparison(records,ui){
    return record.rent_from!=null?'From RM'+record.rent_from:null;
   }],
   ['Listed distance',record=>record.distance_km!=null?record.distance_km+' km':null],
-  ['Room type',record=>record.room_type],
+  ['Room type',record=>housingRoomTypes(record).join(', ')],
   ['Amenities',record=>Array.isArray(record.amenities)?record.amenities.join(', '):record.amenities],
   ['Description',record=>record.description],
   ['Source',record=>record.source_url?ui.link('University reference',record.source_url):null]
@@ -162,16 +164,8 @@ function renderHousingComparison(records,ui){
  return wrap;
 }
 
-export function renderSpecialized(root,message,ui){
- const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
- root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
- if(d.contextNotice){const context=ui.el('details',null,'uc-admission-context');context.append(ui.el('summary','Programme applicability'),ui.el('p',d.contextNotice));root.append(context)}
- const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
- const text=structured?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
-
- if(message.module==='module4'&&d.housingComparison&&d.records?.length>1){
-  root.append(renderHousingComparison(d.records,ui));
- }else if(Array.isArray(d.records)){
+function renderRecords(root,message,ui){
+ const d=message.data;
   if(!d.records.length)root.append(ui.el('p','No retained records match these filters. Availability and missing fields are not assumed.'));
   const cards=message.module==='module4'&&d.records.length>1?ui.el('div',null,'uc-campus-card-grid'):root;
   for(const r of d.clubDirectory?d.records:d.records.slice(0,6)){
@@ -184,7 +178,7 @@ export function renderSpecialized(root,message,ui){
    else if(Object.hasOwn(r,'monthly_rent'))card.append(ui.el('p','Rent needs confirmation.'));
    if(r.distance_km!=null)card.append(ui.el('p','Listed distance: '+r.distance_km+' km'));
    const details=ui.el('details');details.append(ui.el('summary','Details and source'));
-   if(description.length>170)details.append(ui.el('p',description));if(r.room_type)details.append(ui.el('p','Room type: '+r.room_type));
+   if(description.length>170)details.append(ui.el('p',description));if(housingRoomTypes(r).length)details.append(ui.el('p','Room types: '+housingRoomTypes(r).join(', ')));
    if(r.source_url)details.append(ui.link('University reference',r.source_url));
    if(d.clubDirectory){
     if(r.details_url){
@@ -197,8 +191,145 @@ export function renderSpecialized(root,message,ui){
   }
   if(cards!==root)root.append(cards);
   if(!d.clubDirectory&&d.records.length>6){const more=ui.el('details');more.append(ui.el('summary','More matching references'));renderSpecialized(more,{...message,data:{records:d.records.slice(6)}},ui);root.append(more)}
+}
+
+const clubSelections=new WeakMap();
+
+function renderClubDirectory(root,message,ui){
+ const data=message.data,records=data.records||[];
+ const categories=[...new Set(records.map(record=>record.category))].filter(Boolean);
+ const otherCategories=categories.filter(category=>category!=='Course-based');
+ const filters=[
+  ...categories.filter(category=>category==='Course-based'),
+  ...(otherCategories.length?['Non-course-based',...otherCategories]:[])
+ ];
+ const label=ui.el('label',null,'uc-exact-comparison');
+ label.append(ui.el('span','Club category for '+data.campus));
+ const select=ui.el('select');
+ select.setAttribute('data-local-filter','');
+ const status=ui.el('p');
+ status.setAttribute('role','status');
+ const results=ui.el('div');
+ for(const category of ['',...filters]){
+  const option=ui.el('option',category||'Choose a category');
+  option.value=category;
+  select.append(option);
  }
+ select.value=clubSelections.get(data)||'';
+ function updateResults(){
+  const category=select.value;
+  clubSelections.set(data,category);
+  results.replaceChildren();
+  status.textContent='';
+  status.hidden=!category;
+  if(!category)return;
+  const matches=records.filter(record=>category==='Non-course-based'?record.category!=='Course-based':record.category===category);
+  status.textContent=matches.length+' '+(matches.length===1?'club':'clubs');
+  renderRecords(results,{...message,data:{...data,records:matches}},ui);
+ }
+ select.addEventListener('change',updateResults);
+ label.append(select);
+ root.append(label,status,results);
+ updateResults();
+}
+
+function renderHousingAlternatives(root,d,ui){
  if(d.housingAlternatives?.length){const extra=ui.el('details');extra.append(ui.el('summary','Possible matches and unknown values (not definite matches)'));for(const record of d.housingAlternatives){const item=ui.el('p',record.name+' — '+(record.filterMatch==='possible'?'Possible match: part of the retained range may fit; confirm the exact room and price.':'Unknown: a required retained value is missing; confirm before relying on it.'));extra.append(item);if(record.rent_from!=null&&record.rent_to!=null)extra.append(ui.el('p','Retained rent range: RM'+record.rent_from+'–'+record.rent_to));else if(record.monthly_rent!=null)extra.append(ui.el('p',(record.is_starting_price?'Retained starting rent: RM':'Retained monthly rent: RM')+record.monthly_rent));else extra.append(ui.el('p','Exact rent needs confirmation.'));if(record.distance_km!=null)extra.append(ui.el('p','Retained distance: '+record.distance_km+' km'));if(record.source_url)extra.append(ui.link('Retained housing source',record.source_url))}root.append(extra)}
+}
+
+const housingSelections=new WeakMap();
+
+function renderHousingDirectory(root,message,ui,dispatch){
+ const directory=message.data.housingDirectory;
+ const saved=housingSelections.get(directory)||directory.filters;
+ const form=ui.el('form',null,'uc-exact-comparison uc-housing-filters');
+ const results=ui.el('div'),status=ui.el('p');
+ status.setAttribute('role','status');
+ function field(caption,input){
+  const label=ui.el('label',caption);
+  label.append(input);
+  form.append(label);
+  return input;
+ }
+ function ceiling(caption,max,value){
+  const input=ui.el('input');
+  input.type='number';
+  input.min='0';
+  input.max=String(max);
+  input.step='0.01';
+  input.value=value??'';
+  return field(caption,input);
+ }
+ const budget=ceiling('Maximum monthly rent (RM)',100000,saved.budget);
+ const distance=ceiling('Maximum distance (km)',100,saved.distance);
+ const room=ui.el('select');
+ const roomTypes=new Set(directory.records.flatMap(housingRoomTypes));
+ if(saved.roomType)roomTypes.add(saved.roomType);
+ for(const value of ['',...roomTypes]){
+  const option=ui.el('option',value||'Any listed room type');
+  option.value=value;
+  room.append(option);
+ }
+ room.value=saved.roomType||'';
+ field('Room type',room);
+ const amenities=ui.el('fieldset');
+ amenities.append(ui.el('legend','Required amenities'));
+ const checks=[...new Set(directory.records.flatMap(record=>record.amenities||[]))].sort().map(value=>{
+  const input=ui.el('input');
+  input.type='checkbox';
+  input.value=value;
+  input.checked=saved.amenities?.includes(value)||false;
+  const label=ui.el('label');
+  label.append(input,ui.el('span',value));
+  amenities.append(label);
+  return input;
+ });
+ form.append(amenities);
+ if(!checks.length)amenities.hidden=true;
+ const apply=ui.el('button','Apply filters'),clear=ui.el('button','Clear filters');
+ apply.type='submit';
+ clear.type='button';
+ form.append(apply,clear);
+ function update(){
+  const filters={budget:budget.value,distance:distance.value,roomType:room.value,amenities:checks.filter(input=>input.checked).map(input=>input.value)};
+  housingSelections.set(directory,filters);
+  const data=filterHousingDirectory(directory.records,filters);
+  status.textContent=data.text||data.records.length+' housing options';
+  results.replaceChildren();
+  renderRecords(results,{...message,data},ui);
+  renderHousingAlternatives(results,data,ui);
+  const comparison=housingComparisonAction(data.records);
+  if(comparison)results.append(renderHousingComparisonPicker(comparison,ui,dispatch));
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();if(form.checkValidity())update()});
+ clear.addEventListener('click',()=>{
+  budget.value='';
+  distance.value='';
+  room.value='';
+  for(const input of checks)input.checked=false;
+  update();
+ });
+ root.append(form,status,results);
+ update();
+}
+
+export function renderSpecialized(root,message,ui,dispatch){
+ const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
+ root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
+ if(d.contextNotice){const context=ui.el('details',null,'uc-admission-context');context.append(ui.el('summary','Programme applicability'),ui.el('p',d.contextNotice));root.append(context)}
+ const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
+ const text=structured||d.housingDirectory?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
+
+ if(message.module==='module4'&&d.clubDirectory){
+  renderClubDirectory(root,message,ui);
+ }else if(message.module==='module4'&&d.housingDirectory){
+  renderHousingDirectory(root,message,ui,dispatch);
+ }else if(message.module==='module4'&&d.housingComparison&&d.records?.length>1){
+  root.append(renderHousingComparison(d.records,ui));
+ }else if(Array.isArray(d.records)){
+  renderRecords(root,message,ui);
+ }
+ if(!d.housingDirectory)renderHousingAlternatives(root,d,ui);
  if(d.applicant){const a=d.applicant;root.append(ui.el('h4',a.name+' — FICTIONAL'),ui.el('p',a.reference),ui.el('p','Demonstration status: '+a.status))}
  if(d.support){root.append(ui.el('h4',d.support.state));for(const line of d.support.messages||[])root.append(ui.el('p',line))}
  if(d.contactUrl)root.append(ui.link('Retained contact reference',d.contactUrl));

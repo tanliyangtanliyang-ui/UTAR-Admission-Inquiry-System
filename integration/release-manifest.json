@@ -20,8 +20,8 @@
     },
     {
       "path": "integration/adapters/campus-db.cjs",
-      "bytes": 3406,
-      "sha256": "0c17ecac9d271cec1bdb136238a978c86917a6b03a84e5e97b813ddab4154085"
+      "bytes": 3585,
+      "sha256": "4d25078dbaa527d04e6b3fec5d8115e94989453147372a0e54b0fcad2c12a916"
     },
     {
       "path": "integration/advisory-catalogue.cjs",
@@ -40,8 +40,8 @@
     },
     {
       "path": "integration/demo-guide.md",
-      "bytes": 14675,
-      "sha256": "90848466925cfd3a414d45fd53e8fdeaf593f050fdca3e951ead4472217f8c19"
+      "bytes": 14716,
+      "sha256": "05ec2d87f2b6e3bbc281b861f5eefe271715e730bdf761638ca7351ae794bbe4"
     },
     {
       "path": "integration/enabled-assistants.json",
@@ -140,8 +140,8 @@
     },
     {
       "path": "integration/tests/demo-cases.cjs",
-      "bytes": 16633,
-      "sha256": "26ad1d24e4f7caf6f94141ff69d179e88ca1c428f057b97b879456a536b57f14"
+      "bytes": 16663,
+      "sha256": "41e9472624fbfce211d530bdddb37abea5aba2ace98a8b04bcf3ee296edb0113"
     },
     {
       "path": "integration/tests/demo-driver.cjs",
@@ -155,8 +155,8 @@
     },
     {
       "path": "integration/tests/demo-verify.cjs",
-      "bytes": 9008,
-      "sha256": "33d1cb20b375440fdf32eae103efa7f2917872c99553e76b6075e50c6224d814"
+      "bytes": 9131,
+      "sha256": "a7ebef694fe25a6377bf1875fbc9d8bc2b92eb99be7ce50e73640c8bbd63499e"
     },
     {
       "path": "integration/tests/frontend-loader.cjs",
@@ -180,8 +180,8 @@
     },
     {
       "path": "module1/backend/public/app.js",
-      "bytes": 11360,
-      "sha256": "d9bed9dad9ebe52a985aab83d2143821db976e5530e03c57294b5e5ace604d70"
+      "bytes": 11470,
+      "sha256": "c0789feb676b6ce888ed11a55887bbe8a981541309973167a6463a59dd215eb6"
     },
     {
       "path": "module1/backend/public/conversation-state.mjs",
@@ -215,8 +215,8 @@
     },
     {
       "path": "module1/backend/public/integration.css",
-      "bytes": 13025,
-      "sha256": "3688fa244e7ff070187427a5bd95e876bf47f979dbc5db72a519cb1dc0d6bb86"
+      "bytes": 13549,
+      "sha256": "cf74ecde5e2f37d9ef1956c83478f81b5827789645360ca036df3432c2c2ab4b"
     },
     {
       "path": "module1/backend/public/orchestrator.mjs",
@@ -230,13 +230,13 @@
     },
     {
       "path": "module1/backend/public/specialized-providers.mjs",
-      "bytes": 18343,
-      "sha256": "6cb4b0678b9061f1ceb45ed536b0c2068c304d949e4fc717e857bccb8e976d6e"
+      "bytes": 17967,
+      "sha256": "819c397f22699a21f692f68a3fe5f9336b885804cfbcea6861657ef8b772c508"
     },
     {
       "path": "module1/backend/public/specialized-view.mjs",
-      "bytes": 12039,
-      "sha256": "8075e07ef0563e8b2d939f8363c17be60851f3b860995e4a369bed299a093209"
+      "bytes": 17033,
+      "sha256": "0c0013b035123d70b58e5a13766c71aed06c33a74b31cb4ac9a2aaf541d70106"
     },
     {
       "path": "module1/backend/public/unichat-logo.png",
