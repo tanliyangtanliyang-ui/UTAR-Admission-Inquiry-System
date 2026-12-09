@@ -115,6 +115,53 @@ export function renderHousingComparisonPicker(action,ui,dispatch){
  return picker;
 }
 
+function renderHousingComparison(records,ui){
+ const wrap=ui.el('div',null,'table-responsive');
+ wrap.setAttribute('role','region');
+ wrap.setAttribute('aria-label','Housing comparison table');
+ wrap.tabIndex=0;
+ const table=ui.el('table',null,'uc-cmp-table');
+ const head=ui.el('thead'),header=ui.el('tr');
+ for(const title of ['Feature',...records.map(record=>record.name)]){
+  const cell=ui.el('th',title);
+  cell.setAttribute('scope','col');
+  header.append(cell);
+ }
+ head.append(header);
+ table.append(ui.el('caption','Housing comparison'),head);
+
+ const body=ui.el('tbody');
+ const rows=[
+  ['Campus',record=>record.campus],
+  ['Listed monthly rent',record=>{
+   if(record.monthly_rent!=null)return (record.is_starting_price?'From ':'')+'RM'+record.monthly_rent;
+   if(record.rent_from!=null&&record.rent_to!=null)return 'RM'+record.rent_from+'–'+record.rent_to;
+   return record.rent_from!=null?'From RM'+record.rent_from:null;
+  }],
+  ['Listed distance',record=>record.distance_km!=null?record.distance_km+' km':null],
+  ['Room type',record=>record.room_type],
+  ['Amenities',record=>Array.isArray(record.amenities)?record.amenities.join(', '):record.amenities],
+  ['Description',record=>record.description],
+  ['Source',record=>record.source_url?ui.link('University reference',record.source_url):null]
+ ];
+ for(const [label,valueOf] of rows){
+  const row=ui.el('tr'),heading=ui.el('th',label);
+  heading.setAttribute('scope','row');
+  row.append(heading);
+  for(const record of records){
+   const value=valueOf(record)||'Needs confirmation';
+   const cell=ui.el('td');
+   if(typeof value==='string')cell.textContent=value;
+   else cell.append(value);
+   row.append(cell);
+  }
+  body.append(row);
+ }
+ table.append(body);
+ wrap.append(table);
+ return wrap;
+}
+
 export function renderSpecialized(root,message,ui){
  const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
  root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
@@ -122,9 +169,12 @@ export function renderSpecialized(root,message,ui){
  const structured=message.module==='module2'&&d.answer?.card&&renderAdmissionAnswer(root,d.answer.card,ui);
  const text=structured?'':d.answer?.text||d.text;if(text){const p=ui.el('p',text);p.style.whiteSpace='pre-wrap';root.append(p)}
 
- if(Array.isArray(d.records)){
+ if(message.module==='module4'&&d.housingComparison&&d.records?.length>1){
+  root.append(renderHousingComparison(d.records,ui));
+ }else if(Array.isArray(d.records)){
   if(!d.records.length)root.append(ui.el('p','No retained records match these filters. Availability and missing fields are not assumed.'));
-  for(const r of d.records.slice(0,6)){
+  const cards=message.module==='module4'&&d.records.length>1?ui.el('div',null,'uc-campus-card-grid'):root;
+  for(const r of d.clubDirectory?d.records:d.records.slice(0,6)){
    const card=ui.el('article',null,'uc-prog-card'),description=r.description||r.answer||'';
    card.append(ui.el('h4',r.name||r.question||'Reference'));
    const identity=[r.campus,r.category].filter(Boolean).join(' · ');if(identity)card.append(ui.el('p',identity));
@@ -136,9 +186,17 @@ export function renderSpecialized(root,message,ui){
    const details=ui.el('details');details.append(ui.el('summary','Details and source'));
    if(description.length>170)details.append(ui.el('p',description));if(r.room_type)details.append(ui.el('p','Room type: '+r.room_type));
    if(r.source_url)details.append(ui.link('University reference',r.source_url));
-   details.append(ui.el('p','Confirm current details and availability with the provider.'));card.append(details);root.append(card);
+   if(d.clubDirectory){
+    if(r.details_url){
+     const clubPage=ui.el('p');
+     clubPage.append(ui.link('Club page',r.details_url));
+     details.append(clubPage);
+    }
+   }else details.append(ui.el('p','Confirm current details and availability with the provider.'));
+   card.append(details);cards.append(card);
   }
-  if(d.records.length>6){const more=ui.el('details');more.append(ui.el('summary','More matching references'));renderSpecialized(more,{...message,data:{records:d.records.slice(6)}},ui);root.append(more)}
+  if(cards!==root)root.append(cards);
+  if(!d.clubDirectory&&d.records.length>6){const more=ui.el('details');more.append(ui.el('summary','More matching references'));renderSpecialized(more,{...message,data:{records:d.records.slice(6)}},ui);root.append(more)}
  }
  if(d.housingAlternatives?.length){const extra=ui.el('details');extra.append(ui.el('summary','Possible matches and unknown values (not definite matches)'));for(const record of d.housingAlternatives){const item=ui.el('p',record.name+' — '+(record.filterMatch==='possible'?'Possible match: part of the retained range may fit; confirm the exact room and price.':'Unknown: a required retained value is missing; confirm before relying on it.'));extra.append(item);if(record.rent_from!=null&&record.rent_to!=null)extra.append(ui.el('p','Retained rent range: RM'+record.rent_from+'–'+record.rent_to));else if(record.monthly_rent!=null)extra.append(ui.el('p',(record.is_starting_price?'Retained starting rent: RM':'Retained monthly rent: RM')+record.monthly_rent));else extra.append(ui.el('p','Exact rent needs confirmation.'));if(record.distance_km!=null)extra.append(ui.el('p','Retained distance: '+record.distance_km+' km'));if(record.source_url)extra.append(ui.link('Retained housing source',record.source_url))}root.append(extra)}
  if(d.applicant){const a=d.applicant;root.append(ui.el('h4',a.name+' — FICTIONAL'),ui.el('p',a.reference),ui.el('p','Demonstration status: '+a.status))}

@@ -20,6 +20,35 @@ function ui(){
 function descendants(node){return[node,...node.children.flatMap(descendants)]}
 function textContent(node){return descendants(node).map(child=>child.text).join(' ')}
 
+test('club directory displays every result in the chosen category with its links',async()=>{
+ const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
+ const controls=ui(),root=controls.el('div');
+ const records=require('../fixtures/student-clubs.json').filter(club=>club.campus==='Sungai Long'&&club.category==='Course-based');
+ renderSpecialized(root,{module:'module4',data:{clubDirectory:true,records}},controls);
+ const nodes=descendants(root);
+ assert(records.length>6);
+ assert.equal(nodes.filter(node=>node.tag==='article').length,records.length);
+ assert.equal(nodes.filter(node=>node.tag==='a').length,records.length+records.filter(club=>club.details_url).length);
+ assert(!textContent(root).includes('More matching references'));
+});
+
+test('housing comparison places the selected properties in columns with corresponding values',async()=>{
+ const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
+ const controls=ui(),root=controls.el('div');
+ renderSpecialized(root,{module:'module4',data:{housingComparison:true,records:[
+  {name:'Danish House',rent_from:185,rent_to:380,distance_km:1.6,source_url:'https://utar.edu.my/'},
+  {name:'Champs Elysees',distance_km:2.4}
+ ]}},controls);
+ const table=descendants(root).find(node=>node.tag==='table');
+ const [,head,body]=table.children;
+ assert.deepEqual(head.children[0].children.map(cell=>cell.text),['Feature','Danish House','Champs Elysees']);
+ const [rent,distance]=body.children.slice(1,3);
+ assert.deepEqual(rent.children.slice(1).map(cell=>cell.textContent),['RM185–380','Needs confirmation']);
+ assert.deepEqual(distance.children.slice(1).map(cell=>cell.textContent),['1.6 km','2.4 km']);
+ assert.equal(descendants(table).find(node=>node.tag==='a').href,'https://utar.edu.my/');
+ assert.equal(descendants(root).some(node=>node.tag==='article'),false);
+});
+
 test('housing comparison waits for two distinct choices and submits the selected pair',async()=>{
  const {renderHousingComparisonPicker}=await import('../../module1/backend/public/specialized-view.mjs');
  const controls=ui(),create=controls.el,submitted=[];

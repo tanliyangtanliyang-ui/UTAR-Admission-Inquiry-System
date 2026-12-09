@@ -61,12 +61,19 @@ function render(state){
    for(const [name,module]of [['Handle financial topic','module3'],['Switch to general','module1']]){const b=ui.el('button',name);b.type='button';b.addEventListener('click',()=>core.chooseMixed(module));content.append(b)}
   }
   const actionHost=row.owner==='module2'&&(m.actions||[]).length?ui.el('div',null,'uc-admission-actions'):content;
+  const clubFilters=m.actions?.some(action=>action.type==='campusClubCategory')?ui.el('div'):null;
+  if(clubFilters){
+   clubFilters.setAttribute('role','group');
+   clubFilters.setAttribute('aria-label','Club categories');
+   content.insertBefore(clubFilters,content.querySelector('.uc-campus-card-grid, .uc-prog-card'));
+  }
   for(const action of m.actions||[]){
    if(action.type==='chooseHousingComparison'){
     actionHost.append(renderHousingComparisonPicker(action,ui,dispatch));
     continue;
    }
-   const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));actionHost.append(b)
+   const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));
+   (action.type==='campusClubCategory'?clubFilters:actionHost).append(b);
   }
   if(actionHost!==content)content.append(actionHost);
   if(!valid)for(const n of content.querySelectorAll('button,input,select,textarea'))n.disabled=true;

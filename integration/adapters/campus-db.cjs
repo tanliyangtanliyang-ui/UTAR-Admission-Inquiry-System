@@ -1,5 +1,6 @@
 'use strict';
 const seed=require('../../module4/source/database/seed.json');
+const studentClubs=require('../fixtures/student-clubs.json');
 const columns={facilities:'id,name,category,description,photo_url,tour_url,source_url',accommodation:'id,name,room_type,monthly_rent,is_starting_price,rent_from,rent_to,distance_km,amenities,source_url',clubs:'id,name,category,description,source_url',events:'id,name,category,description,source_url',contacts:'id,name,category,description,email,phone,source_url',faqs:'id,question,category,answer,source_url'};
 const safe=u=>{try{const a=new URL(u);return a.protocol==='https:'&&!a.username&&!a.password&&(a.hostname==='utar.edu.my'||a.hostname.endsWith('.utar.edu.my'))?a.href:null}catch{return null}};
 const tables={};let removed=0;
@@ -13,6 +14,7 @@ for(const [table,names]of Object.entries(columns))tables[table]=seed[table].flat
  if(table==='accommodation'){x.amenities=JSON.parse(x.amenities||'[]');const d=seed.accommodation_details.find(d=>d[0]===x.id);x.description=d?.[1]||null;x.brochure_url=safe(d?.[2]);}
  return[x];
 });
+tables.clubs=studentClubs;
 function createDb(campus=''){return{async execute(sql,params=[]){const m=sql.match(/FROM (facilities|accommodation|clubs|events|contacts|faqs)\s+(?:WHERE|\n)/);if(!m)throw Error('Unsupported academic query');let rows=structuredClone(tables[m[1]]);if(campus)rows=rows.filter(r=>r.campus===campus);let i=0;
  if(sql.includes('id IN (')){const ids=params.map(String);return[rows.filter(r=>ids.includes(String(r.id)))]}
  if(sql.includes('monthly_rent <= ?')){const n=params[i++];rows=rows.filter(r=>r.monthly_rent!==null&&Number(r.monthly_rent)<=n)}
