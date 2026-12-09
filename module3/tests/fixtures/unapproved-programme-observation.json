@@ -1,0 +1,14 @@
+{
+  "programme_estimate_observations": [
+    {
+      "classification": "published_official_observation",
+      "publicationStatus": "pending_review",
+      "approval": { "decision": "pending_review" },
+      "programmeId": "utar-ise-kampar",
+      "studentCategory": "Malaysian",
+      "kind": "indicative_programme_fee",
+      "currency": "MYR",
+      "amount": "100.00"
+    }
+  ]
+}

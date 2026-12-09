@@ -1,0 +1,5 @@
+# Preserve accepted financial and frozen NLP bytes on every platform.
+# Treat CRLF as line endings while retaining normal whitespace checks.
+backend/finance/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+data/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+nlp/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

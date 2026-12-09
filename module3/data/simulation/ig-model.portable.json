@@ -1,0 +1,2814 @@
+{
+  "classification": "synthetic_simulation",
+  "modelVersion": "ig-hybrid-v1",
+  "currency": "MYR",
+  "independentlyApproved": false,
+  "programme": {
+    "id": "utar-ise-kampar",
+    "alias": "IG",
+    "name": "Bachelor of Information Systems (Honours) (Information Systems Engineering)",
+    "campus": "Kampar, Perak",
+    "years": 3,
+    "credits": 124,
+    "referenceSourceIds": [
+      "utar-programme",
+      "mqr-fa14998",
+      "review-fict-ig-timetable"
+    ]
+  },
+  "references": {
+    "groupedInternational": {
+      "sourceId": "utar-international-fees",
+      "recordId": "international-2026-group-range",
+      "scope": "published_multi_programme_range",
+      "effectivePeriod": "2026 February Intake Onwards",
+      "otherFees": "14340.00",
+      "tuitionRange": [
+        "61122.00",
+        "63183.00"
+      ],
+      "totalRange": [
+        "75500.00",
+        "77550.00"
+      ],
+      "otherFeeObservations": [
+        {
+          "recordId": "international-other-registration",
+          "name": "Registration Fee",
+          "amount": "954.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "once upon entering a programme",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-administration-i",
+          "name": "Administrative Fee (I)",
+          "amount": "4770.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "once upon entering a programme",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-administration-ii",
+          "name": "Administrative Fees (II)",
+          "amount": "4240.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "upon registration of a programme",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-caution",
+          "name": "Caution Money (Refundable)",
+          "amount": "500.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "upon registration of a programme",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-resource",
+          "name": "Resource Centre Fee",
+          "amount": "721.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "upon registration and in subsequent year",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-examination",
+          "name": "Examination & Facility Fee",
+          "amount": "552.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "upon registration and in subsequent year",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        },
+        {
+          "recordId": "international-other-activity",
+          "name": "Activity & Services Fee",
+          "amount": "297.00",
+          "sourceScope": "general foundation/undergraduate; not a semester-specific IG quotation",
+          "timing": "upon registration and in subsequent year",
+          "taxBasis": "Fees (RM) (Inclusive of 6% SST)"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "sourceId": "utar-programme",
+        "url": "https://study.utar.edu.my/information-systems-engineering.php",
+        "sha256": "3d2f68ff0d75f1c597a3157c412c5ac92dcf5e5b025acdd4226ee11af28596b5",
+        "collectedAt": "2026-11-28T05:08:34.325Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "mqr-fa14998",
+        "url": "https://www2.mqa.gov.my/mqr/english/epapar_print.cfm?NoRujA=MQA%2FFA14998&idakrkp=11225",
+        "sha256": "890ddee1557accd599d447f8d4d82b1344d1114ee2f18b09b168b0de2cdeab56",
+        "collectedAt": "2026-11-28T05:08:34.877Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "utar-international-fees",
+        "url": "https://study.utar.edu.my/documents/251120_UG_-_Oct_2025_Intake_Onwards_latest.pdf",
+        "sha256": "1d799be0f750b7b965e2f194027ba505e70a755729f83af73023b218869babcd",
+        "collectedAt": "2026-11-28T05:08:34.595Z",
+        "effectivePeriod": "2026 February Intake Onwards"
+      },
+      {
+        "sourceId": "utar-credit-transfer",
+        "url": "https://admission.utar.edu.my/Credit-Transfer.php",
+        "sha256": "a531362418dad51a0acd4e66427b30ed27b50da9af10cd93058f9bff64cb2acf",
+        "collectedAt": "2026-11-28T05:08:34.598Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "utar-credit-policy-r20",
+        "url": "https://admission.utar.edu.my/documents/POL-DACE-001_R20.pdf",
+        "sha256": "c9400af63b447a5f6e179e2f374d03f94580cd0ae93557fbcc7b22e15e31e0bc",
+        "collectedAt": "2026-11-28T05:08:34.877Z",
+        "effectivePeriod": "Effective 5 June 2025"
+      },
+      {
+        "sourceId": "utar-top-achievers-current",
+        "url": "https://dsfa.utar.edu.my/UTAR_Scholarship_for_Top_Achievers_-Undergraduate-.php",
+        "sha256": "afbd446ac4939c868c692188cf4d83e92fc30a3498f8a5c5fb61c3fe73053ba7",
+        "collectedAt": "2026-11-28T05:14:11.259Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "utar-scholarship-faq",
+        "url": "https://dsfa.utar.edu.my//dsfa/FAQ%20Scholarships.pdf",
+        "sha256": "4a5d3ae6b023ebc49249f3a0ca05027731aff789e444a487b64ee246c4a4f879",
+        "collectedAt": "2026-11-28T05:14:11.634Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "review-fict-ig-timetable",
+        "url": "https://fict.utar.edu.my/documents/IA.pdf",
+        "sha256": "52fd9d441d024189232187b7213f2960554eac33161b3a621b4fbdf2efa5a887",
+        "collectedAt": "2026-11-28T06:30:35.580Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "review-fict-oct-masterlist",
+        "url": "https://fict.utar.edu.my/documents/October2026Masterlist.pdf",
+        "sha256": "7f781a1c923b02cacd1a75a7e3646fb8aec2b6813a5777a99b99480fcd16da0f",
+        "collectedAt": "2026-11-28T06:30:35.612Z",
+        "effectivePeriod": null
+      },
+      {
+        "sourceId": "review-fict-oct-action",
+        "url": "https://fict.utar.edu.my/documents/ActionPlanOct2026student.pdf",
+        "sha256": "9af79627e51812d4518d442e956d294a95bb6b5ac18c59696cfdb71088e88cf6",
+        "collectedAt": "2026-11-28T06:30:04.244Z",
+        "effectivePeriod": null
+      }
+    ]
+  },
+  "assumptions": {
+    "A-PLAN": "Nine modelled billing periods over three years. Year folders are evidence of grouping only. Unassigned academic credits are priced in plan estimates and have no official course codes.",
+    "A-ELECTIVES": "Representative pathway chooses three general IT electives, one Option 1 and one Option 2. Choices may change without changing pathway credit totals.",
+    "A-MY-ALLOCATION": "RM1,690 for synthetic registration, annual resources and trimester services. Allocation uses a modest domestic charge pattern and the illustration target.",
+    "A-INT-ALLOCATION": "RM14,340 model budget uses the separate grouped other-fee figure as a calibration cue. The individual simulated charges and their tax basis are independently assumed.",
+    "A-RATES": "Tuition reference less modelled non-tuition, divided by 124 credits. Display rate is rounded for display only. Final line values use the exact ratio.",
+    "A-COURSE-PRICE": "Two fixed course prices derived from baseline are shifted by opposite RM30 amounts to demonstrate course-specific pricing while preserving the reference pathway total. The graphics option has a conditional RM25 simulated equipment charge.",
+    "A-RECURRENCE": "Fixed charges occur in term 1, annual charges in terms 1, 4 and 7, and term charges once per term.",
+    "A-DEPOSIT": "Refundable deposits are assumed cash requirements outside the calibration total and educational liability.",
+    "A-TAX": "Tax is off by default. The optional international scenario adds a 6% synthetic charge on net-of-transfer tuition before scholarship deductions. Tax excludes other charges, deposits and external funding. All model amounts are pre-tax.",
+    "A-ROUNDING": "Half up to the nearest sen per tuition line and per term tax line. An independent whole-programme reference comparison tolerates up to RM0.20 of line rounding.",
+    "A-TRANSFER": "Hypothetically approved transfers reduce the selected course charge proportionally, with a 12-credit scenario limit and a separate RM100 charge per affected course. Registered credits in the simulator are selected credits before any transfer adjustment.",
+    "A-EXEMPTION": "A hypothetical exemption requires a distinct comparable-credit replacement. The replacement is billed at its configured price. Exemption itself gives no discount or transfer credits.",
+    "A-SCHOLARSHIP": "Named simulated award fixtures are hypothetical. Duration, caps, qualification tiers and stacking permission are configured in the fixture catalogue."
+  },
+  "rounding": "half_up_per_line",
+  "transfer": {
+    "maxCredits": 12,
+    "processingPerCourse": "100.00",
+    "assumptionId": "A-TRANSFER"
+  },
+  "electiveGroups": {
+    "general": {
+      "count": 3,
+      "defaultCodes": [
+        "UCCA3053",
+        "UCCD2063",
+        "UCCD3253"
+      ],
+      "codes": [
+        "UCCA3053",
+        "UCCB1013",
+        "UCCB1223",
+        "UCCB3113",
+        "UCCD1213",
+        "UCCD2063",
+        "UCCD2123",
+        "UCCD2233",
+        "UCCD3013",
+        "UCCD3223",
+        "UCCD3253",
+        "UCCN2243"
+      ]
+    },
+    "option1": {
+      "count": 1,
+      "defaultCodes": [
+        "UCCA3123"
+      ],
+      "codes": [
+        "UCCA3123",
+        "UCCA3133",
+        "UCCD2083",
+        "UCCD3243",
+        "UCCD3343"
+      ]
+    },
+    "option2": {
+      "count": 1,
+      "defaultCodes": [
+        "UCCA3224"
+      ],
+      "codes": [
+        "UCCA3224",
+        "UCCA3234",
+        "UCCA3244",
+        "UCCB3224",
+        "UCCD3084",
+        "UCCT3144"
+      ]
+    }
+  },
+  "terms": [
+    {
+      "term": 1,
+      "modelledYear": 1,
+      "trimesterInYear": 1,
+      "slots": [
+        "UCCD1004",
+        "UCCD1203",
+        "UCCT1013"
+      ],
+      "unassignedCredits": 2,
+      "targetCredits": 12
+    },
+    {
+      "term": 2,
+      "modelledYear": 1,
+      "trimesterInYear": 2,
+      "slots": [
+        "UCCD1024",
+        "UCCN1004",
+        "UCCD1133"
+      ],
+      "unassignedCredits": 5,
+      "targetCredits": 16
+    },
+    {
+      "term": 3,
+      "modelledYear": 1,
+      "trimesterInYear": 3,
+      "slots": [
+        "UCCA2403",
+        "UCCD2103"
+      ],
+      "unassignedCredits": 9,
+      "targetCredits": 15
+    },
+    {
+      "term": 4,
+      "modelledYear": 2,
+      "trimesterInYear": 1,
+      "slots": [
+        "UCCD2003",
+        "UCCD2044",
+        "UCCD2043"
+      ],
+      "unassignedCredits": 5,
+      "targetCredits": 15
+    },
+    {
+      "term": 5,
+      "modelledYear": 2,
+      "trimesterInYear": 2,
+      "slots": [
+        "UCCD2303",
+        "UCCD2323",
+        "UCCN1223"
+      ],
+      "unassignedCredits": 6,
+      "targetCredits": 15
+    },
+    {
+      "term": 6,
+      "modelledYear": 2,
+      "trimesterInYear": 3,
+      "slots": [
+        "UCCA2513",
+        "UCCD2502"
+      ],
+      "unassignedCredits": 7,
+      "targetCredits": 12
+    },
+    {
+      "term": 7,
+      "modelledYear": 3,
+      "trimesterInYear": 1,
+      "slots": [
+        "UCCA3583",
+        "UCCD2213",
+        "UCCD3053",
+        "general:0",
+        "option1:0"
+      ],
+      "unassignedCredits": 0,
+      "targetCredits": 15
+    },
+    {
+      "term": 8,
+      "modelledYear": 3,
+      "trimesterInYear": 2,
+      "slots": [
+        "UCCA3596",
+        "UCCA2103",
+        "general:1"
+      ],
+      "unassignedCredits": 2,
+      "targetCredits": 14
+    },
+    {
+      "term": 9,
+      "modelledYear": 3,
+      "trimesterInYear": 3,
+      "slots": [
+        "UCCD3023",
+        "general:2",
+        "option2:0"
+      ],
+      "unassignedCredits": 0,
+      "targetCredits": 10
+    }
+  ],
+  "courses": {
+    "UCCA3053": {
+      "code": "UCCA3053",
+      "name": "Knowledge Management",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3053",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCB1013": {
+      "code": "UCCB1013",
+      "name": "Fundamentals of Business Systems",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCB1013",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCB1223": {
+      "code": "UCCB1223",
+      "name": "Rapid Application Development",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCB1223",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCB3113": {
+      "code": "UCCB3113",
+      "name": "Information Technology Control and Audit",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCB3113",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD1213": {
+      "code": "UCCD1213",
+      "name": "Fundamentals of Digital Media Technology",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD1213",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2063": {
+      "code": "UCCD2063",
+      "name": "Artificial Intelligence Techniques",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD2063",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2123": {
+      "code": "UCCD2123",
+      "name": "User Experience Design",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD2123",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2233": {
+      "code": "UCCD2233",
+      "name": "Information Technology in Customer Relationship Management",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2233",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3013": {
+      "code": "UCCD3013",
+      "name": "eCommerce Practices",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD3013",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3223": {
+      "code": "UCCD3223",
+      "name": "Mobile Applications Development",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD3223",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3253": {
+      "code": "UCCD3253",
+      "name": "Enterprise Systems",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 14,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 15,
+          "timetable_group": [
+            3,
+            2
+          ]
+        },
+        {
+          "page": 16,
+          "timetable_group": [
+            3,
+            3
+          ]
+        },
+        {
+          "page": 17,
+          "timetable_group": [
+            3,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD3253",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCN2243": {
+      "code": "UCCN2243",
+      "name": "Internetworking Principles and Practices",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "general",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7,
+        8,
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCN2243",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3123": {
+      "code": "UCCA3123",
+      "name": "Data Storytelling and Narrative Design",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "option1",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3123",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3133": {
+      "code": "UCCA3133",
+      "name": "Data Governance and Compliance Engineering",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "option1",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3133",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2083": {
+      "code": "UCCD2083",
+      "name": "Cloud Computing and Services",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "option1",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2083",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3243": {
+      "code": "UCCD3243",
+      "name": "Server-Side Web Applications Development",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "option1",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD3243",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3343": {
+      "code": "UCCD3343",
+      "name": "Big Data Analytics",
+      "credits": 3,
+      "category": "modelled_elective",
+      "electiveGroup": "option1",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        7
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD3343",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3224": {
+      "code": "UCCA3224",
+      "name": "Web Applications and Technologies",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3224",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3234": {
+      "code": "UCCA3234",
+      "name": "DATABASE ADMINISTRATION",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3234",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3244": {
+      "code": "UCCA3244",
+      "name": "Data Centre Management",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3244",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCB3224": {
+      "code": "UCCB3224",
+      "name": "Data Mining Techniques",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCB3224",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3084": {
+      "code": "UCCD3084",
+      "name": "Graphics Programming for Extended Reality",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD3084",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": [
+            {
+              "id": "graphics_equipment",
+              "amount": "25.00",
+              "frequency": "course",
+              "category": "mandatory_other",
+              "assumptionId": "A-COURSE-PRICE"
+            }
+          ]
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": [
+            {
+              "id": "graphics_equipment",
+              "amount": "25.00",
+              "frequency": "course",
+              "category": "mandatory_other",
+              "assumptionId": "A-COURSE-PRICE"
+            }
+          ]
+        }
+      }
+    },
+    "UCCT3144": {
+      "code": "UCCT3144",
+      "name": "Blockchain and Business Models",
+      "credits": 4,
+      "category": "modelled_elective",
+      "electiveGroup": "option2",
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": null,
+      "modelledElectiveTerms": [
+        9
+      ],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCT3144",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA2403": {
+      "code": "UCCA2403",
+      "name": "Introduction to Data Engineering",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 3,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA2403",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD1004": {
+      "code": "UCCD1004",
+      "name": "Programming Concepts and Practices",
+      "credits": 4,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 1,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD1004",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD1024": {
+      "code": "UCCD1024",
+      "name": "Data Structure and Algorithmic Problem Solving",
+      "credits": 4,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 2,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD1024",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD1133": {
+      "code": "UCCD1133",
+      "name": "Introduction to Computer Organisation And Architecture",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 2,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD1133",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD1203": {
+      "code": "UCCD1203",
+      "name": "Database Development and Applications",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 1,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD1203",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2103": {
+      "code": "UCCD2103",
+      "name": "Operating Systems",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 3,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [
+        {
+          "page": 3,
+          "timetable_group": [
+            1,
+            2
+          ]
+        },
+        {
+          "page": 4,
+          "timetable_group": [
+            1,
+            2
+          ]
+        },
+        {
+          "page": 5,
+          "timetable_group": [
+            1,
+            3
+          ]
+        },
+        {
+          "page": 6,
+          "timetable_group": [
+            1,
+            3
+          ]
+        },
+        {
+          "page": 7,
+          "timetable_group": [
+            2,
+            1
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD2103",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCN1004": {
+      "code": "UCCN1004",
+      "name": "Data Communications and Networking",
+      "credits": 4,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 2,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCN1004",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCT1013": {
+      "code": "UCCT1013",
+      "name": "Introduction to Information Systems Design",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 1,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCT1013",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA2513": {
+      "code": "UCCA2513",
+      "name": "Mini Project",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 6,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [
+        {
+          "page": 8,
+          "timetable_group": [
+            2,
+            2
+          ]
+        },
+        {
+          "page": 10,
+          "timetable_group": [
+            2,
+            3
+          ]
+        },
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCA2513",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2003": {
+      "code": "UCCD2003",
+      "name": "Object-Oriented Systems Analysis and Design",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 4,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2003",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2043": {
+      "code": "UCCD2043",
+      "name": "Information Technology Project Management",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 4,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2043",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2044": {
+      "code": "UCCD2044",
+      "name": "Object-Oriented Programming Practices",
+      "credits": 4,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 4,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2044",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1830.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2180.97",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2303": {
+      "code": "UCCD2303",
+      "name": "Database Technology",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 5,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2303",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_course",
+          "suggestedCourseTuition": "1343.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING",
+            "A-COURSE-PRICE"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_course",
+          "suggestedCourseTuition": "1605.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING",
+            "A-COURSE-PRICE"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2323": {
+      "code": "UCCD2323",
+      "name": "Front-End Web Development",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 5,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2323",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_course",
+          "suggestedCourseTuition": "1403.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING",
+            "A-COURSE-PRICE"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_course",
+          "suggestedCourseTuition": "1665.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING",
+            "A-COURSE-PRICE"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2502": {
+      "code": "UCCD2502",
+      "name": "Introduction to Inventive Problem Solving and Proposal Writing",
+      "credits": 2,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 6,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [
+        {
+          "page": 8,
+          "timetable_group": [
+            2,
+            2
+          ]
+        },
+        {
+          "page": 10,
+          "timetable_group": [
+            2,
+            3
+          ]
+        },
+        {
+          "page": 12,
+          "timetable_group": [
+            3,
+            1
+          ]
+        },
+        {
+          "page": 13,
+          "timetable_group": [
+            3,
+            1
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD2502",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "915.48",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1090.48",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCN1223": {
+      "code": "UCCN1223",
+      "name": "Cybersecurity",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 5,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [
+        {
+          "page": 7,
+          "timetable_group": [
+            2,
+            1
+          ]
+        },
+        {
+          "page": 8,
+          "timetable_group": [
+            2,
+            2
+          ]
+        },
+        {
+          "page": 10,
+          "timetable_group": [
+            2,
+            3
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCN1223",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA2103": {
+      "code": "UCCA2103",
+      "name": "Management Information Systems",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 8,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA2103",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3583": {
+      "code": "UCCA3583",
+      "name": "Project I",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 7,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3583",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCA3596": {
+      "code": "UCCA3596",
+      "name": "Project II",
+      "credits": 6,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 8,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCA3596",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "2746.45",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "3271.45",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD2213": {
+      "code": "UCCD2213",
+      "name": "Software Engineering Principles",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 7,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD2213",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3023": {
+      "code": "UCCD3023",
+      "name": "Digital Entrepreneurship",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 9,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [],
+      "academicEvidence": {
+        "id": "UCCD3023",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    },
+    "UCCD3053": {
+      "code": "UCCD3053",
+      "name": "Information Technology Professional Ethics",
+      "credits": 3,
+      "category": "modelled_core",
+      "electiveGroup": null,
+      "officialRequiredStatus": null,
+      "modelledCoreTerm": 7,
+      "modelledElectiveTerms": [],
+      "observedTimetableMentions": [
+        {
+          "page": 1,
+          "timetable_group": [
+            1,
+            1
+          ]
+        },
+        {
+          "page": 2,
+          "timetable_group": [
+            1,
+            1
+          ]
+        }
+      ],
+      "academicEvidence": {
+        "id": "UCCD3053",
+        "classification": "academic_source_observation",
+        "officialFormUrl": null,
+        "timetableSourceId": "review-fict-ig-timetable"
+      },
+      "prices": {
+        "Malaysian": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1373.23",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        },
+        "international": {
+          "classification": "synthetic_simulation",
+          "modelVersion": "ig-hybrid-v1",
+          "basis": "per_credit",
+          "suggestedCourseTuition": "1635.73",
+          "assumptionIds": [
+            "A-RATES",
+            "A-ROUNDING"
+          ],
+          "additionalCharges": []
+        }
+      }
+    }
+  },
+  "categories": {
+    "Malaysian": {
+      "programmeReference": {
+        "recordId": "current-programme-estimate-malaysian",
+        "amount": "58450.00",
+        "variationPercent": "10.00",
+        "taxNote": null,
+        "effectiveFrom": null,
+        "sourceId": "utar-programme",
+        "classification": "published_reference_observation",
+        "independentApproval": null
+      },
+      "pricing": {
+        "classification": "synthetic_simulation",
+        "tuitionPool": "56760.00",
+        "creditDenominator": 124,
+        "displayedBaseRate": "457.74",
+        "modelledMandatoryAllocation": "1690.00",
+        "charges": [
+          {
+            "id": "registration",
+            "amount": "400.00",
+            "frequency": "programme",
+            "category": "mandatory_other",
+            "assumptionId": "A-MY-ALLOCATION"
+          },
+          {
+            "id": "annual_resources",
+            "amount": "250.00",
+            "frequency": "year",
+            "category": "mandatory_other",
+            "assumptionId": "A-MY-ALLOCATION"
+          },
+          {
+            "id": "trimester_services",
+            "amount": "60.00",
+            "frequency": "term",
+            "category": "mandatory_other",
+            "assumptionId": "A-MY-ALLOCATION"
+          },
+          {
+            "id": "refundable_deposit",
+            "amount": "300.00",
+            "frequency": "programme",
+            "category": "refundable_deposit",
+            "assumptionId": "A-DEPOSIT"
+          }
+        ],
+        "optionalTax": null,
+        "assumptionIds": [
+          "A-MY-ALLOCATION",
+          "A-RATES",
+          "A-ROUNDING",
+          "A-RECURRENCE",
+          "A-DEPOSIT",
+          "A-TAX"
+        ]
+      },
+      "reconciliation": {
+        "roundedTuition": "56760.08",
+        "mandatoryOther": "1690.00",
+        "educationalCost": "58450.08",
+        "difference": "0.08",
+        "tolerance": "0.20",
+        "refundableDepositOutsideReference": "300.00"
+      }
+    },
+    "international": {
+      "programmeReference": {
+        "recordId": "current-programme-estimate-international",
+        "amount": "81950.00",
+        "variationPercent": "10.00",
+        "taxNote": "International estimate excludes 6% SST.",
+        "effectiveFrom": null,
+        "sourceId": "utar-programme",
+        "classification": "published_reference_observation",
+        "independentApproval": null
+      },
+      "pricing": {
+        "classification": "synthetic_simulation",
+        "tuitionPool": "67610.00",
+        "creditDenominator": 124,
+        "displayedBaseRate": "545.24",
+        "modelledMandatoryAllocation": "14340.00",
+        "charges": [
+          {
+            "id": "registration",
+            "amount": "900.00",
+            "frequency": "programme",
+            "category": "mandatory_other",
+            "assumptionId": "A-INT-ALLOCATION"
+          },
+          {
+            "id": "administration",
+            "amount": "8100.00",
+            "frequency": "programme",
+            "category": "mandatory_other",
+            "assumptionId": "A-INT-ALLOCATION"
+          },
+          {
+            "id": "annual_resources",
+            "amount": "1600.00",
+            "frequency": "year",
+            "category": "mandatory_other",
+            "assumptionId": "A-INT-ALLOCATION"
+          },
+          {
+            "id": "trimester_services",
+            "amount": "60.00",
+            "frequency": "term",
+            "category": "mandatory_other",
+            "assumptionId": "A-INT-ALLOCATION"
+          },
+          {
+            "id": "refundable_deposit",
+            "amount": "500.00",
+            "frequency": "programme",
+            "category": "refundable_deposit",
+            "assumptionId": "A-DEPOSIT"
+          }
+        ],
+        "optionalTax": {
+          "percent": "6.00",
+          "baseCategories": [
+            "tuition"
+          ],
+          "assumptionId": "A-TAX"
+        },
+        "assumptionIds": [
+          "A-INT-ALLOCATION",
+          "A-RATES",
+          "A-ROUNDING",
+          "A-RECURRENCE",
+          "A-DEPOSIT",
+          "A-TAX"
+        ]
+      },
+      "reconciliation": {
+        "roundedTuition": "67610.08",
+        "mandatoryOther": "14340.00",
+        "educationalCost": "81950.08",
+        "difference": "0.08",
+        "tolerance": "0.20",
+        "refundableDepositOutsideReference": "500.00"
+      }
+    }
+  }
+}

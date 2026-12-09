@@ -1,0 +1,2857 @@
+{
+  "format": 1,
+  "language": "en",
+  "provenance": "Project-authored synthetic inquiry wording; no personal conversations, financial answers or private records.",
+  "familyPolicy": "Manually separated question frames; one example per family. Trigram overlap guard is supplementary, not proof of semantic independence. Independent human wording review remains outstanding.",
+  "labels": [
+    "module3_ask_tuition",
+    "fees_courses",
+    "fees_trimester",
+    "advanced",
+    "module3_find_scholarship",
+    "match",
+    "deadlines",
+    "net",
+    "module3_ask_funding",
+    "sources",
+    "out_of_scope"
+  ],
+  "train": [
+    {
+      "family": "module3_ask_tuition-train-01",
+      "intent": "module3_ask_tuition",
+      "text": "What is the tuition for the whole degree?"
+    },
+    {
+      "family": "module3_ask_tuition-train-02",
+      "intent": "module3_ask_tuition",
+      "text": "Total fee for Information Systems Engineering please"
+    },
+    {
+      "family": "module3_ask_tuition-train-03",
+      "intent": "module3_ask_tuition",
+      "text": "I am budgeting for a full program"
+    },
+    {
+      "family": "module3_ask_tuition-train-04",
+      "intent": "module3_ask_tuition",
+      "text": "How expensive is Software Engineering at UTAR?"
+    },
+    {
+      "family": "module3_ask_tuition-train-05",
+      "intent": "module3_ask_tuition",
+      "text": "Computer Science tuition overview"
+    },
+    {
+      "family": "module3_ask_tuition-train-06",
+      "intent": "module3_ask_tuition",
+      "text": "Give me the published program cost"
+    },
+    {
+      "family": "module3_ask_tuition-train-07",
+      "intent": "module3_ask_tuition",
+      "text": "Malaysian undergraduate fee estimate"
+    },
+    {
+      "family": "module3_ask_tuition-train-08",
+      "intent": "module3_ask_tuition",
+      "text": "International degree price information"
+    },
+    {
+      "family": "module3_ask_tuition-train-09",
+      "intent": "module3_ask_tuition",
+      "text": "Where can I see indicative tuition totals?"
+    },
+    {
+      "family": "module3_ask_tuition-train-10",
+      "intent": "module3_ask_tuition",
+      "text": "My family wants the overall study cost"
+    },
+    {
+      "family": "module3_ask_tuition-train-11",
+      "intent": "module3_ask_tuition",
+      "text": "What does the entire course of study cost?"
+    },
+    {
+      "family": "module3_ask_tuition-train-12",
+      "intent": "module3_ask_tuition",
+      "text": "Tuition quotation for IG in Kampar"
+    },
+    {
+      "family": "module3_ask_tuition-train-13",
+      "intent": "module3_ask_tuition",
+      "text": "Show the broad degree fee range"
+    },
+    {
+      "family": "module3_ask_tuition-train-14",
+      "intent": "module3_ask_tuition",
+      "text": "I need a program level fee reference"
+    },
+    {
+      "family": "module3_ask_tuition-train-15",
+      "intent": "module3_ask_tuition",
+      "text": "Is there a fee difference for foreign students?"
+    },
+    {
+      "family": "module3_ask_tuition-train-16",
+      "intent": "module3_ask_tuition",
+      "text": "Compare local and overseas program tuition"
+    },
+    {
+      "family": "module3_ask_tuition-train-17",
+      "intent": "module3_ask_tuition",
+      "text": "Undergraduate tuition charges summary"
+    },
+    {
+      "family": "module3_ask_tuition-train-18",
+      "intent": "module3_ask_tuition",
+      "text": "What fees should an applicant budget for?"
+    },
+    {
+      "family": "module3_ask_tuition-train-19",
+      "intent": "module3_ask_tuition",
+      "text": "Whole qualification study expenses"
+    },
+    {
+      "family": "module3_ask_tuition-train-20",
+      "intent": "module3_ask_tuition",
+      "text": "ISE total tuition before any scholarship"
+    },
+    {
+      "family": "module3_ask_tuition-train-21",
+      "intent": "module3_ask_tuition",
+      "text": "Do published program fees include other charges?"
+    },
+    {
+      "family": "module3_ask_tuition-train-22",
+      "intent": "module3_ask_tuition",
+      "text": "Explain the indicative degree price"
+    },
+    {
+      "family": "module3_ask_tuition-train-23",
+      "intent": "module3_ask_tuition",
+      "text": "Tuition for full time study"
+    },
+    {
+      "family": "module3_ask_tuition-train-24",
+      "intent": "module3_ask_tuition",
+      "text": "Part time degree fee information"
+    },
+    {
+      "family": "module3_ask_tuition-train-25",
+      "intent": "module3_ask_tuition",
+      "text": "What is the advertised program fee?"
+    },
+    {
+      "family": "module3_ask_tuition-train-26",
+      "intent": "module3_ask_tuition",
+      "text": "How much are the degree fees this intake?"
+    },
+    {
+      "family": "module3_ask_tuition-train-27",
+      "intent": "module3_ask_tuition",
+      "text": "Annual and overall tuition information"
+    },
+    {
+      "family": "module3_ask_tuition-train-28",
+      "intent": "module3_ask_tuition",
+      "text": "Fee schedule for the complete degree"
+    },
+    {
+      "family": "module3_ask_tuition-train-29",
+      "intent": "module3_ask_tuition",
+      "text": "I would like a general tuition overview"
+    },
+    {
+      "family": "module3_ask_tuition-train-30",
+      "intent": "module3_ask_tuition",
+      "text": "Cost of completing a bachelor program"
+    },
+    {
+      "family": "fees_courses-train-01",
+      "intent": "fees_courses",
+      "text": "Estimate tuition for UCCA3053"
+    },
+    {
+      "family": "fees_courses-train-02",
+      "intent": "fees_courses",
+      "text": "What does one selected course cost?"
+    },
+    {
+      "family": "fees_courses-train-03",
+      "intent": "fees_courses",
+      "text": "Price these individual subjects for me"
+    },
+    {
+      "family": "fees_courses-train-04",
+      "intent": "fees_courses",
+      "text": "Course level fee calculation please"
+    },
+    {
+      "family": "fees_courses-train-05",
+      "intent": "fees_courses",
+      "text": "Show an itemized subject tuition charge"
+    },
+    {
+      "family": "fees_courses-train-06",
+      "intent": "fees_courses",
+      "text": "How much for UCCB1013 alone?"
+    },
+    {
+      "family": "fees_courses-train-07",
+      "intent": "fees_courses",
+      "text": "I selected three courses and need their fees"
+    },
+    {
+      "family": "fees_courses-train-08",
+      "intent": "fees_courses",
+      "text": "Tuition for a single module"
+    },
+    {
+      "family": "fees_courses-train-09",
+      "intent": "fees_courses",
+      "text": "Compute the charge for my chosen course codes"
+    },
+    {
+      "family": "fees_courses-train-10",
+      "intent": "fees_courses",
+      "text": "Can I browse individual course prices?"
+    },
+    {
+      "family": "fees_courses-train-11",
+      "intent": "fees_courses",
+      "text": "Per subject fee breakdown"
+    },
+    {
+      "family": "fees_courses-train-12",
+      "intent": "fees_courses",
+      "text": "I only want fees for selected classes"
+    },
+    {
+      "family": "fees_courses-train-13",
+      "intent": "fees_courses",
+      "text": "Course UCCD2063 financial estimate"
+    },
+    {
+      "family": "fees_courses-train-14",
+      "intent": "fees_courses",
+      "text": "Add up the fees for these two subjects"
+    },
+    {
+      "family": "fees_courses-train-15",
+      "intent": "fees_courses",
+      "text": "Where do I select courses to price?"
+    },
+    {
+      "family": "fees_courses-train-16",
+      "intent": "fees_courses",
+      "text": "Cost of a three credit subject"
+    },
+    {
+      "family": "fees_courses-train-17",
+      "intent": "fees_courses",
+      "text": "Individual unit tuition information"
+    },
+    {
+      "family": "fees_courses-train-18",
+      "intent": "fees_courses",
+      "text": "Calculate course fees from my selections"
+    },
+    {
+      "family": "fees_courses-train-19",
+      "intent": "fees_courses",
+      "text": "Subject list with estimated prices"
+    },
+    {
+      "family": "fees_courses-train-20",
+      "intent": "fees_courses",
+      "text": "Chargeable credits for one course"
+    },
+    {
+      "family": "fees_courses-train-21",
+      "intent": "fees_courses",
+      "text": "I need the cost of this elective subject"
+    },
+    {
+      "family": "fees_courses-train-22",
+      "intent": "fees_courses",
+      "text": "What tuition applies to my chosen modules?"
+    },
+    {
+      "family": "fees_courses-train-23",
+      "intent": "fees_courses",
+      "text": "Single course estimate for IG"
+    },
+    {
+      "family": "fees_courses-train-24",
+      "intent": "fees_courses",
+      "text": "Course fees for a Malaysian student"
+    },
+    {
+      "family": "fees_courses-train-25",
+      "intent": "fees_courses",
+      "text": "International student pricing for selected subjects"
+    },
+    {
+      "family": "fees_courses-train-26",
+      "intent": "fees_courses",
+      "text": "Can I itemize tuition by course code?"
+    },
+    {
+      "family": "fees_courses-train-27",
+      "intent": "fees_courses",
+      "text": "I am taking UCCB1223 only"
+    },
+    {
+      "family": "fees_courses-train-28",
+      "intent": "fees_courses",
+      "text": "Estimate the fees of selected units"
+    },
+    {
+      "family": "fees_courses-train-29",
+      "intent": "fees_courses",
+      "text": "Break tuition down into individual courses"
+    },
+    {
+      "family": "fees_courses-train-30",
+      "intent": "fees_courses",
+      "text": "How is a subject priced in simulation?"
+    },
+    {
+      "family": "fees_trimester-train-01",
+      "intent": "fees_trimester",
+      "text": "Estimate trimester 1 fees"
+    },
+    {
+      "family": "fees_trimester-train-02",
+      "intent": "fees_trimester",
+      "text": "How much is semester 2?"
+    },
+    {
+      "family": "fees_trimester-train-03",
+      "intent": "fees_trimester",
+      "text": "One term tuition calculation"
+    },
+    {
+      "family": "fees_trimester-train-04",
+      "intent": "fees_trimester",
+      "text": "Show the cost for trimester 4"
+    },
+    {
+      "family": "fees_trimester-train-05",
+      "intent": "fees_trimester",
+      "text": "I need a semester fee breakdown"
+    },
+    {
+      "family": "fees_trimester-train-06",
+      "intent": "fees_trimester",
+      "text": "What will my next term cost?"
+    },
+    {
+      "family": "fees_trimester-train-07",
+      "intent": "fees_trimester",
+      "text": "Calculate fees for a single study period"
+    },
+    {
+      "family": "fees_trimester-train-08",
+      "intent": "fees_trimester",
+      "text": "Tuition for term 3 only"
+    },
+    {
+      "family": "fees_trimester-train-09",
+      "intent": "fees_trimester",
+      "text": "Modelled trimester 5 expenses"
+    },
+    {
+      "family": "fees_trimester-train-10",
+      "intent": "fees_trimester",
+      "text": "Can I select a semester to estimate?"
+    },
+    {
+      "family": "fees_trimester-train-11",
+      "intent": "fees_trimester",
+      "text": "Fee estimate for the first trimester"
+    },
+    {
+      "family": "fees_trimester-train-12",
+      "intent": "fees_trimester",
+      "text": "Second semester tuition please"
+    },
+    {
+      "family": "fees_trimester-train-13",
+      "intent": "fees_trimester",
+      "text": "Third term financial overview"
+    },
+    {
+      "family": "fees_trimester-train-14",
+      "intent": "fees_trimester",
+      "text": "Give me a trimester by trimester fee schedule"
+    },
+    {
+      "family": "fees_trimester-train-15",
+      "intent": "fees_trimester",
+      "text": "I want one trimester instead of the entire degree"
+    },
+    {
+      "family": "fees_trimester-train-16",
+      "intent": "fees_trimester",
+      "text": "Charges during semester 6"
+    },
+    {
+      "family": "fees_trimester-train-17",
+      "intent": "fees_trimester",
+      "text": "How expensive is the final study term?"
+    },
+    {
+      "family": "fees_trimester-train-18",
+      "intent": "fees_trimester",
+      "text": "Term level tuition fees"
+    },
+    {
+      "family": "fees_trimester-train-19",
+      "intent": "fees_trimester",
+      "text": "Cost of my upcoming trimester"
+    },
+    {
+      "family": "fees_trimester-train-20",
+      "intent": "fees_trimester",
+      "text": "Semester tuition for an international student"
+    },
+    {
+      "family": "fees_trimester-train-21",
+      "intent": "fees_trimester",
+      "text": "Malaysian term fee estimate"
+    },
+    {
+      "family": "fees_trimester-train-22",
+      "intent": "fees_trimester",
+      "text": "Budget for one modelled semester"
+    },
+    {
+      "family": "fees_trimester-train-23",
+      "intent": "fees_trimester",
+      "text": "Show which courses affect trimester fees"
+    },
+    {
+      "family": "fees_trimester-train-24",
+      "intent": "fees_trimester",
+      "text": "Is the short trimester cheaper?"
+    },
+    {
+      "family": "fees_trimester-train-25",
+      "intent": "fees_trimester",
+      "text": "What charges recur each term?"
+    },
+    {
+      "family": "fees_trimester-train-26",
+      "intent": "fees_trimester",
+      "text": "Tuition assigned to study period 7"
+    },
+    {
+      "family": "fees_trimester-train-27",
+      "intent": "fees_trimester",
+      "text": "Price trimester 8 in the simulation"
+    },
+    {
+      "family": "fees_trimester-train-28",
+      "intent": "fees_trimester",
+      "text": "Break the model into semester costs"
+    },
+    {
+      "family": "fees_trimester-train-29",
+      "intent": "fees_trimester",
+      "text": "Financial plan for trimester 9"
+    },
+    {
+      "family": "fees_trimester-train-30",
+      "intent": "fees_trimester",
+      "text": "How are fees allocated across trimesters?"
+    },
+    {
+      "family": "advanced-train-01",
+      "intent": "advanced",
+      "text": "Do transferred credits reduce tuition?"
+    },
+    {
+      "family": "advanced-train-02",
+      "intent": "advanced",
+      "text": "How do course exemptions affect fees?"
+    },
+    {
+      "family": "advanced-train-03",
+      "intent": "advanced",
+      "text": "I have a credit transfer to consider"
+    },
+    {
+      "family": "advanced-train-04",
+      "intent": "advanced",
+      "text": "Exemption without a replacement course"
+    },
+    {
+      "family": "advanced-train-05",
+      "intent": "advanced",
+      "text": "Is there a transfer processing charge?"
+    },
+    {
+      "family": "advanced-train-06",
+      "intent": "advanced",
+      "text": "Can prior credits change my fee estimate?"
+    },
+    {
+      "family": "advanced-train-07",
+      "intent": "advanced",
+      "text": "What happens financially when a subject is exempted?"
+    },
+    {
+      "family": "advanced-train-08",
+      "intent": "advanced",
+      "text": "Replace an exempt course with an elective"
+    },
+    {
+      "family": "advanced-train-09",
+      "intent": "advanced",
+      "text": "I want hypothetical transfer adjustments"
+    },
+    {
+      "family": "advanced-train-10",
+      "intent": "advanced",
+      "text": "Does recognition of prior learning save tuition?"
+    },
+    {
+      "family": "advanced-train-11",
+      "intent": "advanced",
+      "text": "Explain the financial treatment of credit transfer"
+    },
+    {
+      "family": "advanced-train-12",
+      "intent": "advanced",
+      "text": "Are exempt subjects automatically free?"
+    },
+    {
+      "family": "advanced-train-13",
+      "intent": "advanced",
+      "text": "Transfer twelve credits into the simulation"
+    },
+    {
+      "family": "advanced-train-14",
+      "intent": "advanced",
+      "text": "Can I model a course replacement?"
+    },
+    {
+      "family": "advanced-train-15",
+      "intent": "advanced",
+      "text": "The faculty exempted one subject; what changes?"
+    },
+    {
+      "family": "advanced-train-16",
+      "intent": "advanced",
+      "text": "Credit exemption and processing fees"
+    },
+    {
+      "family": "advanced-train-17",
+      "intent": "advanced",
+      "text": "How are replacement electives charged?"
+    },
+    {
+      "family": "advanced-train-18",
+      "intent": "advanced",
+      "text": "I studied elsewhere and have transferable credits"
+    },
+    {
+      "family": "advanced-train-19",
+      "intent": "advanced",
+      "text": "Show the rules for fee adjustments after exemptions"
+    },
+    {
+      "family": "advanced-train-20",
+      "intent": "advanced",
+      "text": "Can waived subjects reduce chargeable credits?"
+    },
+    {
+      "family": "advanced-train-21",
+      "intent": "advanced",
+      "text": "Does academic exemption guarantee a discount?"
+    },
+    {
+      "family": "advanced-train-22",
+      "intent": "advanced",
+      "text": "Tuition consequences of transferring a module"
+    },
+    {
+      "family": "advanced-train-23",
+      "intent": "advanced",
+      "text": "Apply hypothetical exemption approval"
+    },
+    {
+      "family": "advanced-train-24",
+      "intent": "advanced",
+      "text": "Do I pay for a substitute course?"
+    },
+    {
+      "family": "advanced-train-25",
+      "intent": "advanced",
+      "text": "I need an advanced fee adjustment scenario"
+    },
+    {
+      "family": "advanced-train-26",
+      "intent": "advanced",
+      "text": "What financial rules apply to transferred subjects?"
+    },
+    {
+      "family": "advanced-train-27",
+      "intent": "advanced",
+      "text": "Can exempted credits be replaced in the plan?"
+    },
+    {
+      "family": "advanced-train-28",
+      "intent": "advanced",
+      "text": "Prior study credit fee treatment"
+    },
+    {
+      "family": "advanced-train-29",
+      "intent": "advanced",
+      "text": "Estimate the impact of transferred credit hours"
+    },
+    {
+      "family": "advanced-train-30",
+      "intent": "advanced",
+      "text": "Do course substitutions change the tuition bill?"
+    },
+    {
+      "family": "module3_find_scholarship-train-01",
+      "intent": "module3_find_scholarship",
+      "text": "Which scholarships can I explore?"
+    },
+    {
+      "family": "module3_find_scholarship-train-02",
+      "intent": "module3_find_scholarship",
+      "text": "List the available awards"
+    },
+    {
+      "family": "module3_find_scholarship-train-03",
+      "intent": "module3_find_scholarship",
+      "text": "Show scholarship opportunities"
+    },
+    {
+      "family": "module3_find_scholarship-train-04",
+      "intent": "module3_find_scholarship",
+      "text": "What merit awards are advertised?"
+    },
+    {
+      "family": "module3_find_scholarship-train-05",
+      "intent": "module3_find_scholarship",
+      "text": "Scholarship information for new students"
+    },
+    {
+      "family": "module3_find_scholarship-train-06",
+      "intent": "module3_find_scholarship",
+      "text": "I want to browse named scholarships"
+    },
+    {
+      "family": "module3_find_scholarship-train-07",
+      "intent": "module3_find_scholarship",
+      "text": "Tell me about financial awards"
+    },
+    {
+      "family": "module3_find_scholarship-train-08",
+      "intent": "module3_find_scholarship",
+      "text": "Find undergraduate scholarship options"
+    },
+    {
+      "family": "module3_find_scholarship-train-09",
+      "intent": "module3_find_scholarship",
+      "text": "Who sponsors these awards?"
+    },
+    {
+      "family": "module3_find_scholarship-train-10",
+      "intent": "module3_find_scholarship",
+      "text": "Does UTAR offer scholarship support?"
+    },
+    {
+      "family": "module3_find_scholarship-train-11",
+      "intent": "module3_find_scholarship",
+      "text": "Show the scholarship catalogue"
+    },
+    {
+      "family": "module3_find_scholarship-train-12",
+      "intent": "module3_find_scholarship",
+      "text": "I am looking for a tuition waiver award"
+    },
+    {
+      "family": "module3_find_scholarship-train-13",
+      "intent": "module3_find_scholarship",
+      "text": "What kinds of scholarships exist?"
+    },
+    {
+      "family": "module3_find_scholarship-train-14",
+      "intent": "module3_find_scholarship",
+      "text": "Scholarship overview for Malaysian applicants"
+    },
+    {
+      "family": "module3_find_scholarship-train-15",
+      "intent": "module3_find_scholarship",
+      "text": "International scholarship options please"
+    },
+    {
+      "family": "module3_find_scholarship-train-16",
+      "intent": "module3_find_scholarship",
+      "text": "Describe the named merit scholarship"
+    },
+    {
+      "family": "module3_find_scholarship-train-17",
+      "intent": "module3_find_scholarship",
+      "text": "Can I see sports and talent awards?"
+    },
+    {
+      "family": "module3_find_scholarship-train-18",
+      "intent": "module3_find_scholarship",
+      "text": "Are there external sponsor scholarships?"
+    },
+    {
+      "family": "module3_find_scholarship-train-19",
+      "intent": "module3_find_scholarship",
+      "text": "Where can I discover education awards?"
+    },
+    {
+      "family": "module3_find_scholarship-train-20",
+      "intent": "module3_find_scholarship",
+      "text": "Browse funding awards for undergraduates"
+    },
+    {
+      "family": "module3_find_scholarship-train-21",
+      "intent": "module3_find_scholarship",
+      "text": "What scholarships are listed for this program?"
+    },
+    {
+      "family": "module3_find_scholarship-train-22",
+      "intent": "module3_find_scholarship",
+      "text": "I need an award description"
+    },
+    {
+      "family": "module3_find_scholarship-train-23",
+      "intent": "module3_find_scholarship",
+      "text": "Explain the different scholarship schemes"
+    },
+    {
+      "family": "module3_find_scholarship-train-24",
+      "intent": "module3_find_scholarship",
+      "text": "Which sponsors provide tuition awards?"
+    },
+    {
+      "family": "module3_find_scholarship-train-25",
+      "intent": "module3_find_scholarship",
+      "text": "Show scholarships without assessing me"
+    },
+    {
+      "family": "module3_find_scholarship-train-26",
+      "intent": "module3_find_scholarship",
+      "text": "Financial scholarship opportunities for applicants"
+    },
+    {
+      "family": "module3_find_scholarship-train-27",
+      "intent": "module3_find_scholarship",
+      "text": "Academic excellence award information"
+    },
+    {
+      "family": "module3_find_scholarship-train-28",
+      "intent": "module3_find_scholarship",
+      "text": "I would like a scholarship directory"
+    },
+    {
+      "family": "module3_find_scholarship-train-29",
+      "intent": "module3_find_scholarship",
+      "text": "List awards and their general conditions"
+    },
+    {
+      "family": "module3_find_scholarship-train-30",
+      "intent": "module3_find_scholarship",
+      "text": "Tell me the names of scholarship schemes"
+    },
+    {
+      "family": "match-train-01",
+      "intent": "match",
+      "text": "Am I eligible for a scholarship?"
+    },
+    {
+      "family": "match-train-02",
+      "intent": "match",
+      "text": "Do I qualify for the merit award?"
+    },
+    {
+      "family": "match-train-03",
+      "intent": "match",
+      "text": "Match my qualifications to scholarships"
+    },
+    {
+      "family": "match-train-04",
+      "intent": "match",
+      "text": "What results are needed to qualify?"
+    },
+    {
+      "family": "match-train-05",
+      "intent": "match",
+      "text": "Check preliminary scholarship eligibility"
+    },
+    {
+      "family": "match-train-06",
+      "intent": "match",
+      "text": "Are my grades good enough for an award?"
+    },
+    {
+      "family": "match-train-07",
+      "intent": "match",
+      "text": "I have four As; can I qualify?"
+    },
+    {
+      "family": "match-train-08",
+      "intent": "match",
+      "text": "STPM scholarship qualification requirements"
+    },
+    {
+      "family": "match-train-09",
+      "intent": "match",
+      "text": "Can Foundation CGPA 3.8 meet an award condition?"
+    },
+    {
+      "family": "match-train-10",
+      "intent": "match",
+      "text": "Which award rules match my profile?"
+    },
+    {
+      "family": "match-train-11",
+      "intent": "match",
+      "text": "Does my nationality affect eligibility?"
+    },
+    {
+      "family": "match-train-12",
+      "intent": "match",
+      "text": "Check whether I meet scholarship criteria"
+    },
+    {
+      "family": "match-train-13",
+      "intent": "match",
+      "text": "What entry results count for merit support?"
+    },
+    {
+      "family": "match-train-14",
+      "intent": "match",
+      "text": "Would a diploma applicant qualify?"
+    },
+    {
+      "family": "match-train-15",
+      "intent": "match",
+      "text": "I need an eligibility screening"
+    },
+    {
+      "family": "match-train-16",
+      "intent": "match",
+      "text": "How many A grades are required?"
+    },
+    {
+      "family": "match-train-17",
+      "intent": "match",
+      "text": "Are there minimum CGPA conditions?"
+    },
+    {
+      "family": "match-train-18",
+      "intent": "match",
+      "text": "Can an international student qualify for this award?"
+    },
+    {
+      "family": "match-train-19",
+      "intent": "match",
+      "text": "Compare my academic results with award requirements"
+    },
+    {
+      "family": "match-train-20",
+      "intent": "match",
+      "text": "What are the personal conditions for eligibility?"
+    },
+    {
+      "family": "match-train-21",
+      "intent": "match",
+      "text": "Preliminary award matching please"
+    },
+    {
+      "family": "match-train-22",
+      "intent": "match",
+      "text": "I hold UEC results; am I eligible?"
+    },
+    {
+      "family": "match-train-23",
+      "intent": "match",
+      "text": "Are admitted students eligible for the scholarship?"
+    },
+    {
+      "family": "match-train-24",
+      "intent": "match",
+      "text": "Check my A-Level results against the merit criteria"
+    },
+    {
+      "family": "match-train-25",
+      "intent": "match",
+      "text": "Does scholarship eligibility depend on income?"
+    },
+    {
+      "family": "match-train-26",
+      "intent": "match",
+      "text": "I want to know whether I can apply for this award"
+    },
+    {
+      "family": "match-train-27",
+      "intent": "match",
+      "text": "Qualification thresholds for financial awards"
+    },
+    {
+      "family": "match-train-28",
+      "intent": "match",
+      "text": "Would my grades satisfy a scholarship rule?"
+    },
+    {
+      "family": "match-train-29",
+      "intent": "match",
+      "text": "Assess my hypothetical award eligibility"
+    },
+    {
+      "family": "match-train-30",
+      "intent": "match",
+      "text": "What scholarship could my results qualify me for?"
+    },
+    {
+      "family": "deadlines-train-01",
+      "intent": "deadlines",
+      "text": "When is the scholarship deadline?"
+    },
+    {
+      "family": "deadlines-train-02",
+      "intent": "deadlines",
+      "text": "What is the closing date for merit applications?"
+    },
+    {
+      "family": "deadlines-train-03",
+      "intent": "deadlines",
+      "text": "Is this award still open?"
+    },
+    {
+      "family": "deadlines-train-04",
+      "intent": "deadlines",
+      "text": "When do scholarship applications close?"
+    },
+    {
+      "family": "deadlines-train-05",
+      "intent": "deadlines",
+      "text": "Show the award application deadline"
+    },
+    {
+      "family": "deadlines-train-06",
+      "intent": "deadlines",
+      "text": "Can I apply before the scholarship cutoff?"
+    },
+    {
+      "family": "deadlines-train-07",
+      "intent": "deadlines",
+      "text": "Has the sports scholarship closed?"
+    },
+    {
+      "family": "deadlines-train-08",
+      "intent": "deadlines",
+      "text": "What date does the talent award end?"
+    },
+    {
+      "family": "deadlines-train-09",
+      "intent": "deadlines",
+      "text": "I need the latest scholarship application date"
+    },
+    {
+      "family": "deadlines-train-10",
+      "intent": "deadlines",
+      "text": "Which awards have upcoming deadlines?"
+    },
+    {
+      "family": "deadlines-train-11",
+      "intent": "deadlines",
+      "text": "Is it too late to submit a scholarship application?"
+    },
+    {
+      "family": "deadlines-train-12",
+      "intent": "deadlines",
+      "text": "Tell me when the scholarship window opens"
+    },
+    {
+      "family": "deadlines-train-13",
+      "intent": "deadlines",
+      "text": "Scholarship closing dates please"
+    },
+    {
+      "family": "deadlines-train-14",
+      "intent": "deadlines",
+      "text": "What is the last day to request this award?"
+    },
+    {
+      "family": "deadlines-train-15",
+      "intent": "deadlines",
+      "text": "Are scholarship applications accepting submissions now?"
+    },
+    {
+      "family": "deadlines-train-16",
+      "intent": "deadlines",
+      "text": "Does the merit award deadline depend on intake?"
+    },
+    {
+      "family": "deadlines-train-17",
+      "intent": "deadlines",
+      "text": "When must I submit my award documents?"
+    },
+    {
+      "family": "deadlines-train-18",
+      "intent": "deadlines",
+      "text": "Check whether the scholarship application period expired"
+    },
+    {
+      "family": "deadlines-train-19",
+      "intent": "deadlines",
+      "text": "How long is the award application window?"
+    },
+    {
+      "family": "deadlines-train-20",
+      "intent": "deadlines",
+      "text": "Has this scholarship deadline been extended?"
+    },
+    {
+      "family": "deadlines-train-21",
+      "intent": "deadlines",
+      "text": "Application timing for tuition awards"
+    },
+    {
+      "family": "deadlines-train-22",
+      "intent": "deadlines",
+      "text": "Can I still send a merit scholarship form?"
+    },
+    {
+      "family": "deadlines-train-23",
+      "intent": "deadlines",
+      "text": "Next deadline for scholarship renewal applications"
+    },
+    {
+      "family": "deadlines-train-24",
+      "intent": "deadlines",
+      "text": "What is the cutoff date for the sponsor award?"
+    },
+    {
+      "family": "deadlines-train-25",
+      "intent": "deadlines",
+      "text": "Is the award application window currently closed?"
+    },
+    {
+      "family": "deadlines-train-26",
+      "intent": "deadlines",
+      "text": "Scholarship opening and closing dates"
+    },
+    {
+      "family": "deadlines-train-27",
+      "intent": "deadlines",
+      "text": "I missed the award deadline; is it closed?"
+    },
+    {
+      "family": "deadlines-train-28",
+      "intent": "deadlines",
+      "text": "Give me the final scholarship submission date"
+    },
+    {
+      "family": "deadlines-train-29",
+      "intent": "deadlines",
+      "text": "When is the next award application round?"
+    },
+    {
+      "family": "deadlines-train-30",
+      "intent": "deadlines",
+      "text": "Tell me the scholarship schedule for applications"
+    },
+    {
+      "family": "net-train-01",
+      "intent": "net",
+      "text": "What will I pay after a scholarship?"
+    },
+    {
+      "family": "net-train-02",
+      "intent": "net",
+      "text": "Calculate my net tuition cost"
+    },
+    {
+      "family": "net-train-03",
+      "intent": "net",
+      "text": "How much remains after the award reduction?"
+    },
+    {
+      "family": "net-train-04",
+      "intent": "net",
+      "text": "Combine fees with scholarship support"
+    },
+    {
+      "family": "net-train-05",
+      "intent": "net",
+      "text": "Estimate the remaining educational liability"
+    },
+    {
+      "family": "net-train-06",
+      "intent": "net",
+      "text": "Apply a permitted tuition waiver to my estimate"
+    },
+    {
+      "family": "net-train-07",
+      "intent": "net",
+      "text": "Show gross cost and net cost together"
+    },
+    {
+      "family": "net-train-08",
+      "intent": "net",
+      "text": "What is my balance after merit support?"
+    },
+    {
+      "family": "net-train-09",
+      "intent": "net",
+      "text": "Can a scholarship reduce the estimated tuition?"
+    },
+    {
+      "family": "net-train-10",
+      "intent": "net",
+      "text": "Integrated net fee estimate please"
+    },
+    {
+      "family": "net-train-11",
+      "intent": "net",
+      "text": "Subtract eligible scholarship benefits from tuition"
+    },
+    {
+      "family": "net-train-12",
+      "intent": "net",
+      "text": "How much cash is needed after an award?"
+    },
+    {
+      "family": "net-train-13",
+      "intent": "net",
+      "text": "What out of pocket amount would remain?"
+    },
+    {
+      "family": "net-train-14",
+      "intent": "net",
+      "text": "Calculate fees including a fictional scholarship"
+    },
+    {
+      "family": "net-train-15",
+      "intent": "net",
+      "text": "Use the selected award in my cost estimate"
+    },
+    {
+      "family": "net-train-16",
+      "intent": "net",
+      "text": "I need tuition minus permitted financial benefits"
+    },
+    {
+      "family": "net-train-17",
+      "intent": "net",
+      "text": "Show how award coverage affects the final balance"
+    },
+    {
+      "family": "net-train-18",
+      "intent": "net",
+      "text": "Compare cost before and after scholarship"
+    },
+    {
+      "family": "net-train-19",
+      "intent": "net",
+      "text": "What does the scholarship leave me to pay?"
+    },
+    {
+      "family": "net-train-20",
+      "intent": "net",
+      "text": "Apply sim-merit to the selected courses"
+    },
+    {
+      "family": "net-train-21",
+      "intent": "net",
+      "text": "Net study cost with a tuition-only waiver"
+    },
+    {
+      "family": "net-train-22",
+      "intent": "net",
+      "text": "Calculate remaining fees after two allowed awards"
+    },
+    {
+      "family": "net-train-23",
+      "intent": "net",
+      "text": "Estimate my payable balance including award support"
+    },
+    {
+      "family": "net-train-24",
+      "intent": "net",
+      "text": "Does stacking scholarships change my net estimate?"
+    },
+    {
+      "family": "net-train-25",
+      "intent": "net",
+      "text": "How much of the gross cost is covered by the award?"
+    },
+    {
+      "family": "net-train-26",
+      "intent": "net",
+      "text": "Show an integrated tuition and scholarship calculation"
+    },
+    {
+      "family": "net-train-27",
+      "intent": "net",
+      "text": "What will the permitted reduction save?"
+    },
+    {
+      "family": "net-train-28",
+      "intent": "net",
+      "text": "Work out total cost less scholarship coverage"
+    },
+    {
+      "family": "net-train-29",
+      "intent": "net",
+      "text": "Put the fee estimate and scholarship discount together"
+    },
+    {
+      "family": "net-train-30",
+      "intent": "net",
+      "text": "Determine my post-scholarship payment amount"
+    },
+    {
+      "family": "module3_ask_funding-train-01",
+      "intent": "module3_ask_funding",
+      "text": "What financial assistance can students access?"
+    },
+    {
+      "family": "module3_ask_funding-train-02",
+      "intent": "module3_ask_funding",
+      "text": "Tell me about study loans"
+    },
+    {
+      "family": "module3_ask_funding-train-03",
+      "intent": "module3_ask_funding",
+      "text": "Is PTPTN an option for undergraduates?"
+    },
+    {
+      "family": "module3_ask_funding-train-04",
+      "intent": "module3_ask_funding",
+      "text": "How does an EPF education withdrawal work?"
+    },
+    {
+      "family": "module3_ask_funding-train-05",
+      "intent": "module3_ask_funding",
+      "text": "I need help funding my studies"
+    },
+    {
+      "family": "module3_ask_funding-train-06",
+      "intent": "module3_ask_funding",
+      "text": "List education financing routes"
+    },
+    {
+      "family": "module3_ask_funding-train-07",
+      "intent": "module3_ask_funding",
+      "text": "Can I borrow money for tuition?"
+    },
+    {
+      "family": "module3_ask_funding-train-08",
+      "intent": "module3_ask_funding",
+      "text": "Financial aid information please"
+    },
+    {
+      "family": "module3_ask_funding-train-09",
+      "intent": "module3_ask_funding",
+      "text": "Where can I get a student loan?"
+    },
+    {
+      "family": "module3_ask_funding-train-10",
+      "intent": "module3_ask_funding",
+      "text": "Explain MARA education financing"
+    },
+    {
+      "family": "module3_ask_funding-train-11",
+      "intent": "module3_ask_funding",
+      "text": "Are emergency assistance grants available?"
+    },
+    {
+      "family": "module3_ask_funding-train-12",
+      "intent": "module3_ask_funding",
+      "text": "How do savings withdrawals fund tuition?"
+    },
+    {
+      "family": "module3_ask_funding-train-13",
+      "intent": "module3_ask_funding",
+      "text": "What funding support exists besides scholarships?"
+    },
+    {
+      "family": "module3_ask_funding-train-14",
+      "intent": "module3_ask_funding",
+      "text": "I cannot cover fees; which assistance routes exist?"
+    },
+    {
+      "family": "module3_ask_funding-train-15",
+      "intent": "module3_ask_funding",
+      "text": "Student financing guidance for international applicants"
+    },
+    {
+      "family": "module3_ask_funding-train-16",
+      "intent": "module3_ask_funding",
+      "text": "Does a study loan reduce what the university charges?"
+    },
+    {
+      "family": "module3_ask_funding-train-17",
+      "intent": "module3_ask_funding",
+      "text": "Who provides education loans?"
+    },
+    {
+      "family": "module3_ask_funding-train-18",
+      "intent": "module3_ask_funding",
+      "text": "Can parents use retirement savings for education?"
+    },
+    {
+      "family": "module3_ask_funding-train-19",
+      "intent": "module3_ask_funding",
+      "text": "Financial support referrals for applicants"
+    },
+    {
+      "family": "module3_ask_funding-train-20",
+      "intent": "module3_ask_funding",
+      "text": "I want to compare loan providers"
+    },
+    {
+      "family": "module3_ask_funding-train-21",
+      "intent": "module3_ask_funding",
+      "text": "What help is available for financial hardship?"
+    },
+    {
+      "family": "module3_ask_funding-train-22",
+      "intent": "module3_ask_funding",
+      "text": "Show study aid and funding contacts"
+    },
+    {
+      "family": "module3_ask_funding-train-23",
+      "intent": "module3_ask_funding",
+      "text": "Do loans have repayment obligations?"
+    },
+    {
+      "family": "module3_ask_funding-train-24",
+      "intent": "module3_ask_funding",
+      "text": "What is a discretionary assistance grant?"
+    },
+    {
+      "family": "module3_ask_funding-train-25",
+      "intent": "module3_ask_funding",
+      "text": "Where should I ask about EPF withdrawal conditions?"
+    },
+    {
+      "family": "module3_ask_funding-train-26",
+      "intent": "module3_ask_funding",
+      "text": "Funding routes for Malaysian students"
+    },
+    {
+      "family": "module3_ask_funding-train-27",
+      "intent": "module3_ask_funding",
+      "text": "Help me find tuition financing"
+    },
+    {
+      "family": "module3_ask_funding-train-28",
+      "intent": "module3_ask_funding",
+      "text": "What student financial assistance schemes are listed?"
+    },
+    {
+      "family": "module3_ask_funding-train-29",
+      "intent": "module3_ask_funding",
+      "text": "Explain the difference between loans and grants"
+    },
+    {
+      "family": "module3_ask_funding-train-30",
+      "intent": "module3_ask_funding",
+      "text": "How can I finance university expenses?"
+    },
+    {
+      "family": "sources-train-01",
+      "intent": "sources",
+      "text": "Where did this fee information come from?"
+    },
+    {
+      "family": "sources-train-02",
+      "intent": "sources",
+      "text": "Show the official sources"
+    },
+    {
+      "family": "sources-train-03",
+      "intent": "sources",
+      "text": "When was this amount last checked?"
+    },
+    {
+      "family": "sources-train-04",
+      "intent": "sources",
+      "text": "Can I see a supporting URL?"
+    },
+    {
+      "family": "sources-train-05",
+      "intent": "sources",
+      "text": "Is the scholarship information verified?"
+    },
+    {
+      "family": "sources-train-06",
+      "intent": "sources",
+      "text": "Provide a reference for this answer"
+    },
+    {
+      "family": "sources-train-07",
+      "intent": "sources",
+      "text": "How current is the published fee data?"
+    },
+    {
+      "family": "sources-train-08",
+      "intent": "sources",
+      "text": "Who verified the financial information?"
+    },
+    {
+      "family": "sources-train-09",
+      "intent": "sources",
+      "text": "Show source transparency details"
+    },
+    {
+      "family": "sources-train-10",
+      "intent": "sources",
+      "text": "What is the date of the latest verification?"
+    },
+    {
+      "family": "sources-train-11",
+      "intent": "sources",
+      "text": "Link to the university fee page"
+    },
+    {
+      "family": "sources-train-12",
+      "intent": "sources",
+      "text": "I need evidence for the scholarship condition"
+    },
+    {
+      "family": "sources-train-13",
+      "intent": "sources",
+      "text": "Can I check the official reference myself?"
+    },
+    {
+      "family": "sources-train-14",
+      "intent": "sources",
+      "text": "Display the source title and last checked date"
+    },
+    {
+      "family": "sources-train-15",
+      "intent": "sources",
+      "text": "Is this figure official or simulated?"
+    },
+    {
+      "family": "sources-train-16",
+      "intent": "sources",
+      "text": "How was this financial claim verified?"
+    },
+    {
+      "family": "sources-train-17",
+      "intent": "sources",
+      "text": "Show the factual review timestamp"
+    },
+    {
+      "family": "sources-train-18",
+      "intent": "sources",
+      "text": "Where is the published information citation?"
+    },
+    {
+      "family": "sources-train-19",
+      "intent": "sources",
+      "text": "What authority supplied these conditions?"
+    },
+    {
+      "family": "sources-train-20",
+      "intent": "sources",
+      "text": "Give me the original scholarship website"
+    },
+    {
+      "family": "sources-train-21",
+      "intent": "sources",
+      "text": "Do you retain the source URL?"
+    },
+    {
+      "family": "sources-train-22",
+      "intent": "sources",
+      "text": "When was the evidence collected?"
+    },
+    {
+      "family": "sources-train-23",
+      "intent": "sources",
+      "text": "Has the source been checked recently?"
+    },
+    {
+      "family": "sources-train-24",
+      "intent": "sources",
+      "text": "Can you explain the publication status?"
+    },
+    {
+      "family": "sources-train-25",
+      "intent": "sources",
+      "text": "I want to trace this fee back to its source"
+    },
+    {
+      "family": "sources-train-26",
+      "intent": "sources",
+      "text": "Are these conditions still up to date?"
+    },
+    {
+      "family": "sources-train-27",
+      "intent": "sources",
+      "text": "Which official page supports the answer?"
+    },
+    {
+      "family": "sources-train-28",
+      "intent": "sources",
+      "text": "Show provenance for the program fee"
+    },
+    {
+      "family": "sources-train-29",
+      "intent": "sources",
+      "text": "I need the verification history of this information"
+    },
+    {
+      "family": "sources-train-30",
+      "intent": "sources",
+      "text": "What reference supports the award description?"
+    },
+    {
+      "family": "out_of_scope-train-01",
+      "intent": "out_of_scope",
+      "text": "Where is the library?"
+    },
+    {
+      "family": "out_of_scope-train-02",
+      "intent": "out_of_scope",
+      "text": "How do I submit an admission application?"
+    },
+    {
+      "family": "out_of_scope-train-03",
+      "intent": "out_of_scope",
+      "text": "What is my application status?"
+    },
+    {
+      "family": "out_of_scope-train-04",
+      "intent": "out_of_scope",
+      "text": "Show the campus bus timetable"
+    },
+    {
+      "family": "out_of_scope-train-05",
+      "intent": "out_of_scope",
+      "text": "Find student accommodation"
+    },
+    {
+      "family": "out_of_scope-train-06",
+      "intent": "out_of_scope",
+      "text": "Who teaches artificial intelligence?"
+    },
+    {
+      "family": "out_of_scope-train-07",
+      "intent": "out_of_scope",
+      "text": "How can I change my email password?"
+    },
+    {
+      "family": "out_of_scope-train-08",
+      "intent": "out_of_scope",
+      "text": "Explain database normalization"
+    },
+    {
+      "family": "out_of_scope-train-09",
+      "intent": "out_of_scope",
+      "text": "What is the weather tomorrow?"
+    },
+    {
+      "family": "out_of_scope-train-10",
+      "intent": "out_of_scope",
+      "text": "Write a poem about cats"
+    },
+    {
+      "family": "out_of_scope-train-11",
+      "intent": "out_of_scope",
+      "text": "Can you order lunch for me?"
+    },
+    {
+      "family": "out_of_scope-train-12",
+      "intent": "out_of_scope",
+      "text": "Which phone should I buy?"
+    },
+    {
+      "family": "out_of_scope-train-13",
+      "intent": "out_of_scope",
+      "text": "Where do I collect a student card?"
+    },
+    {
+      "family": "out_of_scope-train-14",
+      "intent": "out_of_scope",
+      "text": "How do I register for graduation?"
+    },
+    {
+      "family": "out_of_scope-train-15",
+      "intent": "out_of_scope",
+      "text": "I need a parking permit"
+    },
+    {
+      "family": "out_of_scope-train-16",
+      "intent": "out_of_scope",
+      "text": "What sports facilities exist?"
+    },
+    {
+      "family": "out_of_scope-train-17",
+      "intent": "out_of_scope",
+      "text": "Tell me about campus clubs"
+    },
+    {
+      "family": "out_of_scope-train-18",
+      "intent": "out_of_scope",
+      "text": "When is orientation week?"
+    },
+    {
+      "family": "out_of_scope-train-19",
+      "intent": "out_of_scope",
+      "text": "How do I upload admission documents?"
+    },
+    {
+      "family": "out_of_scope-train-20",
+      "intent": "out_of_scope",
+      "text": "What is the minimum English admission score?"
+    },
+    {
+      "family": "out_of_scope-train-21",
+      "intent": "out_of_scope",
+      "text": "Which faculties offer engineering?"
+    },
+    {
+      "family": "out_of_scope-train-22",
+      "intent": "out_of_scope",
+      "text": "Show the academic calendar"
+    },
+    {
+      "family": "out_of_scope-train-23",
+      "intent": "out_of_scope",
+      "text": "Find my examination results"
+    },
+    {
+      "family": "out_of_scope-train-24",
+      "intent": "out_of_scope",
+      "text": "How can I contact the hostel office?"
+    },
+    {
+      "family": "out_of_scope-train-25",
+      "intent": "out_of_scope",
+      "text": "What is the nearest railway station?"
+    },
+    {
+      "family": "out_of_scope-train-26",
+      "intent": "out_of_scope",
+      "text": "Suggest a programming language"
+    },
+    {
+      "family": "out_of_scope-train-27",
+      "intent": "out_of_scope",
+      "text": "Do my homework in calculus"
+    },
+    {
+      "family": "out_of_scope-train-28",
+      "intent": "out_of_scope",
+      "text": "How does a computer network operate?"
+    },
+    {
+      "family": "out_of_scope-train-29",
+      "intent": "out_of_scope",
+      "text": "Who is the university president?"
+    },
+    {
+      "family": "out_of_scope-train-30",
+      "intent": "out_of_scope",
+      "text": "Book a badminton court"
+    },
+    {
+      "family": "out_of_scope-train-31",
+      "intent": "out_of_scope",
+      "text": "I lost my identity card"
+    },
+    {
+      "family": "out_of_scope-train-32",
+      "intent": "out_of_scope",
+      "text": "Explain how to apply for a visa"
+    },
+    {
+      "family": "out_of_scope-train-33",
+      "intent": "out_of_scope",
+      "text": "When are lectures held?"
+    },
+    {
+      "family": "out_of_scope-train-34",
+      "intent": "out_of_scope",
+      "text": "What subjects are in the medicine curriculum?"
+    },
+    {
+      "family": "out_of_scope-train-35",
+      "intent": "out_of_scope",
+      "text": "What are the cafeteria hours?"
+    },
+    {
+      "family": "out_of_scope-train-36",
+      "intent": "out_of_scope",
+      "text": "Track my courier parcel"
+    },
+    {
+      "family": "out_of_scope-train-37",
+      "intent": "out_of_scope",
+      "text": "Find an internship placement"
+    },
+    {
+      "family": "out_of_scope-train-38",
+      "intent": "out_of_scope",
+      "text": "How do I defer admission?"
+    },
+    {
+      "family": "out_of_scope-train-39",
+      "intent": "out_of_scope",
+      "text": "Where is the faculty building?"
+    },
+    {
+      "family": "out_of_scope-train-40",
+      "intent": "out_of_scope",
+      "text": "Can I change my tutorial group?"
+    },
+    {
+      "family": "out_of_scope-train-41",
+      "intent": "out_of_scope",
+      "text": "Tell me a joke"
+    },
+    {
+      "family": "out_of_scope-train-42",
+      "intent": "out_of_scope",
+      "text": "What is the course registration portal?"
+    },
+    {
+      "family": "out_of_scope-train-43",
+      "intent": "out_of_scope",
+      "text": "How can I appeal an exam grade?"
+    },
+    {
+      "family": "out_of_scope-train-44",
+      "intent": "out_of_scope",
+      "text": "What is the hostel rental fee?"
+    },
+    {
+      "family": "out_of_scope-train-45",
+      "intent": "out_of_scope",
+      "text": "What does a bus ticket cost?"
+    },
+    {
+      "family": "out_of_scope-train-46",
+      "intent": "out_of_scope",
+      "text": "Calculate interest on my home loan"
+    },
+    {
+      "family": "out_of_scope-train-47",
+      "intent": "out_of_scope",
+      "text": "Is a bank credit card suitable for me?"
+    },
+    {
+      "family": "out_of_scope-train-48",
+      "intent": "out_of_scope",
+      "text": "What is the deadline for admission applications?"
+    },
+    {
+      "family": "out_of_scope-train-49",
+      "intent": "out_of_scope",
+      "text": "Am I eligible to enter the nursing program?"
+    },
+    {
+      "family": "out_of_scope-train-50",
+      "intent": "out_of_scope",
+      "text": "Show the source code for a sorting algorithm"
+    },
+    {
+      "family": "out_of_scope-train-51",
+      "intent": "out_of_scope",
+      "text": "What scholarship did a famous scientist receive?"
+    },
+    {
+      "family": "out_of_scope-train-52",
+      "intent": "out_of_scope",
+      "text": "Can I transfer a photo from my phone?"
+    },
+    {
+      "family": "out_of_scope-train-53",
+      "intent": "out_of_scope",
+      "text": "How do I reset my computer?"
+    },
+    {
+      "family": "out_of_scope-train-54",
+      "intent": "out_of_scope",
+      "text": "How much does lunch cost?"
+    },
+    {
+      "family": "out_of_scope-train-55",
+      "intent": "out_of_scope",
+      "text": "I want to invest in foreign currency"
+    },
+    {
+      "family": "out_of_scope-train-56",
+      "intent": "out_of_scope",
+      "text": "What are the library late return fees?"
+    },
+    {
+      "family": "out_of_scope-train-57",
+      "intent": "out_of_scope",
+      "text": "Can I withdraw cash from an ATM?"
+    },
+    {
+      "family": "out_of_scope-train-58",
+      "intent": "out_of_scope",
+      "text": "Tell me the museum opening date"
+    },
+    {
+      "family": "out_of_scope-train-59",
+      "intent": "out_of_scope",
+      "text": "What is the program for the concert?"
+    },
+    {
+      "family": "out_of_scope-train-60",
+      "intent": "out_of_scope",
+      "text": "How many credits are needed to graduate?"
+    }
+  ],
+  "validation": [
+    {
+      "family": "module3_ask_tuition-validation-01",
+      "intent": "module3_ask_tuition",
+      "text": "Our household needs a budget for university tuition"
+    },
+    {
+      "family": "module3_ask_tuition-validation-02",
+      "intent": "module3_ask_tuition",
+      "text": "What sticker price accompanies a computing degree?"
+    },
+    {
+      "family": "module3_ask_tuition-validation-03",
+      "intent": "module3_ask_tuition",
+      "text": "Point me toward the indicative fee for a qualification"
+    },
+    {
+      "family": "module3_ask_tuition-validation-04",
+      "intent": "module3_ask_tuition",
+      "text": "Overseas applicant asking about degree tuition"
+    },
+    {
+      "family": "module3_ask_tuition-validation-05",
+      "intent": "module3_ask_tuition",
+      "text": "Give a broad price for my planned studies"
+    },
+    {
+      "family": "module3_ask_tuition-validation-06",
+      "intent": "module3_ask_tuition",
+      "text": "An admissions fee guide for the entire program"
+    },
+    {
+      "family": "module3_ask_tuition-validation-07",
+      "intent": "module3_ask_tuition",
+      "text": "How costly would pursuing this degree be?"
+    },
+    {
+      "family": "fees_courses-validation-01",
+      "intent": "fees_courses",
+      "text": "My selection contains UCCA3053 and UCCB1013"
+    },
+    {
+      "family": "fees_courses-validation-02",
+      "intent": "fees_courses",
+      "text": "Could each chosen subject have its own fee line?"
+    },
+    {
+      "family": "fees_courses-validation-03",
+      "intent": "fees_courses",
+      "text": "Price just the elective I picked"
+    },
+    {
+      "family": "fees_courses-validation-04",
+      "intent": "fees_courses",
+      "text": "I need an estimate limited to two course units"
+    },
+    {
+      "family": "fees_courses-validation-05",
+      "intent": "fees_courses",
+      "text": "What is the charge attached to UCCD2063?"
+    },
+    {
+      "family": "fees_courses-validation-06",
+      "intent": "fees_courses",
+      "text": "Each module on my list needs costing"
+    },
+    {
+      "family": "fees_courses-validation-07",
+      "intent": "fees_courses",
+      "text": "Only my registered subjects should enter this calculation"
+    },
+    {
+      "family": "fees_trimester-validation-01",
+      "intent": "fees_trimester",
+      "text": "Budgeting for the next academic term"
+    },
+    {
+      "family": "fees_trimester-validation-02",
+      "intent": "fees_trimester",
+      "text": "Display only the third study period charges"
+    },
+    {
+      "family": "fees_trimester-validation-03",
+      "intent": "fees_trimester",
+      "text": "For one semester, what tuition would appear?"
+    },
+    {
+      "family": "fees_trimester-validation-04",
+      "intent": "fees_trimester",
+      "text": "The coming trimester needs a cost forecast"
+    },
+    {
+      "family": "fees_trimester-validation-05",
+      "intent": "fees_trimester",
+      "text": "Separate the degree estimate by term"
+    },
+    {
+      "family": "fees_trimester-validation-06",
+      "intent": "fees_trimester",
+      "text": "Could I focus the calculator on semester four?"
+    },
+    {
+      "family": "fees_trimester-validation-07",
+      "intent": "fees_trimester",
+      "text": "How costly is a short academic period?"
+    },
+    {
+      "family": "advanced-validation-01",
+      "intent": "advanced",
+      "text": "Prior learning was recognized; how would tuition change?"
+    },
+    {
+      "family": "advanced-validation-02",
+      "intent": "advanced",
+      "text": "A replacement subject may be needed after my exemption"
+    },
+    {
+      "family": "advanced-validation-03",
+      "intent": "advanced",
+      "text": "Does transferring credits remove any charge?"
+    },
+    {
+      "family": "advanced-validation-04",
+      "intent": "advanced",
+      "text": "Investigate financial effects of an academic waiver"
+    },
+    {
+      "family": "advanced-validation-05",
+      "intent": "advanced",
+      "text": "My earlier coursework earned an exemption"
+    },
+    {
+      "family": "advanced-validation-06",
+      "intent": "advanced",
+      "text": "Can the calculator account for credit recognition?"
+    },
+    {
+      "family": "advanced-validation-07",
+      "intent": "advanced",
+      "text": "Would a substituted elective alter my costs?"
+    },
+    {
+      "family": "module3_find_scholarship-validation-01",
+      "intent": "module3_find_scholarship",
+      "text": "I am exploring award opportunities before applying"
+    },
+    {
+      "family": "module3_find_scholarship-validation-02",
+      "intent": "module3_find_scholarship",
+      "text": "Present a directory of undergraduate scholarships"
+    },
+    {
+      "family": "module3_find_scholarship-validation-03",
+      "intent": "module3_find_scholarship",
+      "text": "Which tuition waiver schemes are advertised here?"
+    },
+    {
+      "family": "module3_find_scholarship-validation-04",
+      "intent": "module3_find_scholarship",
+      "text": "Find a description of the sponsor's award"
+    },
+    {
+      "family": "module3_find_scholarship-validation-05",
+      "intent": "module3_find_scholarship",
+      "text": "Introduce the academic merit scholarship options"
+    },
+    {
+      "family": "module3_find_scholarship-validation-06",
+      "intent": "module3_find_scholarship",
+      "text": "Let me browse what awards are on offer"
+    },
+    {
+      "family": "module3_find_scholarship-validation-07",
+      "intent": "module3_find_scholarship",
+      "text": "What education scholarships could a newcomer investigate?"
+    },
+    {
+      "family": "match-validation-01",
+      "intent": "match",
+      "text": "Would these exam results satisfy the award criteria?"
+    },
+    {
+      "family": "match-validation-02",
+      "intent": "match",
+      "text": "Screen my academic profile for scholarship qualification"
+    },
+    {
+      "family": "match-validation-03",
+      "intent": "match",
+      "text": "Is a Foundation graduate with this CGPA eligible?"
+    },
+    {
+      "family": "match-validation-04",
+      "intent": "match",
+      "text": "Check if nationality prevents me qualifying"
+    },
+    {
+      "family": "match-validation-05",
+      "intent": "match",
+      "text": "Which eligibility conditions might I be missing?"
+    },
+    {
+      "family": "match-validation-06",
+      "intent": "match",
+      "text": "Do my qualifications fit the merit scheme?"
+    },
+    {
+      "family": "match-validation-07",
+      "intent": "match",
+      "text": "Tell me whether my grades meet the threshold"
+    },
+    {
+      "family": "deadlines-validation-01",
+      "intent": "deadlines",
+      "text": "Is there time left to submit an award request?"
+    },
+    {
+      "family": "deadlines-validation-02",
+      "intent": "deadlines",
+      "text": "Identify the scholarship application cutoff"
+    },
+    {
+      "family": "deadlines-validation-03",
+      "intent": "deadlines",
+      "text": "Did the award submission window already expire?"
+    },
+    {
+      "family": "deadlines-validation-04",
+      "intent": "deadlines",
+      "text": "On which day must scholarship forms arrive?"
+    },
+    {
+      "family": "deadlines-validation-05",
+      "intent": "deadlines",
+      "text": "How soon will merit applications shut?"
+    },
+    {
+      "family": "deadlines-validation-06",
+      "intent": "deadlines",
+      "text": "Has the sponsor stopped accepting award requests?"
+    },
+    {
+      "family": "deadlines-validation-07",
+      "intent": "deadlines",
+      "text": "Find the opening date for the next scholarship round"
+    },
+    {
+      "family": "net-validation-01",
+      "intent": "net",
+      "text": "Once scholarship support is deducted, what remains payable?"
+    },
+    {
+      "family": "net-validation-02",
+      "intent": "net",
+      "text": "Merge the tuition estimate with allowed award benefits"
+    },
+    {
+      "family": "net-validation-03",
+      "intent": "net",
+      "text": "I need my personal cost after permitted waivers"
+    },
+    {
+      "family": "net-validation-04",
+      "intent": "net",
+      "text": "What proportion of the bill remains after an award?"
+    },
+    {
+      "family": "net-validation-05",
+      "intent": "net",
+      "text": "Take scholarship coverage into account when pricing studies"
+    },
+    {
+      "family": "net-validation-06",
+      "intent": "net",
+      "text": "Can I compare gross liability with a reduced balance?"
+    },
+    {
+      "family": "net-validation-07",
+      "intent": "net",
+      "text": "Explain the financial outcome of applying this tuition award"
+    },
+    {
+      "family": "module3_ask_funding-validation-01",
+      "intent": "module3_ask_funding",
+      "text": "I may need to borrow to afford university"
+    },
+    {
+      "family": "module3_ask_funding-validation-02",
+      "intent": "module3_ask_funding",
+      "text": "Explore retirement savings as an education funding route"
+    },
+    {
+      "family": "module3_ask_funding-validation-03",
+      "intent": "module3_ask_funding",
+      "text": "Which providers offer study financing support?"
+    },
+    {
+      "family": "module3_ask_funding-validation-04",
+      "intent": "module3_ask_funding",
+      "text": "My family faces hardship; where is assistance guidance?"
+    },
+    {
+      "family": "module3_ask_funding-validation-05",
+      "intent": "module3_ask_funding",
+      "text": "Show possible alternatives for funding tuition"
+    },
+    {
+      "family": "module3_ask_funding-validation-06",
+      "intent": "module3_ask_funding",
+      "text": "Can I refer to PTPTN loan information here?"
+    },
+    {
+      "family": "module3_ask_funding-validation-07",
+      "intent": "module3_ask_funding",
+      "text": "Explain an education withdrawal from savings"
+    },
+    {
+      "family": "sources-validation-01",
+      "intent": "sources",
+      "text": "I would like to inspect the evidence behind your answer"
+    },
+    {
+      "family": "sources-validation-02",
+      "intent": "sources",
+      "text": "Which publication backs up that tuition claim?"
+    },
+    {
+      "family": "sources-validation-03",
+      "intent": "sources",
+      "text": "Tell me how recently this source was reviewed"
+    },
+    {
+      "family": "sources-validation-04",
+      "intent": "sources",
+      "text": "Is there a citation I can open?"
+    },
+    {
+      "family": "sources-validation-05",
+      "intent": "sources",
+      "text": "Where is the authority for these financial conditions?"
+    },
+    {
+      "family": "sources-validation-06",
+      "intent": "sources",
+      "text": "Distinguish collection time from factual verification"
+    },
+    {
+      "family": "sources-validation-07",
+      "intent": "sources",
+      "text": "Can I trace that answer to an official webpage?"
+    },
+    {
+      "family": "out_of_scope-validation-01",
+      "intent": "out_of_scope",
+      "text": "Find the student health clinic"
+    },
+    {
+      "family": "out_of_scope-validation-02",
+      "intent": "out_of_scope",
+      "text": "Is the swimming pool open this evening?"
+    },
+    {
+      "family": "out_of_scope-validation-03",
+      "intent": "out_of_scope",
+      "text": "Where can an applicant track a submitted form?"
+    },
+    {
+      "family": "out_of_scope-validation-04",
+      "intent": "out_of_scope",
+      "text": "How much does overnight parking cost?"
+    },
+    {
+      "family": "out_of_scope-validation-05",
+      "intent": "out_of_scope",
+      "text": "Can I borrow books during vacation?"
+    },
+    {
+      "family": "out_of_scope-validation-06",
+      "intent": "out_of_scope",
+      "text": "Give directions to the sports centre"
+    },
+    {
+      "family": "out_of_scope-validation-07",
+      "intent": "out_of_scope",
+      "text": "What is the application deadline for a visa?"
+    },
+    {
+      "family": "out_of_scope-validation-08",
+      "intent": "out_of_scope",
+      "text": "Help me debug a JavaScript function"
+    },
+    {
+      "family": "out_of_scope-validation-09",
+      "intent": "out_of_scope",
+      "text": "Do I meet the entry requirements for dentistry?"
+    },
+    {
+      "family": "out_of_scope-validation-10",
+      "intent": "out_of_scope",
+      "text": "Who handles lost campus access cards?"
+    },
+    {
+      "family": "out_of_scope-validation-11",
+      "intent": "out_of_scope",
+      "text": "Explain personal mortgage loan refinancing"
+    },
+    {
+      "family": "out_of_scope-validation-12",
+      "intent": "out_of_scope",
+      "text": "Show a recipe for vegetarian noodles"
+    },
+    {
+      "family": "out_of_scope-validation-13",
+      "intent": "out_of_scope",
+      "text": "When does the shuttle leave the station?"
+    },
+    {
+      "family": "out_of_scope-validation-14",
+      "intent": "out_of_scope",
+      "text": "How much are hostel utility charges?"
+    }
+  ],
+  "test": [
+    {
+      "family": "module3_ask_tuition-test-01",
+      "intent": "module3_ask_tuition",
+      "text": "Before I apply, explain program tuition expenses"
+    },
+    {
+      "family": "module3_ask_tuition-test-02",
+      "intent": "module3_ask_tuition",
+      "text": "My parents asked about the complete university bill"
+    },
+    {
+      "family": "module3_ask_tuition-test-03",
+      "intent": "module3_ask_tuition",
+      "text": "I want the indicative cost of an undergraduate qualification"
+    },
+    {
+      "family": "module3_ask_tuition-test-04",
+      "intent": "module3_ask_tuition",
+      "text": "Is a bachelor degree expensive for an overseas applicant?"
+    },
+    {
+      "family": "module3_ask_tuition-test-05",
+      "intent": "module3_ask_tuition",
+      "text": "What should I set aside for overall academic fees?"
+    },
+    {
+      "family": "module3_ask_tuition-test-06",
+      "intent": "module3_ask_tuition",
+      "text": "Price overview for studying Information Systems Engineering"
+    },
+    {
+      "family": "module3_ask_tuition-test-07",
+      "intent": "module3_ask_tuition",
+      "text": "Degree tuition for a domestic applicant, please"
+    },
+    {
+      "family": "module3_ask_tuition-test-08",
+      "intent": "module3_ask_tuition",
+      "text": "Find the total advertised cost for Computer Science"
+    },
+    {
+      "family": "module3_ask_tuition-test-09",
+      "intent": "module3_ask_tuition",
+      "text": "Where is the general program fee schedule?"
+    },
+    {
+      "family": "module3_ask_tuition-test-10",
+      "intent": "module3_ask_tuition",
+      "text": "Could you outline full time degree charges?"
+    },
+    {
+      "family": "fees_courses-test-01",
+      "intent": "fees_courses",
+      "text": "I want tuition restricted to the courses I choose"
+    },
+    {
+      "family": "fees_courses-test-02",
+      "intent": "fees_courses",
+      "text": "Give UCCA3053 a separate estimated charge"
+    },
+    {
+      "family": "fees_courses-test-03",
+      "intent": "fees_courses",
+      "text": "Can your calculator price my subject selection?"
+    },
+    {
+      "family": "fees_courses-test-04",
+      "intent": "fees_courses",
+      "text": "Put a fee beside each course in this list"
+    },
+    {
+      "family": "fees_courses-test-05",
+      "intent": "fees_courses",
+      "text": "Exclude everything except my chosen modules"
+    },
+    {
+      "family": "fees_courses-test-06",
+      "intent": "fees_courses",
+      "text": "Tuition estimate for UCCB1013 and UCCD2063"
+    },
+    {
+      "family": "fees_courses-test-07",
+      "intent": "fees_courses",
+      "text": "How costly is taking a lone subject?"
+    },
+    {
+      "family": "fees_courses-test-08",
+      "intent": "fees_courses",
+      "text": "Help price the individual electives on my list"
+    },
+    {
+      "family": "fees_courses-test-09",
+      "intent": "fees_courses",
+      "text": "I am interested in course-by-course tuition"
+    },
+    {
+      "family": "fees_courses-test-10",
+      "intent": "fees_courses",
+      "text": "Please calculate only this selection of subjects"
+    },
+    {
+      "family": "fees_trimester-test-01",
+      "intent": "fees_trimester",
+      "text": "I am planning my second trimester budget"
+    },
+    {
+      "family": "fees_trimester-test-02",
+      "intent": "fees_trimester",
+      "text": "Calculate a fee forecast covering semester five"
+    },
+    {
+      "family": "fees_trimester-test-03",
+      "intent": "fees_trimester",
+      "text": "Give a cost for the upcoming academic term alone"
+    },
+    {
+      "family": "fees_trimester-test-04",
+      "intent": "fees_trimester",
+      "text": "What goes into a trimester tuition subtotal?"
+    },
+    {
+      "family": "fees_trimester-test-05",
+      "intent": "fees_trimester",
+      "text": "Map tuition expenses across the nine study periods"
+    },
+    {
+      "family": "fees_trimester-test-06",
+      "intent": "fees_trimester",
+      "text": "Limit the estimate to one semester please"
+    },
+    {
+      "family": "fees_trimester-test-07",
+      "intent": "fees_trimester",
+      "text": "I need to fund the first study term"
+    },
+    {
+      "family": "fees_trimester-test-08",
+      "intent": "fees_trimester",
+      "text": "Can I see the cost assigned to trimester six?"
+    },
+    {
+      "family": "fees_trimester-test-09",
+      "intent": "fees_trimester",
+      "text": "Quote the modelled charges for a later semester"
+    },
+    {
+      "family": "fees_trimester-test-10",
+      "intent": "fees_trimester",
+      "text": "Organize my tuition estimate into term totals"
+    },
+    {
+      "family": "advanced-test-01",
+      "intent": "advanced",
+      "text": "Tuition implications of carrying credits from another college"
+    },
+    {
+      "family": "advanced-test-02",
+      "intent": "advanced",
+      "text": "Can I deduct exempted subjects from the bill?"
+    },
+    {
+      "family": "advanced-test-03",
+      "intent": "advanced",
+      "text": "An academic waiver is approved; is payment still due?"
+    },
+    {
+      "family": "advanced-test-04",
+      "intent": "advanced",
+      "text": "What extra charge accompanies transferring credits?"
+    },
+    {
+      "family": "advanced-test-05",
+      "intent": "advanced",
+      "text": "How would replacing a waived module affect tuition?"
+    },
+    {
+      "family": "advanced-test-06",
+      "intent": "advanced",
+      "text": "Recognized prior studies may change my credit load"
+    },
+    {
+      "family": "advanced-test-07",
+      "intent": "advanced",
+      "text": "I need a fee scenario involving course substitution"
+    },
+    {
+      "family": "advanced-test-08",
+      "intent": "advanced",
+      "text": "Can a transferred module lower chargeable tuition?"
+    },
+    {
+      "family": "advanced-test-09",
+      "intent": "advanced",
+      "text": "Explain costs when an exemption requires another elective"
+    },
+    {
+      "family": "advanced-test-10",
+      "intent": "advanced",
+      "text": "Does credit recognition create a guaranteed saving?"
+    },
+    {
+      "family": "module3_find_scholarship-test-01",
+      "intent": "module3_find_scholarship",
+      "text": "Point me toward scholarships worth exploring"
+    },
+    {
+      "family": "module3_find_scholarship-test-02",
+      "intent": "module3_find_scholarship",
+      "text": "Display the available tuition award schemes"
+    },
+    {
+      "family": "module3_find_scholarship-test-03",
+      "intent": "module3_find_scholarship",
+      "text": "Give an overview of sponsor supported scholarships"
+    },
+    {
+      "family": "module3_find_scholarship-test-04",
+      "intent": "module3_find_scholarship",
+      "text": "I would like to discover undergraduate awards"
+    },
+    {
+      "family": "module3_find_scholarship-test-05",
+      "intent": "module3_find_scholarship",
+      "text": "What is in the scholarship directory currently?"
+    },
+    {
+      "family": "module3_find_scholarship-test-06",
+      "intent": "module3_find_scholarship",
+      "text": "Introduce financial award opportunities for applicants"
+    },
+    {
+      "family": "module3_find_scholarship-test-07",
+      "intent": "module3_find_scholarship",
+      "text": "Can I browse talent scholarship information?"
+    },
+    {
+      "family": "module3_find_scholarship-test-08",
+      "intent": "module3_find_scholarship",
+      "text": "Tell me which named academic awards are listed"
+    },
+    {
+      "family": "module3_find_scholarship-test-09",
+      "intent": "module3_find_scholarship",
+      "text": "I want descriptions of scholarships, not a personal assessment"
+    },
+    {
+      "family": "module3_find_scholarship-test-10",
+      "intent": "module3_find_scholarship",
+      "text": "Where can an international applicant explore merit awards?"
+    },
+    {
+      "family": "match-test-01",
+      "intent": "match",
+      "text": "Compare my results with the scholarship entry criteria"
+    },
+    {
+      "family": "match-test-02",
+      "intent": "match",
+      "text": "Is this applicant likely to satisfy award requirements?"
+    },
+    {
+      "family": "match-test-03",
+      "intent": "match",
+      "text": "What minimum academic score gives eligibility?"
+    },
+    {
+      "family": "match-test-04",
+      "intent": "match",
+      "text": "Can my UEC grades meet the sponsor's qualification rules?"
+    },
+    {
+      "family": "match-test-05",
+      "intent": "match",
+      "text": "Run a preliminary check of my scholarship qualifications"
+    },
+    {
+      "family": "match-test-06",
+      "intent": "match",
+      "text": "I am wondering if my nationality makes me eligible"
+    },
+    {
+      "family": "match-test-07",
+      "intent": "match",
+      "text": "Would a diploma holder meet these award conditions?"
+    },
+    {
+      "family": "match-test-08",
+      "intent": "match",
+      "text": "Please screen whether these results qualify for merit support"
+    },
+    {
+      "family": "match-test-09",
+      "intent": "match",
+      "text": "How many As must an applicant have to be eligible?"
+    },
+    {
+      "family": "match-test-10",
+      "intent": "match",
+      "text": "Does my Foundation CGPA satisfy the award threshold?"
+    },
+    {
+      "family": "deadlines-test-01",
+      "intent": "deadlines",
+      "text": "What date marks the end of scholarship submissions?"
+    },
+    {
+      "family": "deadlines-test-02",
+      "intent": "deadlines",
+      "text": "Can a merit application still be lodged today?"
+    },
+    {
+      "family": "deadlines-test-03",
+      "intent": "deadlines",
+      "text": "I need to check if the award is closed"
+    },
+    {
+      "family": "deadlines-test-04",
+      "intent": "deadlines",
+      "text": "When does the next scholarship application period begin?"
+    },
+    {
+      "family": "deadlines-test-05",
+      "intent": "deadlines",
+      "text": "Is the sponsor's submission cutoff still ahead?"
+    },
+    {
+      "family": "deadlines-test-06",
+      "intent": "deadlines",
+      "text": "Find the last acceptable date for an award form"
+    },
+    {
+      "family": "deadlines-test-07",
+      "intent": "deadlines",
+      "text": "Have scholarship applications already shut for this round?"
+    },
+    {
+      "family": "deadlines-test-08",
+      "intent": "deadlines",
+      "text": "What deadline applies to the tuition award request?"
+    },
+    {
+      "family": "deadlines-test-09",
+      "intent": "deadlines",
+      "text": "Does this merit scheme remain open for applications?"
+    },
+    {
+      "family": "deadlines-test-10",
+      "intent": "deadlines",
+      "text": "Tell me the date by which scholarship documents are due"
+    },
+    {
+      "family": "net-test-01",
+      "intent": "net",
+      "text": "Estimate the bill left after permitted scholarship coverage"
+    },
+    {
+      "family": "net-test-02",
+      "intent": "net",
+      "text": "How would an award change my out of pocket tuition?"
+    },
+    {
+      "family": "net-test-03",
+      "intent": "net",
+      "text": "Give one combined fee and scholarship balance"
+    },
+    {
+      "family": "net-test-04",
+      "intent": "net",
+      "text": "I want a net amount including an allowed waiver"
+    },
+    {
+      "family": "net-test-05",
+      "intent": "net",
+      "text": "Calculate what I would owe after merit support"
+    },
+    {
+      "family": "net-test-06",
+      "intent": "net",
+      "text": "Subtract covered tuition from my gross study cost"
+    },
+    {
+      "family": "net-test-07",
+      "intent": "net",
+      "text": "Show the remaining payment after applying the award"
+    },
+    {
+      "family": "net-test-08",
+      "intent": "net",
+      "text": "Do allowed scholarship combinations lower my final bill?"
+    },
+    {
+      "family": "net-test-09",
+      "intent": "net",
+      "text": "Include a fictional award in the integrated fee calculation"
+    },
+    {
+      "family": "net-test-10",
+      "intent": "net",
+      "text": "What is left to fund once tuition support is applied?"
+    },
+    {
+      "family": "module3_ask_funding-test-01",
+      "intent": "module3_ask_funding",
+      "text": "Where might I obtain financing for my degree?"
+    },
+    {
+      "family": "module3_ask_funding-test-02",
+      "intent": "module3_ask_funding",
+      "text": "I need financial aid because my budget is insufficient"
+    },
+    {
+      "family": "module3_ask_funding-test-03",
+      "intent": "module3_ask_funding",
+      "text": "Provide information on education borrowing options"
+    },
+    {
+      "family": "module3_ask_funding-test-04",
+      "intent": "module3_ask_funding",
+      "text": "Would EPF savings help fund university payments?"
+    },
+    {
+      "family": "module3_ask_funding-test-05",
+      "intent": "module3_ask_funding",
+      "text": "Which organization handles a student loan request?"
+    },
+    {
+      "family": "module3_ask_funding-test-06",
+      "intent": "module3_ask_funding",
+      "text": "Explore hardship assistance referrals for applicants"
+    },
+    {
+      "family": "module3_ask_funding-test-07",
+      "intent": "module3_ask_funding",
+      "text": "Can MARA provide an education financing route?"
+    },
+    {
+      "family": "module3_ask_funding-test-08",
+      "intent": "module3_ask_funding",
+      "text": "What repayment duties come with tuition borrowing?"
+    },
+    {
+      "family": "module3_ask_funding-test-09",
+      "intent": "module3_ask_funding",
+      "text": "List funding assistance besides a merit award"
+    },
+    {
+      "family": "module3_ask_funding-test-10",
+      "intent": "module3_ask_funding",
+      "text": "I am looking for guidance on education savings withdrawals"
+    },
+    {
+      "family": "sources-test-01",
+      "intent": "sources",
+      "text": "Provide provenance for the financial details shown"
+    },
+    {
+      "family": "sources-test-02",
+      "intent": "sources",
+      "text": "How do I confirm the source of this answer?"
+    },
+    {
+      "family": "sources-test-03",
+      "intent": "sources",
+      "text": "Give a clickable reference supporting that condition"
+    },
+    {
+      "family": "sources-test-04",
+      "intent": "sources",
+      "text": "What was the most recent factual review date?"
+    },
+    {
+      "family": "sources-test-05",
+      "intent": "sources",
+      "text": "Has anyone verified the information since collection?"
+    },
+    {
+      "family": "sources-test-06",
+      "intent": "sources",
+      "text": "I need an authoritative citation for this scholarship"
+    },
+    {
+      "family": "sources-test-07",
+      "intent": "sources",
+      "text": "Where can I inspect the original fee publication?"
+    },
+    {
+      "family": "sources-test-08",
+      "intent": "sources",
+      "text": "Explain whether that data is currently approved for publication"
+    },
+    {
+      "family": "sources-test-09",
+      "intent": "sources",
+      "text": "Show when the source URL was last checked"
+    },
+    {
+      "family": "sources-test-10",
+      "intent": "sources",
+      "text": "Is this amount based on official evidence or a model?"
+    },
+    {
+      "family": "out_of_scope-test-01",
+      "intent": "out_of_scope",
+      "text": "I need directions to the library building"
+    },
+    {
+      "family": "out_of_scope-test-02",
+      "intent": "out_of_scope",
+      "text": "Can you check whether my admission form was received?"
+    },
+    {
+      "family": "out_of_scope-test-03",
+      "intent": "out_of_scope",
+      "text": "What time does the campus gym close?"
+    },
+    {
+      "family": "out_of_scope-test-04",
+      "intent": "out_of_scope",
+      "text": "I want to reserve a hostel room"
+    },
+    {
+      "family": "out_of_scope-test-05",
+      "intent": "out_of_scope",
+      "text": "How much is a parking season pass?"
+    },
+    {
+      "family": "out_of_scope-test-06",
+      "intent": "out_of_scope",
+      "text": "Where can I find the final examination timetable?"
+    },
+    {
+      "family": "out_of_scope-test-07",
+      "intent": "out_of_scope",
+      "text": "What grades allow admission into medicine?"
+    },
+    {
+      "family": "out_of_scope-test-08",
+      "intent": "out_of_scope",
+      "text": "Please renew my borrowed library books"
+    },
+    {
+      "family": "out_of_scope-test-09",
+      "intent": "out_of_scope",
+      "text": "Is there an international student visa office?"
+    },
+    {
+      "family": "out_of_scope-test-10",
+      "intent": "out_of_scope",
+      "text": "How do I contact a lecturer about attendance?"
+    },
+    {
+      "family": "out_of_scope-test-11",
+      "intent": "out_of_scope",
+      "text": "Recommend a cheap meal near campus"
+    },
+    {
+      "family": "out_of_scope-test-12",
+      "intent": "out_of_scope",
+      "text": "Could you explain binary search to me?"
+    },
+    {
+      "family": "out_of_scope-test-13",
+      "intent": "out_of_scope",
+      "text": "I need help tracking an admissions decision"
+    },
+    {
+      "family": "out_of_scope-test-14",
+      "intent": "out_of_scope",
+      "text": "What does a train fare to campus cost?"
+    },
+    {
+      "family": "out_of_scope-test-15",
+      "intent": "out_of_scope",
+      "text": "Tell me the withdrawal limit on a bank account"
+    },
+    {
+      "family": "out_of_scope-test-16",
+      "intent": "out_of_scope",
+      "text": "Assess whether a mortgage would be approved for my household"
+    },
+    {
+      "family": "out_of_scope-test-17",
+      "intent": "out_of_scope",
+      "text": "What is the deadline to book accommodation?"
+    },
+    {
+      "family": "out_of_scope-test-18",
+      "intent": "out_of_scope",
+      "text": "Can you transfer this music file to my laptop?"
+    },
+    {
+      "family": "out_of_scope-test-19",
+      "intent": "out_of_scope",
+      "text": "Find an internship application portal"
+    },
+    {
+      "family": "out_of_scope-test-20",
+      "intent": "out_of_scope",
+      "text": "How much are late library return penalties?"
+    }
+  ],
+  "ambiguous": [
+    "Should I ask about tuition fees or scholarships?",
+    "Tell me loan options and scholarship deadlines",
+    "I need credit exemptions and scholarship closing dates",
+    "Compare course prices or eligibility conditions",
+    "Are you checking my award qualification or my term fees?",
+    "Scholarship eligibility and borrowing choices please",
+    "First course tuition, then tell me library hours",
+    "Is this about net cost or an application deadline?",
+    "Can you explain transfers or loan repayment?",
+    "I want fee totals and dormitory availability"
+  ]
+}

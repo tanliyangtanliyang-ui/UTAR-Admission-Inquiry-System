@@ -1,0 +1,18 @@
+{
+  "institution": "Universiti Tunku Abdul Rahman",
+  "requestedProgramme": "Information Systems Engineering",
+  "userProgrammeAlias": "IG",
+  "campus": "Kampar",
+  "intakeWindow": {
+    "from": "2026-01-01",
+    "through": "2026-12-31",
+    "selectionRule": "Use only officially confirmed intakes within this window."
+  },
+  "applicantCategories": [
+    "malaysian",
+    "international"
+  ],
+  "officialDatasetStatus": "not_collected",
+  "publicationRule": "Publish only approved, current, applicable official records with source URLs and last-checked dates.",
+  "missingDataRule": "Do not invent course fees, infer them from programme totals, or treat unknown scholarship conditions as satisfied."
+}
