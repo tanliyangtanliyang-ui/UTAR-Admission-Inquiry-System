@@ -1,0 +1,1330 @@
+{
+  "facilities": [
+    [
+      1,
+      "Main Library",
+      "Library",
+      "The main UTAR Library at Kampar Campus provides study space and access to library collections.",
+      "https://study.utar.edu.my/images/1571198525347rvcopy_1571198499.jpg",
+      null,
+      "https://library.utar.edu.my/Lib-Facilities.php"
+    ],
+    [
+      2,
+      "Heritage Hall",
+      "Campus landmarks",
+      "Heritage Hall houses the UTAR Gallery at Kampar Campus.",
+      "https://study.utar.edu.my/images/1571198375365rvcopy_1571198349.jpg",
+      null,
+      "https://utar.edu.my/Heritage-Hall.php"
+    ],
+    [
+      3,
+      "Engineering Workshop",
+      "Laboratories",
+      "The Kampar Campus engineering workshop supports practical teaching and learning.",
+      "https://study.utar.edu.my/images/1571198724191rvcopy_1571198697.jpg",
+      null,
+      "https://fegt.utar.edu.my/EV---Lab-Facilities---Environmental-Engineering-Workshop--J002-.php"
+    ],
+    [
+      4,
+      "Campus gym",
+      "Sports",
+      "Explore the campus gym and ask Student Affairs about access and sports facilities.",
+      "https://study.utar.edu.my/images/1571199039815rvcopy_1571199013.jpg",
+      null,
+      "https://dsa.kpr.utar.edu.my/recreation-sports.php"
+    ],
+    [
+      5,
+      "Student Pavilion I",
+      "Student services",
+      "The Department of Student Affairs operates from Student Pavilion I.",
+      "https://study.utar.edu.my/images/1571198404018rvcopy_1571198377.jpg",
+      null,
+      "https://dsa.kpr.utar.edu.my/Contact-Us.php"
+    ],
+    [
+      6,
+      "Dewan Tun Dr Ling Liong Sik",
+      "Campus landmarks",
+      "The grand hall hosts ceremonies such as UTAR’s convocations and other major university events.",
+      "https://study.utar.edu.my/images/1571197664402rvcopy_1571197643.jpg",
+      null,
+      "https://utar.edu.my/Dewan-Tun-Dr-Ling-Liong-Sik.php"
+    ],
+    [
+      7,
+      "Confucius and Einstein sculptures",
+      "Campus landmarks",
+      "The bronze chess scene in front of Heritage Hall represents learning across Eastern and Western traditions.",
+      "https://study.utar.edu.my/images/1571197811901rvcopy_1571197785.jpg",
+      null,
+      "https://dccpr.utar.edu.my/universityicon_bronze_sculptures_confucius_einstein.php"
+    ],
+    [
+      8,
+      "UTAR Bird Sanctuary",
+      "Campus landmarks",
+      "An island in the campus lake provides a nesting site for waterbirds. UTAR publishes a guide to birds recorded at Kampar.",
+      "https://study.utar.edu.my/images/1571198068551rvcopy_1571198044.jpg",
+      null,
+      "https://greencampus.utar.edu.my/documents/File_1_20251802%20bird.pdf#page=1"
+    ],
+    [
+      9,
+      "Kampar lakeside",
+      "Campus landmarks",
+      "The campus lakes form part of Kampar’s landscape. UTAR provides designated walking and running routes around campus.",
+      "https://study.utar.edu.my/images/img100-01rvcopy_1571198171.jpg",
+      null,
+      "https://dsa.kpr.utar.edu.my/Sports--and--Recreation-Unit.php#:~:text=Running%20Route"
+    ],
+    [
+      10,
+      "Teaching and Learning Complex I",
+      "Teaching facilities",
+      "Block B is one of the campus teaching complexes. Use the building directory to locate it.",
+      "https://study.utar.edu.my/images/1571198386472rvcopy_1571198360.jpg",
+      null,
+      "https://www2.utar.edu.my/def-pk/index.jsp?fcatid=468#:~:text=Block%20B%3A%20Learning%20Complex%201"
+    ],
+    [
+      11,
+      "Teaching and Learning Complex II",
+      "Teaching facilities",
+      "Block L is a teaching complex with lecture and tutorial spaces.",
+      "https://study.utar.edu.my/images/1571198673160rvcopy_1571198646.jpg",
+      null,
+      "https://www2.utar.edu.my/def-pk/index.jsp?fcatid=468#:~:text=Block%20L%3A%20Lecture%20Complex%20II"
+    ],
+    [
+      12,
+      "Faculty of Science",
+      "Faculties",
+      "Explore science programmes and research at the Kampar Faculty of Science.",
+      "https://study.utar.edu.my/images/1571198496993rvcopy_1571198470.jpg",
+      null,
+      "https://fsc.utar.edu.my/"
+    ],
+    [
+      13,
+      "Faculty of Engineering and Green Technology",
+      "Faculties",
+      "Explore Kampar’s engineering programmes, departments and faculty facilities.",
+      "https://study.utar.edu.my/images/1571198496993rvcopy_1571198470.jpg",
+      null,
+      "https://utar.edu.my/Faculty-of-Engineering-and-Green-Technology.php"
+    ],
+    [
+      14,
+      "Teh Hong Piow Faculty of Business and Finance",
+      "Faculties",
+      "The Kampar faculty provides programmes and student resources in business and finance.",
+      "https://study.utar.edu.my/images/1571198647429rvcopy_1571198621.jpg",
+      null,
+      "https://fbf.utar.edu.my/"
+    ],
+    [
+      15,
+      "Faculty of Information and Communication Technology",
+      "Faculties",
+      "Find computing and information technology programmes and faculty resources at Kampar.",
+      "https://study.utar.edu.my/images/1571198838894rvcopy_1571198814.jpg",
+      null,
+      "https://fict.utar.edu.my/"
+    ],
+    [
+      16,
+      "Faculty of Arts and Social Science",
+      "Faculties",
+      "Find programmes and academic resources in arts, communications and social science.",
+      "https://study.utar.edu.my/images/1571198899037rvcopy_1571198872.jpg",
+      null,
+      "https://fas.utar.edu.my/"
+    ],
+    [
+      17,
+      "University Administration Block",
+      "Student services",
+      "The university’s estates directory locates the administration building in Block F.",
+      "https://study.utar.edu.my/images/1571198511786rvcopy_1571198485.jpg",
+      null,
+      "https://www2.utar.edu.my/def-pk/index.jsp?fcatid=468#:~:text=Block%20F%3A%20University%20Administration%20Block"
+    ],
+    [
+      18,
+      "Student Pavilion II",
+      "Dining",
+      "The Block K pavilion has a cafeteria with campus food stalls. The Student Affairs listing identifies the available food options.",
+      "https://study.utar.edu.my/images/1571198804009rvcopy_1571198782.jpg",
+      null,
+      "https://dsa.kpr.utar.edu.my/Cafeterias.php#:~:text=Student%20Pavilion%20II"
+    ],
+    [
+      19,
+      "Campus bookstores",
+      "Student services",
+      "Find the campus bookshop for study materials, stationery and related student services.",
+      "https://study.utar.edu.my/images/1571199000359rvcopy_1571198974.jpg",
+      null,
+      "https://study.utar.edu.my/campuses.php#:~:text=University%20Bookstore"
+    ],
+    [
+      20,
+      "ZUS Coffee at Student Pavilion I",
+      "Dining",
+      "This café is in Student Pavilion I. Check the campus dining page for hours.",
+      "https://study.utar.edu.my/images/1722300049928rvcopy_1722300053.jpg",
+      null,
+      "https://dsa.kpr.utar.edu.my/Cafeterias.php#:~:text=ZUS%20Coffee"
+    ],
+    [
+      21,
+      "Campus cafeterias and food stalls",
+      "Dining",
+      "Find locations and food options across the pavilions, library block and faculty buildings, plus mobile food carts.",
+      null,
+      null,
+      "https://dsa.kpr.utar.edu.my/Cafeterias.php"
+    ],
+    [
+      22,
+      "UTAR Sports Complex",
+      "Sports",
+      "See the Kampar sports facilities, booking procedure, opening hours and fees.",
+      null,
+      null,
+      "https://dsa.kpr.utar.edu.my/Sports-Complex.php"
+    ],
+    [
+      23,
+      "Campus bus shuttle",
+      "Transport",
+      "Check schedules, route maps and monthly pass information published by Student Affairs.",
+      null,
+      null,
+      "https://dsa.kpr.utar.edu.my/Bus-Services.php"
+    ],
+    [
+      24,
+      "Library Reading Corner",
+      "Library",
+      "The Main Library’s lower ground floor has reading areas for individual work and group study.",
+      null,
+      null,
+      "https://library.utar.edu.my/ReadingCorner.php#:~:text=Main%20Library%2C%20Kampar%20Campus"
+    ],
+    [
+      25,
+      "UTAR Gallery",
+      "Campus landmarks",
+      "The gallery in Heritage Hall showcases UTAR’s cultural and historical collections.",
+      null,
+      null,
+      "https://utar.edu.my/Article-UTAR-Gallery.php"
+    ],
+    [
+      26,
+      "Disability Support Services",
+      "Student services",
+      "Find accessibility support and campus contacts for students with disabilities.",
+      null,
+      null,
+      "https://dsa.kpr.utar.edu.my/Disability-Support-Services.php"
+    ]
+  ],
+  "accommodation": [
+    [
+      1,
+      "Danish House (Westlake Homes)",
+      null,
+      null,
+      0,
+      185,
+      380,
+      1.6,
+      "[\"Wi-Fi\",\"Security\",\"Laundry\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      2,
+      "Meadow Park",
+      null,
+      null,
+      0,
+      300,
+      350,
+      4,
+      "[\"Wi-Fi\",\"Security\",\"Pool\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      3,
+      "MH Unilodge Hostel",
+      null,
+      null,
+      0,
+      220,
+      460,
+      2.7,
+      "[\"Wi-Fi\",\"Security\",\"Shuttle\",\"Pool\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      4,
+      "Westlake Villas Condominium",
+      null,
+      null,
+      0,
+      350,
+      425,
+      1.7,
+      "[\"Wi-Fi\",\"Security\",\"Laundry\",\"Shuttle\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      5,
+      "Kampus West City Condominium",
+      null,
+      null,
+      0,
+      250,
+      350,
+      3.9,
+      "[\"Wi-Fi\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      6,
+      "Condominium Timur Perdana",
+      null,
+      null,
+      0,
+      200,
+      350,
+      3,
+      "[\"Wi-Fi\",\"Security\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      7,
+      "Antz Village",
+      null,
+      null,
+      0,
+      228,
+      338,
+      3.9,
+      "[\"Air conditioning\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      8,
+      "JHostel Management (Westlake)",
+      null,
+      null,
+      0,
+      200,
+      320,
+      1.6,
+      "[\"Wi-Fi\",\"Security\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      9,
+      "Kampar Putra",
+      null,
+      null,
+      0,
+      300,
+      null,
+      3.4,
+      "[]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      10,
+      "Champs Elysees",
+      null,
+      null,
+      0,
+      null,
+      null,
+      2.4,
+      "[]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      11,
+      "WeStay Coliving",
+      null,
+      null,
+      0,
+      170,
+      340,
+      1.6,
+      "[\"Wi-Fi\"]",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      12,
+      "MH Unilodge · Standard single",
+      "Single",
+      220,
+      1,
+      null,
+      null,
+      2.7,
+      "[\"Wi-Fi\",\"Air conditioning\",\"Shuttle\"]",
+      "https://www.mhunilodge.com/"
+    ],
+    [
+      13,
+      "MH Unilodge · Ensuite",
+      "Single",
+      350,
+      1,
+      null,
+      null,
+      2.7,
+      "[\"Wi-Fi\",\"Air conditioning\",\"Shuttle\",\"Private bathroom\"]",
+      "https://www.mhunilodge.com/"
+    ],
+    [
+      14,
+      "MH Unilodge · Studio",
+      "Studio",
+      460,
+      1,
+      null,
+      null,
+      2.7,
+      "[\"Wi-Fi\",\"Air conditioning\",\"Shuttle\"]",
+      "https://www.mhunilodge.com/"
+    ]
+  ],
+  "clubs": [
+    [
+      4,
+      "Accounting Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/uaskampar"
+    ],
+    [
+      5,
+      "Agricultural and Food Science Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/AGFDsociety"
+    ],
+    [
+      6,
+      "Banking and Finance Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/bankingfinancesocietyUTAR/?fref=ts&__mref=message"
+    ],
+    [
+      7,
+      "Biological Science Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarbiosciencesociety?mibextid=ZbWKwL"
+    ],
+    [
+      8,
+      "Built Environment Society",
+      "Course-based",
+      "Course-Based",
+      ""
+    ],
+    [
+      9,
+      "Business Administration Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTARBA/"
+    ],
+    [
+      10,
+      "Chemistry Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTAR.ChemistrySociety/"
+    ],
+    [
+      11,
+      "Chinese Studies Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarcss/"
+    ],
+    [
+      12,
+      "Computer Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarcompsoc"
+    ],
+    [
+      13,
+      "Dietetics Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTAR-Dietetics-Society-110121350738810"
+    ],
+    [
+      1,
+      "Engineering Society",
+      "Course-based",
+      "Explore the Kampar Engineering Society and its activities.",
+      "https://engr.kpr.utar.edu.my/"
+    ],
+    [
+      14,
+      "IEM Student Section",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/IEM-Student-Section-at-UTAR-Kampar-Perak-280779535302865"
+    ],
+    [
+      15,
+      "Society of Petroleum Engineers",
+      "Course-based",
+      "Course-Based",
+      ""
+    ],
+    [
+      16,
+      "English Language Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/ELSUTARKAMPAR/"
+    ],
+    [
+      17,
+      "Entrepreneurship Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/Entrepreneurship-Society-UTAR-318560124840081/"
+    ],
+    [
+      18,
+      "Financial Economics Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarfesociety/"
+    ],
+    [
+      19,
+      "Healthcare Management Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/profile.php?id=61560606106788"
+    ],
+    [
+      20,
+      "Logistics and International Shipping Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTARLIS/"
+    ],
+    [
+      21,
+      "Logistic and Supply Chain Management Society",
+      "Course-based",
+      "Course-Based",
+      "https://instagram.com/ls_society_utar?igshid=MzRlODBiNWFlZA"
+    ],
+    [
+      22,
+      "Marketing Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarMKS/"
+    ],
+    [
+      23,
+      "Mass Communication Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTARMCS/"
+    ],
+    [
+      24,
+      "Advertising Student's Chapter",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarasc"
+    ],
+    [
+      25,
+      "Institute of Public Relations Malaysia Student Association-UTAR Chapter (IPRMSA)",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/Iprmsa-Utar-Chapter-1637291269877279/"
+    ],
+    [
+      26,
+      "MBOT Student Chapter",
+      "Course-based",
+      "Course-Based",
+      "https://www.instagram.com/mbotstudentchapter_utar.kpr/"
+    ],
+    [
+      27,
+      "Psychology Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/UTAR.Psychology.Society?_rdc=1&_rdr#"
+    ],
+    [
+      28,
+      "Statistical Computing and Operations Research Society",
+      "Course-based",
+      "Course-Based",
+      "https://www.facebook.com/utarscor"
+    ],
+    [
+      29,
+      "Agensi Kaunselling dan Pengurusan Kredit (AKPK) Club",
+      "Culture, arts & interests",
+      "General Interest",
+      ""
+    ],
+    [
+      30,
+      "Asian Cultural Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/ACSUTARKAMPAR"
+    ],
+    [
+      31,
+      "Baking and Cooking Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.instagram.com/bakingxcooking.utar?igsh=d3dnZGQwaTJtODUy"
+    ],
+    [
+      32,
+      "Blockchain Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/utarBlockchainClub"
+    ],
+    [
+      33,
+      "Buddhist Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/utarbsk.pk/"
+    ],
+    [
+      34,
+      "Career Development Club",
+      "Culture, arts & interests",
+      "General Interest",
+      ""
+    ],
+    [
+      35,
+      "Catholic Students Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/utar.catholicstudentssociety/"
+    ],
+    [
+      36,
+      "Chinese Language Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://web.facebook.com/profile.php?id=61564003804521"
+    ],
+    [
+      37,
+      "Christian Fellowship Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTARCFKAMPARCAMPUS"
+    ],
+    [
+      38,
+      "Crime Prevention Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UtarCrimePreventionSociety/"
+    ],
+    [
+      39,
+      "E-Sports and Games Development Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/ukec2018"
+    ],
+    [
+      40,
+      "Finance and Investment Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/fisutar/"
+    ],
+    [
+      41,
+      "Indian Cultural and Language Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTARICLS/"
+    ],
+    [
+      42,
+      "International Friendship Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/utarifs/"
+    ],
+    [
+      43,
+      "Islamic Students’ Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UISSkampar"
+    ],
+    [
+      2,
+      "Japanese Culture Club",
+      "Culture, arts & interests",
+      "Discover Japanese culture through the Kampar club’s activities.",
+      "https://jc.kpr.utar.edu.my/"
+    ],
+    [
+      44,
+      "MathsFun Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTARMathsFunSociety/"
+    ],
+    [
+      45,
+      "Mindful Peace Tea Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.instagram.com/utar.mindful.p.t.s?igsh=YnhzYXQ4dDFpeXAy"
+    ],
+    [
+      46,
+      "Minds Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.instagram.com/utar_minds/"
+    ],
+    [
+      47,
+      "Nature and Pet Lovers Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/nplsutar/"
+    ],
+    [
+      48,
+      "UTAR China Student Association",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/utarcsa/"
+    ],
+    [
+      49,
+      "Yoga Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTARYogaSocietyKamparCampus/"
+    ],
+    [
+      50,
+      "Young Entrepreneurs Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UtarYoungEntrepreneursSociety/"
+    ],
+    [
+      51,
+      "AIESEC",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/AIESECinUTAR/"
+    ],
+    [
+      52,
+      "Bursa Young Investor Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/byicutarkampar/"
+    ],
+    [
+      53,
+      "Makers Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTAR-Makers-Club-Kampar-109145377518802"
+    ],
+    [
+      54,
+      "World History Club",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/UTARWorldHistoryClub/"
+    ],
+    [
+      55,
+      "Sustainable Development Society",
+      "Culture, arts & interests",
+      "General Interest",
+      "https://www.facebook.com/Sustainable-Development-Club-Kampar-Campus-110435527521838"
+    ],
+    [
+      3,
+      "Arts and Crafts Society",
+      "Culture, arts & interests",
+      "See the Kampar society’s arts and crafts activities and announcements.",
+      "https://www.facebook.com/ACSUTARKPR/"
+    ],
+    [
+      56,
+      "Dance Club",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/utardanceclub/"
+    ],
+    [
+      57,
+      "Drama and Public Speaking Society",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/dramaandpublicspeakingsociety/"
+    ],
+    [
+      58,
+      "Toastmasters Club",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/utartoastmasters/"
+    ],
+    [
+      59,
+      "Film Club",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/filmclubkamparcampus/"
+    ],
+    [
+      60,
+      "Music Club",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/UTARMusicClubKamparCampus/"
+    ],
+    [
+      61,
+      "Chinese Orchestra Club",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/utarcouprk"
+    ],
+    [
+      62,
+      "Photography Society",
+      "Culture, arts & interests",
+      "Performing and Creative",
+      "https://www.facebook.com/utarphotographysocietykampar/"
+    ],
+    [
+      63,
+      "Askar Wataniah",
+      "Sports, recreation & volunteering",
+      "Voluntary",
+      "https://www.facebook.com/UtarKamparARU/"
+    ],
+    [
+      64,
+      "Community Service Society",
+      "Sports, recreation & volunteering",
+      "Voluntary",
+      "https://www.facebook.com/CommunityServiceSocietyKampar/"
+    ],
+    [
+      65,
+      "First Aid Society",
+      "Sports, recreation & volunteering",
+      "Voluntary",
+      "https://www.facebook.com/utarfirstaidsociety/"
+    ],
+    [
+      66,
+      "Board Games Club",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.facebook.com/utarbgc/"
+    ],
+    [
+      67,
+      "Dodgeball Club",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.instagram.com/cervusdc?igsh=MXB1bHdxdjh2cDd0Zw=="
+    ],
+    [
+      68,
+      "Sports Club",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.facebook.com/UTAR-Sports-Club-Kampar-Campus-193704744551093"
+    ],
+    [
+      69,
+      "Traveler's Den",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.facebook.com/tdutarkampar/"
+    ],
+    [
+      70,
+      "Frisbee Club",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.instagram.com/axolotls_ultimate?igsh=Z2Q3cTlydGg1dGxy"
+    ],
+    [
+      71,
+      "Pickleball Club",
+      "Sports, recreation & volunteering",
+      "Recreation, Sports & Games",
+      "https://www.instagram.com/utarpickleball?igsh=MWZhcHJmMXN6cHVjcA%3D%3D&amp;utm_source=qr"
+    ],
+    [
+      72,
+      "24 Festive Drum Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/utarkampar24festivedrum"
+    ],
+    [
+      73,
+      "Aikido Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/AikidoClubUTARKamparCampus/"
+    ],
+    [
+      74,
+      "Hapkido Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/Hapkido-Club-Kampar-Campus-2104994386411953"
+    ],
+    [
+      75,
+      "Karatedo Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/UTAR-Karate-Club-164454553585520/"
+    ],
+    [
+      76,
+      "Muay Thai Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/UTARMuayThai/"
+    ],
+    [
+      77,
+      "Taekwondo Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/UTARTaekwondoClubKampar?mibextid=9R9pXO"
+    ],
+    [
+      78,
+      "Wushu Club",
+      "Sports, recreation & volunteering",
+      "Self-Defence",
+      "https://www.facebook.com/UTARWushuClub/"
+    ]
+  ],
+  "events": [
+    [
+      1,
+      "New student orientation",
+      "Orientation",
+      "Check the official orientation site for your intake’s schedule and materials.",
+      "https://orientation.utar.edu.my/"
+    ],
+    [
+      2,
+      "Clubs and Societies Recruitment Drive",
+      "Clubs and societies",
+      "Check the orientation announcements or DSA for the next recruitment dates.",
+      "https://orientation.utar.edu.my/"
+    ],
+    [
+      3,
+      "International student orientation",
+      "International students",
+      "See DISS activities and orientation announcements for international students.",
+      "https://diss.utar.edu.my/Events.php"
+    ],
+    [
+      4,
+      "UTAR Open Day",
+      "Admissions",
+      "Guided campus tours and programme advice for prospective students. Check the official page for the next Kampar date.",
+      "https://study.utar.edu.my/openday.php"
+    ],
+    [
+      5,
+      "UTAR Kampar Run",
+      "Sports",
+      "A recurring community running event listed by Kampar’s Sports and Recreation Unit. Check its announcements for the next edition.",
+      "https://dsa.kpr.utar.edu.my/Sports--and--Recreation-Unit.php"
+    ],
+    [
+      6,
+      "Library Information Skills Programme",
+      "Workshops",
+      "A trimester programme on finding and using library resources for assignments and research. Check the library for schedules and registration.",
+      "https://library.utar.edu.my/Services_Students.php"
+    ],
+    [
+      7,
+      "Library workshops and training",
+      "Workshops",
+      "Browse announcements for database sessions, citation workshops and other library training.",
+      "https://library.utar.edu.my/Announcements.php"
+    ],
+    [
+      8,
+      "Kampar Faculty Day",
+      "Orientation",
+      "Meet your faculty and learn about your programme and study schedule. Check the official orientation information for your intake.",
+      "https://orientation.utar.edu.my/Orientation_Info_Sheet_2.php"
+    ],
+    [
+      9,
+      "Kampar Career Day 2026",
+      "Past event · Careers",
+      "Held 4 March 2026 at Dewan Tun Dr Ling Liong Sik. Students met employers and explored job opportunities.",
+      "https://news.utar.edu.my/news/2026/Mar/11/02/02.html"
+    ],
+    [
+      10,
+      "Outbound STEPS Showcase 2026",
+      "Past event · Student mobility",
+      "Held 15 July 2026 at Student Pavilion I. The showcase explained study tours and student exchange opportunities.",
+      "https://studentmobility.utar.edu.my/DigitalShowcase.php"
+    ],
+    [
+      11,
+      "International Youth Development Conference 2026",
+      "Past event · Leadership",
+      "Held 1 August 2026 at Heritage Hall. The conference explored youth leadership in an AI-driven world.",
+      "https://iydc.kpr.utar.edu.my/"
+    ],
+    [
+      12,
+      "UTAR April 2026 Convocation",
+      "Past event · Graduation",
+      "Held 10–12 April 2026 at Dewan Tun Dr Ling Liong Sik in Kampar.",
+      "https://news.utar.edu.my/news/2026/Apr/14/01/01.html"
+    ],
+    [
+      13,
+      "PickleBowl Festa 2026",
+      "Past event · Sports",
+      "UTAR Kampar students organised this community pickleball event on 19 April 2026 at Grand Kampar Sports Complex.",
+      "https://news.utar.edu.my/news/2026/Apr/30/01/01.html"
+    ]
+  ],
+  "contacts": [
+    [
+      1,
+      "Department of Student Affairs",
+      "Student affairs",
+      "General enquiries and student support. Visit Room C113, Student Pavilion I (Block C), Jalan Universiti, Bandar Barat, 31900 Kampar, Perak. Office hours are Monday to Friday, 8:30 a.m. to 5:30 p.m.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888\n+60 16 210 0864",
+      "https://dsa.kpr.utar.edu.my/Contact-Us.php"
+    ],
+    [
+      2,
+      "Department of International Student Services",
+      "International support",
+      "Help with arrival, enrolment and international student services. Visit Heritage Hall, second floor, Room A278K.",
+      "diss@utar.edu.my",
+      "+60 5 468 8888 ext. 2298\n+60 5 468 8888 ext. 2554\n+60 16 223 3560",
+      "https://diss.utar.edu.my/Contact_us.php"
+    ],
+    [
+      3,
+      "Department of Safety and Security",
+      "Campus safety",
+      "Report campus safety concerns or lost property to campus security at Student Pavilion I (Block C), Room C102.",
+      null,
+      "+60 5 468 8888 ext. 2222\n+60 16 210 0863",
+      "https://dsa.kpr.utar.edu.my/safety-on-campus.php"
+    ],
+    [
+      4,
+      "Orientation, Clubs and Societies, and Student Council",
+      "Student activities",
+      "Ask about orientation, club recruitment, student societies and the Student Representative Council. Visit the DSA office at Room C113.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2570\n+60 5 468 8888 ext. 2282",
+      "https://dsa.kpr.utar.edu.my/Contact-Us.php"
+    ],
+    [
+      5,
+      "Student Services Unit",
+      "Student services",
+      "Ask about campus transport, insurance, cafeteria and push carts, student mobility and accommodation resources. Visit the DSA office at Room C113.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2280",
+      "https://dsa.kpr.utar.edu.my/Student-Services-Unit.php"
+    ],
+    [
+      6,
+      "Sports and Recreation Unit",
+      "Sports and recreation",
+      "Ask about city tours, sports facilities, competitions or UTAR Kampar Run. Visit Gym Room C108 at Student Pavilion I.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2281",
+      "https://dsa.kpr.utar.edu.my/Sports--and--Recreation-Unit.php"
+    ],
+    [
+      7,
+      "Counselling and Guidance",
+      "Counselling",
+      "Ask about counselling, peer support or appointments. You can also visit the DSA office at Room C113.",
+      "cgukpr@utar.edu.my",
+      "+60 5 468 8888 ext. 2283\n+60 5 468 8888 ext. 2563",
+      "https://dsa.kpr.utar.edu.my/Frequently_Asked_Questions.php"
+    ],
+    [
+      8,
+      "Head of Department, Student Affairs",
+      "Student affairs",
+      "Reach the Head of the Kampar Department of Student Affairs through the office extension.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2284",
+      "https://dsa.kpr.utar.edu.my/Contact-Us.php"
+    ],
+    [
+      9,
+      "Campus Shuttle and Bus Schedule",
+      "Transport",
+      "Ask about routes, schedules or the monthly bus pass.",
+      "chails@utar.edu.my",
+      "+60 5 468 8888 ext. 2280",
+      "https://dsa.kpr.utar.edu.my/Bus-Services.php"
+    ],
+    [
+      10,
+      "Cafeteria and Food Stalls",
+      "Dining",
+      "Send feedback about campus cafeterias, food stalls or mobile carts to the Student Services Unit.",
+      "phoonsw@utar.edu.my",
+      "+60 5 468 8888 ext. 2280",
+      "https://dsa.kpr.utar.edu.my/Cafeterias.php"
+    ],
+    [
+      11,
+      "Outbound Student Mobility One Stop Centre",
+      "Student mobility",
+      "Ask about study tours and student exchanges. The Kampar office is at Room C113, Student Pavilion I.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2280",
+      "https://studentmobility.utar.edu.my/Contact-Us.php"
+    ],
+    [
+      12,
+      "Main Library, Kampar Campus",
+      "Library",
+      "Ask about library facilities, borrowing, collections or online support. The mobile number is for WhatsApp.",
+      "library@utar.edu.my",
+      "+60 5 468 8888 ext. 2539\n+60 5 468 8888 ext. 2270\nWhatsApp +60 11 1053 7760",
+      "https://library.utar.edu.my/ContactUs.php"
+    ],
+    [
+      13,
+      "Disability Support Services",
+      "Accessibility",
+      "Ask Student Affairs about support and access arrangements for students with disabilities.",
+      "dsa@utar.edu.my",
+      "+60 5 468 8888 ext. 2280",
+      "https://dsa.kpr.utar.edu.my/Disability-Support-Services.php"
+    ],
+    [
+      14,
+      "Student Affairs on Facebook",
+      "Social media",
+      "Follow the Kampar Department of Student Affairs for campus announcements and student activities.",
+      null,
+      null,
+      "https://www.facebook.com/utardsaperak"
+    ],
+    [
+      15,
+      "Student Affairs on Instagram",
+      "Social media",
+      "Follow the Kampar Department of Student Affairs for updates on student life and campus activities.",
+      null,
+      null,
+      "https://www.instagram.com/utardsakampar/"
+    ]
+  ],
+  "faqs": [
+    [
+      1,
+      "Where can I find accommodation near Kampar Campus?",
+      "Accommodation",
+      "Open the Accommodation section on this website to compare nearby properties by rent, room type, distance and amenities. UTAR’s Department of Student Affairs (DSA) also maintains a local housing directory. Confirm current rent, availability and included facilities with the provider before booking.",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      2,
+      "How do I report a campus safety issue?",
+      "Campus safety",
+      "Contact the Kampar Department of Safety and Security at 016-210 0863 or 05-468 8888, extension 2222. Give your location and describe what happened so campus security can respond.",
+      "https://dsa.kpr.utar.edu.my/safety-on-campus.php"
+    ],
+    [
+      3,
+      "Where should I report a lost item on campus?",
+      "Campus safety",
+      "Report the loss to the Department of Safety and Security. Give the staff a description of the item and where you last saw it. The department will contact you if the item is found.",
+      "https://dsa.kpr.utar.edu.my/Frequently_Asked_Questions.php"
+    ],
+    [
+      4,
+      "Who can help me find accommodation?",
+      "Accommodation",
+      "Visit the Department of Student Affairs at Room C113, Student Pavilion I, Block C, or email dsa@utar.edu.my. DSA can help you access the accommodation list. Contact the provider directly to ask about a specific room.",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      5,
+      "Does UTAR arrange my tenancy?",
+      "Accommodation",
+      "UTAR provides housing information and advice. You arrange the rental directly with the landlord or agent. Ask who is responsible for maintenance, utilities and deposit refunds before you agree to rent.",
+      "https://dsa.kpr.utar.edu.my/Accommodation-Listing.php"
+    ],
+    [
+      6,
+      "What should I check before paying a rental deposit?",
+      "Accommodation",
+      "Inspect the room or unit in person before accepting it or paying a deposit. Review the written tenancy agreement, check that it is signed and stamped, and get a receipt for each payment.",
+      "https://dsa.kpr.utar.edu.my/documents/Announcement/ReturntoCampus/Student%20Handbook.pdf#page=22"
+    ],
+    [
+      7,
+      "How do I share feedback about my accommodation?",
+      "Accommodation",
+      "Use the DSA Accommodation Review Form to share your experience with student housing around Kampar. For related questions, contact DSA at dsa@utar.edu.my or visit Room C113 in Student Pavilion I.",
+      "https://dsa.kpr.utar.edu.my/Feedback.php"
+    ],
+    [
+      8,
+      "What should I do if I stay on campus after midnight?",
+      "Campus safety",
+      "Tell the security guard on duty at the guardhouse if you are remaining on campus after midnight. UTAR lists security hours as midnight to 6:00 a.m. daily, including weekends and public holidays.",
+      "https://dsa.kpr.utar.edu.my/safety-on-campus.php"
+    ],
+    [
+      9,
+      "Who should I contact about a suspicious incident off campus?",
+      "Campus safety",
+      "UTAR’s Kampar notice directs students to report off-campus suspicious approaches to the Department of Student Affairs at 016-210 0864 or 05-468 8888, extension 2280.",
+      "https://dsa.kpr.utar.edu.my/safety-on-campus.php"
+    ],
+    [
+      10,
+      "How can I help prevent theft or break-ins at my accommodation?",
+      "Campus safety",
+      "UTAR advises students to close and lock doors and gates and keep valuables attended. If a door or window is unexpectedly open and you suspect a break-in, stay outside and contact the police.",
+      "https://dsa.kpr.utar.edu.my/safety-on-campus.php"
+    ]
+  ],
+  "accommodation_details": [
+    [
+      1,
+      "Westlake Homes offers furnished or partly furnished rooms. UTAR lists parcel handling, maintenance, housekeeping and van services.",
+      "https://dsa.kpr.utar.edu.my/documents/DanishHouseBrochure2020.pdf"
+    ],
+    [
+      2,
+      "Amenities include a clubhouse, café, sports courts, gym and swimming pool. UTAR also lists monitored access and security patrols.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/MeadowPark2020v2.pdf"
+    ],
+    [
+      3,
+      "A student residence with furnished rooms, a campus shuttle and student support. The provider lists standard single, ensuite and studio options.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/MH%20Unilodge%20Brochure.pdf"
+    ],
+    [
+      4,
+      "A condominium with furnished or partly furnished rooms. UTAR lists weekly cleaning, laundry and a shuttle.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/DH%20WestlakeVillas_Student%20Hostel_flyer.pdf"
+    ],
+    [
+      5,
+      "The UTAR directory lists Wi-Fi, maintenance and furnished or partly furnished units. Ask the property management about individual room layouts.",
+      null
+    ],
+    [
+      6,
+      "UTAR lists furnished units with Wi-Fi, security and access to condominium facilities.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/Kondominium%20Timur%20Perdana.zip"
+    ],
+    [
+      7,
+      "The UTAR listing describes furnished rooms with air conditioning, a water heater and a minibar.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/Antz%20Brochure.pdf"
+    ],
+    [
+      8,
+      "The Westlake listing includes Wi-Fi, parcel service, weekly housekeeping, maintenance and security.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/JHostel%20Flyer.pdf"
+    ],
+    [
+      9,
+      "The brochure shows a bedroom, bathroom, living room, balcony and kitchen. Ask the provider which layout is included in your rental.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/Kampar%20Putra.pdf"
+    ],
+    [
+      10,
+      "The UTAR listing gives an approximate distance to campus. See this property’s brochure for its offering and confirm rent with the provider.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/Champs%20Elysees_Brochure.pdf"
+    ],
+    [
+      11,
+      "A furnished or partly furnished coliving option. UTAR lists Wi-Fi, cleaning and maintenance.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/Brochure%20WeStay.pdf"
+    ],
+    [
+      12,
+      "A private bedroom with a shared bathroom, kitchen and dining area. The provider lists furnished rooms and campus shuttle service.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/MH%20Unilodge%20Brochure.pdf"
+    ],
+    [
+      13,
+      "A room with its own bathroom and a shared kitchen and dining area. The provider lists furnished rooms and campus shuttle service.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/MH%20Unilodge%20Brochure.pdf"
+    ],
+    [
+      14,
+      "A larger room with a fitted kitchenette, a study area and storage. The provider lists furnished rooms and campus shuttle service.",
+      "https://dsa.kpr.utar.edu.my/documents/Accommodation/MH%20Unilodge%20Brochure.pdf"
+    ]
+  ]
+}

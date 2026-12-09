@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "classification": "engineering_test_fixture",
+  "sourceCommit": "5f64f971f6a62d517de0d4928a334c2c7595c789",
+  "notice": "Only identity labels and candidate offering links are copied from the retained catalogue. Approval state, fixture IDs and programme relationships are engineering fixtures, not admissions verification.",
+  "faculties": [
+    {
+      "faculty_id": 1,
+      "faculty_name": "Faculty of Information and Communication Technology (FICT)",
+      "faculty_code": "FICT"
+    },
+    {
+      "faculty_id": 2,
+      "faculty_name": "Lee Kong Chian Faculty of Engineering and Science (LKC FES)",
+      "faculty_code": "LKC FES"
+    },
+    {
+      "faculty_id": 3,
+      "faculty_name": "Centre for Foundation Studies (Kampar)",
+      "faculty_code": "Kampar"
+    }
+  ],
+  "programmes": [
+    {
+      "program_id": "T_ISE",
+      "program_code": "FX_ISE",
+      "program_name": "Bachelor of Information Systems (Honours) (Information Systems Engineering)",
+      "faculty_id": 1,
+      "study_level": "Bachelor",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:29969eb7e2eff76e"
+      ]
+    },
+    {
+      "program_id": "T_CS",
+      "program_code": "FX_CS",
+      "program_name": "Bachelor of Computer Science (Honours)",
+      "faculty_id": 1,
+      "study_level": "Bachelor",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:cd9902eb154a90c4"
+      ]
+    },
+    {
+      "program_id": "T_SE",
+      "program_code": "FX_SE",
+      "program_name": "Bachelor of Software Engineering (Honours)",
+      "faculty_id": 2,
+      "study_level": "Bachelor",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:6dfd32f0fd067fdc"
+      ]
+    },
+    {
+      "program_id": "T_SE2",
+      "program_code": "FX_SE2",
+      "program_name": "Bachelor of Software Engineering (Honours) - 2u2i Mode",
+      "faculty_id": 2,
+      "study_level": "Bachelor",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:dc2397f2d48ec834"
+      ]
+    },
+    {
+      "program_id": "T_FA",
+      "program_code": "FX_FA",
+      "program_name": "Foundation in Arts",
+      "faculty_id": 3,
+      "study_level": "Foundation",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:f424e43d2d9628c0",
+        "utar:offering:cfb41aeaaf9095e6"
+      ]
+    },
+    {
+      "program_id": "T_FS",
+      "program_code": "FX_FS",
+      "program_name": "Foundation in Science",
+      "faculty_id": 3,
+      "study_level": "Foundation",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:a7f5f4fb7fc97ec0",
+        "utar:offering:89c12d7775b34b05"
+      ]
+    },
+    {
+      "program_id": "T_MDS",
+      "program_code": "FX_MDS",
+      "program_name": "Master in Data Science",
+      "faculty_id": 1,
+      "study_level": "Master",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:f28be54de9777cb3",
+        "utar:offering:3c3c22a497ea3cbb"
+      ]
+    },
+    {
+      "program_id": "T_MSC",
+      "program_code": "FX_MSC",
+      "program_name": "Master of Science (Computer Science)",
+      "faculty_id": 1,
+      "study_level": "Master",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:2e28fd05cc1c6019"
+      ]
+    },
+    {
+      "program_id": "T_PHD",
+      "program_code": "FX_PHD",
+      "program_name": "Doctor of Philosophy (Computer Science)",
+      "faculty_id": 1,
+      "study_level": "PhD",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "approved",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:516a251007fc52c9"
+      ]
+    },
+    {
+      "program_id": "T_PENDING",
+      "program_code": "FX_PENDING",
+      "program_name": "Bachelor of Computer Science (Honours)",
+      "faculty_id": 1,
+      "study_level": "Bachelor",
+      "study_mode": null,
+      "duration": null,
+      "official_source_url": null,
+      "last_checked_date": null,
+      "approval_status": "pending_review",
+      "classification": "engineering_test_fixture",
+      "catalogueCandidates": [
+        "utar:offering:cd9902eb154a90c4"
+      ]
+    }
+  ],
+  "subjects": [],
+  "careers": []
+}

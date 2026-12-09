@@ -1,0 +1,2109 @@
+{
+  "recordHashes": {
+    "m35b:programme:91e13dd0672f4c591eacf2a2": {
+      "kind": "programme",
+      "sha256": "24167683dea5005aa2d8f9499b122adf9eca011f18544093f96377ac64740ca8",
+      "legacyKey": "utar-chinese-studies-kampar"
+    },
+    "m35b:programme:e8740ba6585bc22857ad345e": {
+      "kind": "programme",
+      "sha256": "7dc8bba2c99feff2b860367407e45d8257b44ac72e9cfa6412b556a2fe0c79d4",
+      "legacyKey": "utar-english-education-kampar"
+    },
+    "m35b:programme:fec459d7be1f4797ee419e82": {
+      "kind": "programme",
+      "sha256": "563d6196337329d7dee00f7fc562752cbaddb26f22ae50f56b86ce595c9ee98d",
+      "legacyKey": "utar-english-language-kampar"
+    },
+    "m35b:programme:f2938fdd49e9260f647114a5": {
+      "kind": "programme",
+      "sha256": "da112ab43b2c75cec1563940fac53ad3a4ec42e8a2897ef6e9568ba943bb7886",
+      "legacyKey": "utar-business-administration-kampar"
+    },
+    "m35b:programme:61556c25bbbcf35d52e76d8f": {
+      "kind": "programme",
+      "sha256": "77f654d07dc18223afa40f25811d58f7382649f6cc26a6aa6393298ecd714da1",
+      "legacyKey": "utar-banking-finance-kampar"
+    },
+    "m35b:programme:ad21e7550fb877647b6e40ec": {
+      "kind": "programme",
+      "sha256": "01923f498c3ec2748f6a7b740006ff7443c1e803e7a0068b7897f3c18e1bfaa9",
+      "legacyKey": "utar-entrepreneurship-kampar"
+    },
+    "m35b:programme:d3dff17e8ac2c80ea237e53a": {
+      "kind": "programme",
+      "sha256": "6dd45b2bb2b6d4427725572cbb7a4a56c5277b0e7679c0256ffe892060e4554e",
+      "legacyKey": "utar-healthcare-management-kampar"
+    },
+    "m35b:programme:5544d6a70bd1ed31f64f7218": {
+      "kind": "programme",
+      "sha256": "8187d36d7abf544e05600da5055dbc5bf6749b8cc1764a3d36dab634dcaba1ce",
+      "legacyKey": "utar-lsc-kampar"
+    },
+    "m35b:programme:f36d4d8aed21875d37b0b744": {
+      "kind": "programme",
+      "sha256": "e68aeecb5ecfda66e77bbbf8cd28e7ce50bd94077ee18f5bbf6cc87db8932253",
+      "legacyKey": "utar-retail-management-kampar"
+    },
+    "m35b:programme:1832fd86f72dbf9c275ca530": {
+      "kind": "programme",
+      "sha256": "b6063f70695e8c5edc26554d63446e31318e851a44073dd90e972a80f2a6e513",
+      "legacyKey": "utar-risk-management-kampar"
+    },
+    "m35b:programme:a3d3ee1db391cda8abb2b718": {
+      "kind": "programme",
+      "sha256": "9be309c43c51940255796c2f0b7827a27f093b508a76248585972180ee5dc051",
+      "legacyKey": "utar-tourism-destination-marketing-kampar"
+    },
+    "m35b:programme:d77dbd06b3bb66f822a25dfe": {
+      "kind": "programme",
+      "sha256": "eca5d634d40c73a92306255fb327cb60209247171aa288bdf0f456f9fe7b52a3",
+      "legacyKey": "utar-petrochemical-engineering-kampar"
+    },
+    "m35b:programme:c2b2e2b1d2e4dadb9691c405": {
+      "kind": "programme",
+      "sha256": "fea3ab63ad34f34a66304951ac3b22d928c178c40042e50329e4ca65d04bffb1",
+      "legacyKey": "utar-environmental-engineering-kampar"
+    },
+    "m35b:programme:c242d83f0b9726aa726da95c": {
+      "kind": "programme",
+      "sha256": "7aa84526baebcb3f3a4cf17fa440230d66f8162c5bb00375b9f637dc1be2e25d",
+      "legacyKey": "utar-commerce-accounting-kampar"
+    },
+    "m35b:programme:7d0b03d64388d80c49c765a9": {
+      "kind": "programme",
+      "sha256": "ceda622ccac231d977db3b8867557f6667650bbabc1860d4184cebbc1dea7cca",
+      "legacyKey": "utar-advertising-kampar"
+    },
+    "m35b:programme:eff245ed2ef2a52756e824aa": {
+      "kind": "programme",
+      "sha256": "e0d3c9e5ccb4d8d1743f4f7a7368bb53712c9e3465cd936922d3b64ddda0aa58",
+      "legacyKey": "utar-journalism-kampar"
+    },
+    "m35b:programme:6ba1db4d62de7f3115ab41b2": {
+      "kind": "programme",
+      "sha256": "28cc9a8398de08be375ec5b7b0b017ea3ef86b2c4ee4ee429e7ebb990d485e3e",
+      "legacyKey": "utar-public-relations-kampar"
+    },
+    "m35b:programme:5f94902eadc390cdce7a4b04": {
+      "kind": "programme",
+      "sha256": "374970a5ec8900c140d8de5fceaeaff6b125a96ca95898ee5d777602f7f44325",
+      "legacyKey": "utar-cs-kampar"
+    },
+    "m35b:programme:52941d1a1a7f2fc177b439e0": {
+      "kind": "programme",
+      "sha256": "19348b97c0ea2089e28ca3f5bd6c8dac24d403274a4b16ec0f57db1316a389cc",
+      "legacyKey": "utar-financial-economics-kampar"
+    },
+    "m35b:programme:13b7a392447d1f5c0f1d9e6f": {
+      "kind": "programme",
+      "sha256": "d45e3190f0b2785b184b8a52cedec4b8e52a1aff1865a21e30d950250f2a689d",
+      "legacyKey": "utar-electronic-engineering-kampar"
+    },
+    "m35b:programme:97149fdb4cad28c6f0b0d93b": {
+      "kind": "programme",
+      "sha256": "ae7648255474aa7df831975161c5a263e23031af189d157a9f9c86439e4ce5de",
+      "legacyKey": "utar-industrial-engineering-kampar"
+    },
+    "m35b:programme:c5d69c37f075c1b988c2f638": {
+      "kind": "programme",
+      "sha256": "dc565e26053e709048a393f75fde2ba8f9f6da65df2aeed23bfbe54af806dce9",
+      "legacyKey": "utar-finance-kampar"
+    },
+    "m35b:programme:0dc54320b08efd987c99d515": {
+      "kind": "programme",
+      "sha256": "ece553bd3ba5e0d10a000045cfa52b9fda464b5663abca6685a10bde2f25f08a",
+      "legacyKey": "utar-business-information-system-kampar"
+    },
+    "m35b:programme:7f3998ac812e51334dfc5f55": {
+      "kind": "programme",
+      "sha256": "f6bf24ae566f3f7c8878ff03d22252e68599e55487e34591099241efb214dcf4",
+      "legacyKey": "utar-digital-economy-technology-kampar"
+    },
+    "m35b:programme:a62ee495c2ab1154d9ca2344": {
+      "kind": "programme",
+      "sha256": "5da580b73fca44a654d845d3fc5907dbc72c543bb403dd215e6a1dda2b927281",
+      "legacyKey": "utar-ise-kampar"
+    },
+    "m35b:programme:c09d9446b1fd31ba1f90dc0f": {
+      "kind": "programme",
+      "sha256": "f8300a351eecf99b955808a88fe545322a36a4cca2da03765e9f5394e5fd5654",
+      "legacyKey": "utar-communications-networking-kampar"
+    },
+    "m35b:programme:6d14f992a313d876794cfcd1": {
+      "kind": "programme",
+      "sha256": "bfab033d2ace031149520a86d3a42224fd1c4120b07cbadad0a3a024c5c4a77d",
+      "legacyKey": "utar-computer-engineering-kampar"
+    },
+    "m35b:programme:a568a9751646b97e72f1b6dc": {
+      "kind": "programme",
+      "sha256": "0047ab7da4d547ff2f70c363abbe3808d9f8a7479612be8b00f13fb4e5ae5d48",
+      "legacyKey": "utar-industrial-intelligent-systems-kampar"
+    },
+    "m35b:programme:ebf1841fb347f1ff7c5c12c4": {
+      "kind": "programme",
+      "sha256": "f4270b89e359a7b0aa843b78eaa32ad275a77ec810180491ec03df52cd7cce81",
+      "legacyKey": "utar-marketing-kampar"
+    },
+    "m35b:programme:33cd17c08dcd74135360d1b7": {
+      "kind": "programme",
+      "sha256": "2208773bec4a00a201a947faed06dfdf6d829d816ee90e72ba797bdb28d30403",
+      "legacyKey": "utar-plantation_management-kampar"
+    },
+    "m35b:programme:585751ca2c730fe68024abd3": {
+      "kind": "programme",
+      "sha256": "9dfd767d574666696b1d19b416c6bc75e4ecb4cf63a3f331cba30596bec5ed47",
+      "legacyKey": "utar-agricultural-science-kampar"
+    },
+    "m35b:programme:600476645f1aad56b950c813": {
+      "kind": "programme",
+      "sha256": "c69bb1a0fcc1cfd9901f80d4f0bf665f1ebd0951d248950ffc87bd91094bab6a",
+      "legacyKey": "utar-biochemistry-kampar"
+    },
+    "m35b:programme:46e120947cdfb9fd14ceb21d": {
+      "kind": "programme",
+      "sha256": "ced9d9c28108516f03de6d6147b593938680213b4b4a2425af4b8c92b86e5f04",
+      "legacyKey": "utar-biomedical-science-kampar"
+    },
+    "m35b:programme:502ab135db172c2b374239a7": {
+      "kind": "programme",
+      "sha256": "f1d5489bb49b117b344341e728ace41ba7044fad1e312c9f61d1f98d4a7a06cd",
+      "legacyKey": "utar-biotechnology-kampar"
+    },
+    "m35b:programme:8e1db18aa75210dd423fc07a": {
+      "kind": "programme",
+      "sha256": "e7506bd5da492078af6176d60238773c4fd18f44cbe8e5fa31d10e22ac49a493",
+      "legacyKey": "utar-chemistry-kampar"
+    },
+    "m35b:programme:3f6cf6cb20204954f7ea7900": {
+      "kind": "programme",
+      "sha256": "4b51525ecffa8c242c7d141e6f68168d81a836ece8989b05c54e267137808865",
+      "legacyKey": "utar-dietetics-kampar"
+    },
+    "m35b:programme:2e8022a62e5d4856ca74b786": {
+      "kind": "programme",
+      "sha256": "7bd305b819b37d6176950376f37805c7da20d71156c4624b270748e868b75ce2",
+      "legacyKey": "utar-food-science-kampar"
+    },
+    "m35b:programme:d9b88ca86ea1c5f49e0d26cc": {
+      "kind": "programme",
+      "sha256": "b229f813b22b4376ebaf78c3f9b93dbb447886651868189da30d830cde77589d",
+      "legacyKey": "utar-logistics-international-shipping-kampar"
+    },
+    "m35b:programme:a2c645ea2458056e01748ae9": {
+      "kind": "programme",
+      "sha256": "ca6933b4544c68607a4fd39d250ccb3f09e4463632593e200f06f2213106b141",
+      "legacyKey": "utar-osheh-kampar"
+    },
+    "m35b:programme:ddc9045bd88ee25fd798ad1e": {
+      "kind": "programme",
+      "sha256": "5c8bb1978fe5114c7961fd3591fec431302e04a678c3f6c47bf6596d9c533ac6",
+      "legacyKey": "utar-statistical-computing-operations-research-kampar"
+    },
+    "m35b:programme:d12a8fd1c6e724376b0f19f1": {
+      "kind": "programme",
+      "sha256": "cc7cf387baf5d46a9d8c05c388366b881e1490efeae5e773a0994ccc87474791",
+      "legacyKey": "utar-guidance-counselling-kampar"
+    },
+    "m35b:programme:90af9247aa7ee463d242897e": {
+      "kind": "programme",
+      "sha256": "00d582273b244896a1743ea8ec6a3ed5076286933a4758e66879ca892c3b3be6",
+      "legacyKey": "utar-psychology-kampar"
+    },
+    "m35b:programme:082eacb5afb53dd2cec6fd73": {
+      "kind": "programme",
+      "sha256": "8113025341e43b52e24c6bb393b8831bd7f288688c15773fbf3a090cdb8e6e7b",
+      "legacyKey": "utar-construction-management-kampar"
+    },
+    "m35b:programme:1194d92308d84b9e87cbfaa9": {
+      "kind": "programme",
+      "sha256": "41ccc1b5972bce481e14d96b16c8fc52f687328cef5c961ac265c3937ccac5c5",
+      "legacyKey": "utar-electronic-systems-kampar"
+    },
+    "m35b:programme:ac0a1f6fb643341d473974a2": {
+      "kind": "programme",
+      "sha256": "36046bf83be276f5c83e92eef837c04b8d6f1f8cb080facf408578cf3d7757b4",
+      "legacyKey": "utar-industrial-management-kampar"
+    },
+    "m35b:programme:bca17b31a03bc3945873fd0f": {
+      "kind": "programme",
+      "sha256": "67633261b1a60c4badc88216e5b5a574a3d294ee9caeb01a2838273137f024fe",
+      "legacyKey": "utar-accounting-sungai-long"
+    },
+    "m35b:programme:b543d9ca32712f8db00a3d98": {
+      "kind": "programme",
+      "sha256": "cb0060d52bc46a78d8cab545533c39da85e80c5481826df25356e2fac15f2b21",
+      "legacyKey": "utar-acl-sungai-long"
+    },
+    "m35b:programme:b62a30981bf51b2e555665be": {
+      "kind": "programme",
+      "sha256": "b59ae8e4c0351da05f59e3c2dd544ab674cc4a90efea7192c6126671be639ff1",
+      "legacyKey": "utar-digital-animation-sungai-long"
+    },
+    "m35b:programme:5432bcf9258b9b34d816560b": {
+      "kind": "programme",
+      "sha256": "36c11a63ec8e262a11f3d443e0879ca16382cb6ba0d8f2bdafd297994e1210a6",
+      "legacyKey": "utar-game-design-sungai-long"
+    },
+    "m35b:programme:1bdb6ea60056ebdb6e0db986": {
+      "kind": "programme",
+      "sha256": "fdcfc623e1fb4e41e824c104b6ee016dc0d9e57072d60738205fa0671ea62251",
+      "legacyKey": "utar-graphic-design-multimedia-sungai-long"
+    },
+    "m35b:programme:050d986e765ef5ee2dd1eb82": {
+      "kind": "programme",
+      "sha256": "9c3c8d546ab7f74448773b0d6940f096f4cf5fff65623f457f7a83f2b6b2cb76",
+      "legacyKey": "utar-journalism-chinese-media-sungai-long"
+    },
+    "m35b:programme:58f3e306b170faa15cd0dadd": {
+      "kind": "programme",
+      "sha256": "7041d1ee71800955e1bfd1694dbee5b17fb34d651b00a6d9850765a5023c11d7",
+      "legacyKey": "utar-biomedical-engineering-sungai-long"
+    },
+    "m35b:programme:9b4c5e9cdbf6a12223c167ea": {
+      "kind": "programme",
+      "sha256": "3d4a5e4cd66590c2a4508c879d67cbfd30e2c033231d5e33e6b8698e727c8c45",
+      "legacyKey": "utar-building-property-management-sungai-long"
+    },
+    "m35b:programme:717170f561364c36e6a8b67e": {
+      "kind": "programme",
+      "sha256": "6efcd5417647de7a680c4baca20fe0c7942e617242846e3320943fe4a12ab3c4",
+      "legacyKey": "utar-chemical-engineering-sungai-long"
+    },
+    "m35b:programme:949cf3ad5a050f1b16fe7c7f": {
+      "kind": "programme",
+      "sha256": "a3d9a2370abb651106dd4a1ccf994682a076f4c99a08b7978a0102ffd1efa39f",
+      "legacyKey": "utar-chinese-medicine-sungai-long"
+    },
+    "m35b:programme:445b0f2df3c052f87f8b9a7e": {
+      "kind": "programme",
+      "sha256": "121dab4509bbe64fc8e8c2eeffec727a529ab260bf07602cc04dac4594717bac",
+      "legacyKey": "utar-civil-engineering-sungai-long"
+    },
+    "m35b:programme:9c04f2eba55270406f420fa9": {
+      "kind": "programme",
+      "sha256": "42c723bc34b6aa1ea1d7bf3a668352b3d4709dfadb76c31111a42bc349e62055",
+      "legacyKey": "utar-broadcasting-sungai-long"
+    },
+    "m35b:programme:32dc760365de68af41067d02": {
+      "kind": "programme",
+      "sha256": "fe1f02f27a622b2210399c8774cc3be24a3df5f95e8d27fb7c47d3977104dc07",
+      "legacyKey": "utar-corporate-communication-sungai-long"
+    },
+    "m35b:programme:8276d472ba0a795e0bf931c8": {
+      "kind": "programme",
+      "sha256": "62c662126ac246f3edbbb498b61dc47e5d1043a170d6b4f8af13b6367ac0efd2",
+      "legacyKey": "utar-early-childhood-education-sungai-long"
+    },
+    "m35b:programme:e0bc64f821b1fc66ac6bf06a": {
+      "kind": "programme",
+      "sha256": "0fd0c6763fc94e1b96adb563de747ba6b367059015531760e12cf697499df759",
+      "legacyKey": "utar-global-economics-sungai-long"
+    },
+    "m35b:programme:090deed6d843583121650a01": {
+      "kind": "programme",
+      "sha256": "a52abfd7869c3256a4313ba8a4af3e47eee11d182ac726619bdf4046e160c54e",
+      "legacyKey": "utar-electrical-electronic-engineering-sungai-long"
+    },
+    "m35b:programme:ec6652449d211c0a752aaf1c": {
+      "kind": "programme",
+      "sha256": "3fc87999561470ad357361bdf4ba828a5ecd8a54b4fde99452257cbca6c52beb",
+      "legacyKey": "utar-financial-technology-sungai-long"
+    },
+    "m35b:programme:5b6a601a84160c16fb4c2a6a": {
+      "kind": "programme",
+      "sha256": "52764328205cf76fd7a243e1eebb13ea3291dc4f3ad2ea233c7ed944731a4b21",
+      "legacyKey": "utar-international-business-sungai-long"
+    },
+    "m35b:programme:7d4d4e868a5f12ff173bd060": {
+      "kind": "programme",
+      "sha256": "78967ef465c1312c3d9636b70ab73ac9d9a2e8409d1a5a536b2749aeb7a262f3",
+      "legacyKey": "utar-materials-engineering-sungai-long"
+    },
+    "m35b:programme:b4912357a10e6a137d3a7870": {
+      "kind": "programme",
+      "sha256": "b42be96a29c3e0cc610050dc411ad03935bb1949f381191906fc6f479ee45ca6",
+      "legacyKey": "utar-mechanical-engineering-sungai-long"
+    },
+    "m35b:programme:9ed8f9a62f1d8289287544cc": {
+      "kind": "programme",
+      "sha256": "f70fb19cf6a7a2f4609f49812e6a2850d9bb2a77d9f31a8552829afccaf35517",
+      "legacyKey": "utar-mechatronics-engineering-sungai-long"
+    },
+    "m35b:programme:4ba12807af231537adb71353": {
+      "kind": "programme",
+      "sha256": "0f0a60232b353e6bf2e2603fd6eaae9593b10880beb3a112218574c00266aaa9",
+      "legacyKey": "utar-media-creative-studies-sungai-long"
+    },
+    "current:programme:a534e400ecfecc091de79952": {
+      "kind": "programme",
+      "sha256": "4b99a9d745d6c9b517275fa118248617776697ce5ce9f9babafc4fcd079c4c7e",
+      "legacyKey": "utar-medicine-surgery-sungai-long"
+    },
+    "m35b:programme:9e4ee92085eab51be5f8d4b4": {
+      "kind": "programme",
+      "sha256": "713652e4a1f527aaf18533c96786b0930595e5a8bc1c561b2d06f7044642e00e",
+      "legacyKey": "utar-nursing-sungai-long"
+    },
+    "m35b:programme:36b4e8a8b2a90383ed70a135": {
+      "kind": "programme",
+      "sha256": "f38018d75c296fc97e9c814bc919f9c59dfae5852deeda8563d4e4990991f140",
+      "legacyKey": "utar-physiotherapy-sungai-long"
+    },
+    "m35b:programme:876d9482c59aabd1e9b52546": {
+      "kind": "programme",
+      "sha256": "a4d4ae9e86040ce476d3e8aefc7c4f97c696d2ee6211d0fab51196eb75b5e4b6",
+      "legacyKey": "utar-actuarial-science-sungai-long"
+    },
+    "m35b:programme:3709760abca19ab35a30770f": {
+      "kind": "programme",
+      "sha256": "04f775c82a39fef977481821e032a5b1301add078c83b7f41e92bf1ac47b32ce",
+      "legacyKey": "utar-applied-math-computing-sungai-long"
+    },
+    "m35b:programme:47ad558c0e5d8d1fa996e75c": {
+      "kind": "programme",
+      "sha256": "17a816d3727787dc929fa362809e71dddf7d9c08bf64746e5df7c45313b2c98c",
+      "legacyKey": "utar-architecture-sungai-long"
+    },
+    "m35b:programme:2e55360849702c8a66a18937": {
+      "kind": "programme",
+      "sha256": "d66fb4c0eac6bfbf6c407c6a5448be0e6087dcddd6e47f73f5cc1a05f9af3cb6",
+      "legacyKey": "utar-financial-math-sungai-long"
+    },
+    "m35b:programme:9be543662ab3c53929987019": {
+      "kind": "programme",
+      "sha256": "1803fbd9f94e502a709ea3168481d60e97b162a61341f58a8b40ef00d735ea8c",
+      "legacyKey": "utar-game-development-sungai-long"
+    },
+    "m35b:programme:e9e4af321ab75691f7b325ad": {
+      "kind": "programme",
+      "sha256": "a7e5b012c67253de10ab8aeedf2bdbfa3f9cb92804b01e74e9b2ce81d746705c",
+      "legacyKey": "utar-physics-sungai-long"
+    },
+    "m35b:programme:33c1a6dc2ed0efc678009d88": {
+      "kind": "programme",
+      "sha256": "130a71d1f04b6282aaf8f85faba27a8b073fc009d9f1c90e8e7efdb0ddeca1e2",
+      "legacyKey": "utar-quantity-surveying-sungai-long"
+    },
+    "m35b:programme:5cf9e7046f5cd7fb17512694": {
+      "kind": "programme",
+      "sha256": "912555af735dd97f622bac5b00889a6be9c7e0dd8f7dad8fac61ccd05413345b",
+      "legacyKey": "utar-se-sungai-long"
+    },
+    "m35b:programme:d209e5280b3e58810c896fd8": {
+      "kind": "programme",
+      "sha256": "39b998925620eb574849a0354811b2a2fb6f8591eb59c8360cb84846ec94a30a",
+      "legacyKey": "utar-telecommunications-engineering-sungai-long"
+    },
+    "m35b:indicative_fee:9eadd833f2fa28d81380ccec": {
+      "kind": "indicative_fee",
+      "sha256": "53e01731c30bc612bd9e096b9868722679335c14ca842ee5f037733ac4052592",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d801072a13fb371890ccc96a": {
+      "kind": "indicative_fee",
+      "sha256": "fa75070c4f156a9655c1b61431f387c72fabdb3ee334f314036ab2751f5a530f",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d6f713d39e881827fb669df3": {
+      "kind": "indicative_fee",
+      "sha256": "c15fe38001fda2e7775453525dbbecba29b17a671c132558dfe522e0e20e05f8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6db231776d9f33de4e19da0c": {
+      "kind": "indicative_fee",
+      "sha256": "6691cab6b3c5fac1ecc056094ce917ebbff6a32662d8f02fde5a691aea892bdc",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:41851219ed8b7dfef9318bc3": {
+      "kind": "indicative_fee",
+      "sha256": "62c5ce604c1d3bce6677d0da9d52c43bb4206f64733ca9e1c481483c0f7bc406",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:da1188d5c13f97adef2f27ef": {
+      "kind": "indicative_fee",
+      "sha256": "9030d61662092a178d151a67a37d730bac7d8028ff09ac0427ea11215a470087",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:36e7b2acfa3212a65089c9d9": {
+      "kind": "indicative_fee",
+      "sha256": "e9e16c4444fa1edae583e97f6efd0ce342885756cfc35b94323b76f8d478a00a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:57485b4e804f03d392b8ca9a": {
+      "kind": "indicative_fee",
+      "sha256": "1383db34791532244f6d26203468457647733051677ebe235884dfb3034adb9f",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1abba6e6f28e70519e121996": {
+      "kind": "indicative_fee",
+      "sha256": "700d2d623b41c1d9df14cf8af1722da2eea000a8bb59b52a20fbe66408ed33e3",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e3d64dbb2ab921bafd014fb3": {
+      "kind": "indicative_fee",
+      "sha256": "9b0bc5815f239a879d5c909c42b1e5493508ce2117fe5e1748afb21e646cd729",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c56f1030f414753a7adea6e5": {
+      "kind": "indicative_fee",
+      "sha256": "598c96cf38ec50657d1bd0cc7c2deec915b8bc319701e64a911fc08109c1d56c",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:a7093781781a1ea02715d9a1": {
+      "kind": "indicative_fee",
+      "sha256": "cf2b8156c2ff5c810a97802aff1fd8f4f3d1ea024815e2d90119e93f66d24bb0",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:20aea33ada5184816451e4da": {
+      "kind": "indicative_fee",
+      "sha256": "2aa86a66eae5f8431fe9aba4030d3916211c0d6aa681b3a83aadddc516c9a1d4",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d19467778fedc929d2d81ac8": {
+      "kind": "indicative_fee",
+      "sha256": "d2bb20fad6de0e6ed0dc85f47199e846f6bae35c0b7e9aa105453771bbbba626",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:48d597dd7504168df133f3f2": {
+      "kind": "indicative_fee",
+      "sha256": "47ed99feab0a1bafaba9a44a83a1499f046e3a2a6f702590d5c393a8adc45999",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:dfdb417968d01b6954625c52": {
+      "kind": "indicative_fee",
+      "sha256": "87944596a0ef04e1db9b9e8ebc9dc8c1334c1324aedf5e6aa7b1a93f92331f47",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:265cc5ce3cf19316e95c1bdb": {
+      "kind": "indicative_fee",
+      "sha256": "5c5c51cfaa35fba321a476099b4ca960c6f33348923d0642657e02470272e682",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fc7c0c59faa09273b2030c17": {
+      "kind": "indicative_fee",
+      "sha256": "5534b7a6a012abef5b9d9a59bbe83240f409242b415637c0776a52efac570c51",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:7cf8bf3195f9402706e522fb": {
+      "kind": "indicative_fee",
+      "sha256": "a7988f6fd456c08786e0aa18e7d81fe3ba05e503681730f871e4098ecb5927ac",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:f6aadf6d2d84e1eb09f11b97": {
+      "kind": "indicative_fee",
+      "sha256": "da853828c340a5d4dae01c8a9de0c41eed6e41530a889305db050b8107f501b6",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:2e9232ef3f7148eb85cf4094": {
+      "kind": "indicative_fee",
+      "sha256": "e02279043b6fa923003b22b9a1a896cd6527f52168dc95b54e85114d19ced3af",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1d5bff6a783840c1913e9b6e": {
+      "kind": "indicative_fee",
+      "sha256": "b80bc421ff0eef8a1c22a85861deddf13f213487f8c4847dc67a3f70aa80b753",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1fc587da86524ecfba56d553": {
+      "kind": "indicative_fee",
+      "sha256": "bc6e193227ab525046752a929d584c20f62de9e3814ad24ac6a79375d93092f3",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:08cf9a2743bc5fff32099511": {
+      "kind": "indicative_fee",
+      "sha256": "3faa4a5ba39bda08d5df8f1a8f020f66fcc6eec4e7cfcdd4f3d2cc19f9026edc",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4e907bbe3741494dfb8edbc0": {
+      "kind": "indicative_fee",
+      "sha256": "c78b5aec7594e7cfc76cdc6eb4057ee9ec2b0a1b1feb69852682a3b124ae4ba0",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:ba540b810f34dc1baedd0abb": {
+      "kind": "indicative_fee",
+      "sha256": "2eee209d9518c769f760a48852cfdd9174f1e6dfe95278b5641db331efd28e10",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:8c77d1337661168c6a870412": {
+      "kind": "indicative_fee",
+      "sha256": "b815cc377c1b17f6850866e50222d362983d5cf77570537a2f153ad9186d2968",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:78f28c34b55bb846faf2dba1": {
+      "kind": "indicative_fee",
+      "sha256": "541165368d17485f2ff1ccd130c45d85fa9154f33f1dff0dec1af6413c3ead8f",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:40807572558b2176ef81e42c": {
+      "kind": "indicative_fee",
+      "sha256": "5619f5eb60a9b2b3b405dc5dc4d4508f6a400a324f3e6ac4ed3c667b142c96e2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fcbde633e6eff88d969ec5ed": {
+      "kind": "indicative_fee",
+      "sha256": "489425d5718b29bd155632cf37d8e1f98b8fb61816c91593ad5d18bda1da0b0d",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:381136aa94c1d639104d0f49": {
+      "kind": "indicative_fee",
+      "sha256": "4e9fbc758ee22b22a4c36e3e30ff338d850e919a9c19f1bf8c909c49962cd8ba",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:cfb218e863a66c681dd0c6a5": {
+      "kind": "indicative_fee",
+      "sha256": "f2bcebb4e668ba60a8f053508ea957640b69de9d2d5fa720338703b62f650e23",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:0f9c2aac529c8ed916c463a8": {
+      "kind": "indicative_fee",
+      "sha256": "cbddada130979c0558b42fb4adc9ea1f511b47bb545f2fa7f0063a12d94b873c",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:93143e4419b1470462254eb1": {
+      "kind": "indicative_fee",
+      "sha256": "efe12de4567e4a7234d4ba3fda69a830ad0a8708d28ee8446f027d42f54fb9c4",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:282053e6e5a0b1994582c94a": {
+      "kind": "indicative_fee",
+      "sha256": "8c62aa694fad5403bd6534f19f18e3d560f970e6bb6c7a753c30f416baebd0a2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:884af7884970553c38475ffe": {
+      "kind": "indicative_fee",
+      "sha256": "20741f28048374d32c60a37ec98588540ede4cb7fd5503663a12bad338295620",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:3eae86374962080d5b507b55": {
+      "kind": "indicative_fee",
+      "sha256": "de1e9cb4202f686b12d904ddce72576dad831212f585dc24781248b6165e6f33",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:52af811edce1b335a72876dc": {
+      "kind": "indicative_fee",
+      "sha256": "d1db6934d2086ad20b883905447ba8753056e982a44ee3a5ebb50a0a5610ebf1",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:a39c5e23e464df098763395a": {
+      "kind": "indicative_fee",
+      "sha256": "df0ab1e0f7febb2bc06e7f391b429a2ec671f4c67098f3c5cf072b97b6c86000",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:901efe27edb6a74b6b04f919": {
+      "kind": "indicative_fee",
+      "sha256": "814b65bf1dca0b6442b427e701cb0c6cc47bf595a862a46dd2a482ddd5c8a330",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1dcd3d149cce9be4856db6ea": {
+      "kind": "indicative_fee",
+      "sha256": "5006bf0b04e4e96f354aa00b791e6ded8aaaf761e90c28f9e655f3762b1b3499",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:ed404f4525f27636149384da": {
+      "kind": "indicative_fee",
+      "sha256": "2eeb4f3113e2c347eea85f4bece831feaf79f2310bcd5688e9e02f1442f34b5b",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:762b9c2667c4181aa9ad0bc9": {
+      "kind": "indicative_fee",
+      "sha256": "c56647b00d31ecf58b0cdf8c34ed5b7ff43bd721000c68166240816fd9cf5dc5",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d1c53f37feca1bb63c34b86e": {
+      "kind": "indicative_fee",
+      "sha256": "c9db30ae25097d18f09e913d4b7bb60e6eef3b2fedc4a2c9789a65046d20800e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:098ce448c0a73f9446386964": {
+      "kind": "indicative_fee",
+      "sha256": "b60e1a6a37691de8acc786cbd7f13be1a45f65f85d86cb279c4eb964b62d3097",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6bb2204291f43fbfadfc0477": {
+      "kind": "indicative_fee",
+      "sha256": "cd9e0d714658eff385380f749fa38beac8ffbbdf01db4624e5b330b3b23b09c2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c6c833f2dc73236646b68dd6": {
+      "kind": "indicative_fee",
+      "sha256": "5992eeb3c5e59a3819c645070aeb1efe93a91de6bdbb51fe9ecf532156a8a0f2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d76aa985677658aae5913a64": {
+      "kind": "indicative_fee",
+      "sha256": "1beec9276ba24979a93aa3fc819a1c20d4c0ac4fc95f168669bf52cca899ac80",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:f71c477f69711840b4590114": {
+      "kind": "indicative_fee",
+      "sha256": "355a1d6b38a59e698baf599e3e2f847f54f18ab9870c2aa88369313c5c1a97c2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e37350bc7a5a9c134fd4af66": {
+      "kind": "indicative_fee",
+      "sha256": "0746ace16d6538af7cab182d24c174f93bd13bf19b89b661d417353461ebd786",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:34862f1bcca3fcfdd6caed33": {
+      "kind": "indicative_fee",
+      "sha256": "1fe041945625f5147d21c65bb379e4209e7cc7f4392431a94840860d506be9ba",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:88ca801c67097a361dde90c7": {
+      "kind": "indicative_fee",
+      "sha256": "8b2f8ee6085a03ea7459c3c63b077c1f115860d69a842f0cc78f2361c5abd149",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:dd8a2dc4c39eae7ef00b0869": {
+      "kind": "indicative_fee",
+      "sha256": "48acc6461b8b25b3265fa0ebe8222e69218a92fb19804a11b5e5764cad648a06",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:25bfc1e1adbfb0df11df29d1": {
+      "kind": "indicative_fee",
+      "sha256": "6d2472f3658e5f83c83e87f2d8ce6a71f51b0ca1dab1d8917e8514292b616117",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6baef61a771dc98a2be1611e": {
+      "kind": "indicative_fee",
+      "sha256": "2dbe9bb0697b22bf958ea579e0eacd4e8c10668135f03af93813fdab2d4fe407",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:b203b66cb3863b717e5de8eb": {
+      "kind": "indicative_fee",
+      "sha256": "06ae879aafaf7aa509127001add218b88c9f5269b03ad7fe1169e6902f149c02",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:dbdd746f9e6e9e92da3525c9": {
+      "kind": "indicative_fee",
+      "sha256": "21386bc7be18d52dad86db10a4bf64abdc0fd18521b362613639e7fa6a891ebe",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:72952ff1fea05ec152099ebc": {
+      "kind": "indicative_fee",
+      "sha256": "0dc17d43f37ba69298f6597f01858305b962558ecd909414a67c0dcb897a93ec",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:15cdc67c58bca14496c27b61": {
+      "kind": "indicative_fee",
+      "sha256": "5335ba276b73b2581fb439fbfafde1d15e14f9d176142fb4e416fbd32ee29dcd",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:81a7277935b5b7d288d6db46": {
+      "kind": "indicative_fee",
+      "sha256": "6b50ae29aaa7e64d956a522508f1b7303af53f94b92278300238f6d0848bf328",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:8be04277a468bd780d5103a1": {
+      "kind": "indicative_fee",
+      "sha256": "b8e975a72ee78f060867954cd875d9a0e2b2a405213a306fbb7efb46d73b3ad9",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:bc00717ca0d756c810f2096a": {
+      "kind": "indicative_fee",
+      "sha256": "9ccf151529f9c3d3f4a718e0d16c0b844fde0b331619220605670be4ee0eba21",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c95de24811a37cb13818b357": {
+      "kind": "indicative_fee",
+      "sha256": "189c16aadeae237d5b77f5a1b4eb10d61058a1dd87abc58a83198317a58ffd69",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4c3402c3ee667f27de2ba305": {
+      "kind": "indicative_fee",
+      "sha256": "2c3361f74e900dc06b33c62efe49b6cce0731edf2bb855f7d22a85a98b4cc9d8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:253f8d871c1c2d7e2ae63ded": {
+      "kind": "indicative_fee",
+      "sha256": "200beb5e18fb758c2094d1fe3f9d821408cb38911dcf8365df6b8ef1dca85851",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:7452895bb182f410e803255c": {
+      "kind": "indicative_fee",
+      "sha256": "1e77a9e7a420887c7a0d96c632f2d14f94c0b089c596c9663ebb56cc14248bb7",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e8c0070fe80fa8803190aff0": {
+      "kind": "indicative_fee",
+      "sha256": "914979b849488072513e9ecce4414bbdf1fc157bd3e171339f284524bf0d09f8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c4afeb40e410f2be4fa2926f": {
+      "kind": "indicative_fee",
+      "sha256": "9ce08de0b7339e28aee5b779605521b110b2cc282225a60151e6bf671db5ddb2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c07e2bee5e9f01e0bb903ea8": {
+      "kind": "indicative_fee",
+      "sha256": "32e86c97bb6a668f0393c05d8f9acefcb45feee4f82e94054dbde7dbfb58376a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:ad25f7a7a9985eb70bc364fe": {
+      "kind": "indicative_fee",
+      "sha256": "20de6049f67bdff07de9105227f2e63e52506edfb95c91783e066ff227a1632d",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:51b17b4df6d02372235a315f": {
+      "kind": "indicative_fee",
+      "sha256": "e07a92331e289bf3c102329db1670811a5a1cbdb0b12e876e89d595db23db1ee",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:759df140f58ac3fbe668b683": {
+      "kind": "indicative_fee",
+      "sha256": "cd35c48b23a88bf495f471ec4096c15b399349bdb6398123d0951fc61e468199",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:b55e1f1a0e634c0ebbad3d0e": {
+      "kind": "indicative_fee",
+      "sha256": "6e079062070849134126a4cd9d110d9c1f69a1218ab6be690e1d18b528c199e9",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4e8bcfd618c94a05d8ff95e5": {
+      "kind": "indicative_fee",
+      "sha256": "d7d0ef96c86a1af9ccb6da3bd2e9824d3610878becd769beb408b16c170f5e45",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6d61017d8ab6e76059919733": {
+      "kind": "indicative_fee",
+      "sha256": "61735c99c3ec8d701e735dde99720c0940f4ec168e7997f26afd8fe75ca621f1",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1a23f9f14e9a2556159c87a8": {
+      "kind": "indicative_fee",
+      "sha256": "d0093b585c2e9f0a2788cfe95d029f87a7bf297bad079307dbc95d9a9104d3b1",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:a40648726eba533760906808": {
+      "kind": "indicative_fee",
+      "sha256": "43a9758fa466474d56178867f8076a83913449261e6a1181c8ff0e8428beb963",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:44636454d9ff1241e302164e": {
+      "kind": "indicative_fee",
+      "sha256": "1d6280916aa28c3dd4105b9a36ff06c443d84bb24515f743024945d280be6cce",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fcb344342444104531b2e743": {
+      "kind": "indicative_fee",
+      "sha256": "5e513c2fed84b1e18cd582304c91aa8cac493eeffd6a4c4986b37ecc201362ca",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:f3040f1d65769f8ef57198e2": {
+      "kind": "indicative_fee",
+      "sha256": "c0a30b2a453c8c7d18f74944c594095f0970cb6d26094beb618d85b49e52c531",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:b7bcce1ba22c8429cf1295f0": {
+      "kind": "indicative_fee",
+      "sha256": "a671b1bf06e549d527b201dc4cddb366f7621795ec86e375fd7cc4534ba1d904",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:5fb956afdfce096cbabaf552": {
+      "kind": "indicative_fee",
+      "sha256": "29bed460f0c318e175400874ed5cf88851951f78dd043d4ab5879b5fcb3fc9be",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:a4fd6ceb499a50f59a86fe79": {
+      "kind": "indicative_fee",
+      "sha256": "9be07f87df1a1168425b90ec0760adc91a817d58f9caa6bc71088a6ca8d6e878",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fd39d558986a4a1aef0410fe": {
+      "kind": "indicative_fee",
+      "sha256": "c94eff60dca1de350b435027f836b59292c224df4c74552eb30f3e53605e6679",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d17ed4fbb4f0cdb1200e782a": {
+      "kind": "indicative_fee",
+      "sha256": "b31a02c7d8d154e4f9a65be730df583cad152a8d31a75ed5db4d3c9285af63b7",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:b9749bc70e07842bff701e3e": {
+      "kind": "indicative_fee",
+      "sha256": "e65443ab6e6c81ca7935b625f113e3e51bdd7fc772224604aa175bb4984d93ef",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:96f8e449a9bf57f2488a0a57": {
+      "kind": "indicative_fee",
+      "sha256": "dedf3c1280a339340c6d418e47a51adf54f0fa7d828c015f79469ed843e8a8cf",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4f514824d7c633d1a9d8f476": {
+      "kind": "indicative_fee",
+      "sha256": "64256d36a88330070cce98ac8c4f1b4a596d49946d67d3045034799a088267c7",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6b73b88b718ddc79385d8d08": {
+      "kind": "indicative_fee",
+      "sha256": "02d93389ab4d8053569861c6cc4c3d9c7f602291dad06b4dc88679639a2ccb4b",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:2b211fa0ab0e3e9455441172": {
+      "kind": "indicative_fee",
+      "sha256": "43687c5176c5aeab98f9ce768264d49b5cc3464fd87060e78c9dd60535b50300",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:9263a66ee79f5211ee9ccfa1": {
+      "kind": "indicative_fee",
+      "sha256": "1452b130b0db58adaff5fa2ef9a97d70cb0ceec6c7f2b69158a4e5fbc14eedd8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1f2589861cfe55fd03e489cf": {
+      "kind": "indicative_fee",
+      "sha256": "f0c89633e3e3ee921dcd40a49f4809d904e8be2a38b60b16f2a2a647a1aa6a8f",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:237c21ce3f363df402d84d5f": {
+      "kind": "indicative_fee",
+      "sha256": "37c1b041144b892e84bc657cfec7e21f9882933482f181424a46f7bd3a62303e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fef1be4259c0aed93ebb79b6": {
+      "kind": "indicative_fee",
+      "sha256": "07bca201020b689ccc233290890e2b428b6be5a4f40f697d60bc4a6f7d5a64ff",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:85454ee082f907b6cf76d1eb": {
+      "kind": "indicative_fee",
+      "sha256": "75b3830503ff7d84a193eea306d50bacfef578d26c6cfc965d598ce4b19426ec",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:029268d1b4792072ff7a923b": {
+      "kind": "indicative_fee",
+      "sha256": "8190bcec9f69eb9d5a6645983968aa6c46c84c21b17505f5355de1e89c145de3",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6d88be762a085fdda6728b39": {
+      "kind": "indicative_fee",
+      "sha256": "ddfcaf82996ac2a2cd4d62c910607b0067753d2bbfccad0183c5e46733247f97",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:73da50d50dbc98758d04bb16": {
+      "kind": "indicative_fee",
+      "sha256": "92acb8da627c1d7e79d9bf6d0dbd8d696096c32b9daa9505164885987dfc7124",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:13575eed03dbe062d2d4983e": {
+      "kind": "indicative_fee",
+      "sha256": "678ed938170482094debec6e56dbadd3ba4f5e204da3934febad35ec61b09440",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e75baa7e660a3f8ebe97842d": {
+      "kind": "indicative_fee",
+      "sha256": "04659ef6c86391826d9e9d6035982c96f921d924e2168710b36b4d651830c5a8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:04b554d91021858ede5a9948": {
+      "kind": "indicative_fee",
+      "sha256": "32d578188f880873b168e782f09a779d011d3f1dee9725df5da5fcc431bea927",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:0136946ad68e08e4afb8d530": {
+      "kind": "indicative_fee",
+      "sha256": "15eeaa7258b9c5e0566f987823736eb6e0f065e3a1b441697297aa12e8e20b54",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:92d9636453c3dbc02ad39c48": {
+      "kind": "indicative_fee",
+      "sha256": "e711ae347fa6c8eb85fcc4c94ea054b53bc96644165042187dae6050c31426c3",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:3e2eeead49526ffc9387e960": {
+      "kind": "indicative_fee",
+      "sha256": "23e9cc18ee83c1a1994a3d47d4aaf4f48789ca1e2ad913231ca7818b96225120",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fb64061ea5f29dd93d6eeb00": {
+      "kind": "indicative_fee",
+      "sha256": "43ffb8c61140c23b3adaa422d1487701938ec5db2e4fda0ece7f7662a3512778",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:f59684a6a73c488625ca7dd9": {
+      "kind": "indicative_fee",
+      "sha256": "6c49d5942eb2237898a15f0abee523e898dc9bbdc1cdf497c510f88a2f8e783e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:7a5ed2192b8810f6fc9f8c54": {
+      "kind": "indicative_fee",
+      "sha256": "f06129135c183f12294159a98a2111ce6d146be37d2a185ce8719a80ae6d8d6a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:449489b2afbc475a4aec4567": {
+      "kind": "indicative_fee",
+      "sha256": "287abe2803a681b12ef1e88fef10855327be324b6b39aa758670f5eca47b268e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:53e5204cc70de999c0c65b56": {
+      "kind": "indicative_fee",
+      "sha256": "eb746ee43c0ed0fa001d30f5afc4c5f998ccdb3bb8c79e4bccda8d06bc23f260",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:aeda9d4002449796d7697b4e": {
+      "kind": "indicative_fee",
+      "sha256": "1419bb87209fd331344e644b40b701ac0d82fc449ffede63ddf405c74f9cb3b7",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:50d9b2e3c224079103d53803": {
+      "kind": "indicative_fee",
+      "sha256": "c0209b393c0c01cf9f743259b2eacbdc60595a4052a58f8e4c6ad4026109de50",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4af16f66977b1e38e9787607": {
+      "kind": "indicative_fee",
+      "sha256": "11ea2a73f75deb65926927836d4f105960f6bfc4586dfef155ba2680ffc4f741",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:677ee19ac75566566498615f": {
+      "kind": "indicative_fee",
+      "sha256": "8e500150da065bcd718335339cd451dff7c480994c6184c01e62ee6df9942baa",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:1d87d54e88e54f0af99dfa9d": {
+      "kind": "indicative_fee",
+      "sha256": "281084f063ff0899521367cf07d030f77cfd3ee64766ee47d9010f29d30b2b43",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:7cfabf4d0cded7eae700fc24": {
+      "kind": "indicative_fee",
+      "sha256": "934858622003df4c742943b77252847f76928070d55be1ad809578448a8bba92",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:48e01a0ca9f4b77aa15e85ab": {
+      "kind": "indicative_fee",
+      "sha256": "3934cce5fb9cb6a35c286e794b673424dffd1f5d521b9ce845a4f388a1b6e305",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:338812731e3b61687ebb48ce": {
+      "kind": "indicative_fee",
+      "sha256": "5fc9688c26bd1a3b9d2bb9623bb197382e906646e9cdc277d1c43317d7644c93",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:21da6cebcd353626185f1337": {
+      "kind": "indicative_fee",
+      "sha256": "b1f2ea602a0c3423334c40480db65639c08d8ed75ed6bd7772d30ab005ac0da8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d079c8d23c28e75bba3b7d51": {
+      "kind": "indicative_fee",
+      "sha256": "87134c6d6fbd507f6d5c6eeb0dd725f19addd6335e9d4e294dc9d4ef4335d007",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:9b82fdd2d410053ade9000e1": {
+      "kind": "indicative_fee",
+      "sha256": "47b3d61d5a7035d6b6cda9a4b2dd414e5a99fea9a676739e4c2a5b9c532d94c3",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:bbcbaa0a3d5126a1194b7bc0": {
+      "kind": "indicative_fee",
+      "sha256": "131d364517bd60624a1d5a442d6ff28e7e25f342fc68af8aa226f0b654431092",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:5f470c66053cb0aa73449a13": {
+      "kind": "indicative_fee",
+      "sha256": "9c8b3168b2b76389cdbd7b0892824fbb0401af87fb54ffb14f0348343d4647c7",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:cb84c70039cbdabec3e446f0": {
+      "kind": "indicative_fee",
+      "sha256": "ba0adaa48b7152dff79f2fa4fe1484189e70294cc2d6aba8cd44b59e99fa0e58",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4a8a38d802371cffb37ab83a": {
+      "kind": "indicative_fee",
+      "sha256": "d27c684d4a9e0004ac7c6ff597a3858e0a4f1ba0af954a19eef6150d88502a2a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:4915ab4702cb21798e9c1f18": {
+      "kind": "indicative_fee",
+      "sha256": "13d2909ba114c946159c391c1bba4395ea2c7db4c60e61e06ab8910def2ec19e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:faad7f33fe66c3025defa153": {
+      "kind": "indicative_fee",
+      "sha256": "3e7d3e6765370da7a2b2530f690afd50b326d3b61792523dbf30b05b7a24cf0d",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:db174a962f9bbdc6aae83d40": {
+      "kind": "indicative_fee",
+      "sha256": "2142237e851aeae0e31ba8d1b4c68ae5843048d01cfc88d4fb0573c1cf88e06e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:300484bd2cb621beae843945": {
+      "kind": "indicative_fee",
+      "sha256": "c37b1e4d57045fcd34df5a0adfc14507b4dd35c56ca4826575d3f3ce343edc43",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e41432869e6c21c5a691849c": {
+      "kind": "indicative_fee",
+      "sha256": "3246579ac466b1b72c2bca63a6deb1ef3fc15c9732a652455bd0aab0c17ea577",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:91c665a51d65c717d727be28": {
+      "kind": "indicative_fee",
+      "sha256": "a60ab5497d7d79edf0d843ab481273ccf67821d50b55e0bb33c7c1309c22f7c0",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:518d9c425c8f7b6b65538411": {
+      "kind": "indicative_fee",
+      "sha256": "5d096211c9e46a5a6cadb77ead3b97f689968064308616cdcb5711f2d327774e",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:08a0f656656d892fe4e169da": {
+      "kind": "indicative_fee",
+      "sha256": "bac126b4d0dfccc203445f6d84e2a72eee29de40a5456c5b6090ea0ef4b8f403",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:5cac48914b651cfd11c786f1": {
+      "kind": "indicative_fee",
+      "sha256": "7240d8282ab296c72de18729b0f30015597fd3b66996929ec88a3467c2e0d53f",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:97e638343f28f8d96c0f523a": {
+      "kind": "indicative_fee",
+      "sha256": "ecbda6c2d2aaa5644e417fb4f05c479d88c474f92766e309ef303834669a01e8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:946917942798a0e43ff41ea9": {
+      "kind": "indicative_fee",
+      "sha256": "320d9d7e6ae3796438951f7304af8c46bd5983f3a17ce0efd1c52b107c9e58f2",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:f283b178f37c0e99d444e228": {
+      "kind": "indicative_fee",
+      "sha256": "05812901a9aca28e47a1d4b1a464bf549545998fa2c97098acc86b76abcddc36",
+      "legacyKey": null
+    },
+    "current:indicative_fee:49de38f4a0ce6339e699380c": {
+      "kind": "indicative_fee",
+      "sha256": "a74b3d6dd1173485cb5af4f33a7ad2b4cb7f3520b0a06dd5fc9d269eadeeaf51",
+      "legacyKey": null
+    },
+    "current:indicative_fee:9d5ce51755ad6d527133dd57": {
+      "kind": "indicative_fee",
+      "sha256": "f05c0094938a5c29c1ef86eecda00dcdc2e630089f34cc540de8567823d25547",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:2062cc40dc7bebeaba749a51": {
+      "kind": "indicative_fee",
+      "sha256": "875d1447cb1d2443b7a9284414ad4bcd36b6fa0675aa5ef9fba20f866b47de51",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:7dce41d069fb8077d3742d3c": {
+      "kind": "indicative_fee",
+      "sha256": "afc09c72f83bb81b1bcf8ebb799984eda8f31fba62d0b857225e2dae648e628d",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e56aba0d08e753f57cdb5636": {
+      "kind": "indicative_fee",
+      "sha256": "1576c60e48da92231a4b7d23fff11ab4cf72563f514d8a7861d60502d0ed22ce",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:2dbeb9c28e0f18af1a07d933": {
+      "kind": "indicative_fee",
+      "sha256": "b8b9d0299254c7f529b5e3f81d00a9b149a323cd548b086035064805ca6e6190",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:fd3944b963e7692ab81f4565": {
+      "kind": "indicative_fee",
+      "sha256": "16134ed92aad867e7ffefc464d83d396f9f8800e90d992c3069251e3ea9c6658",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:76a5364844c4a79a1caf9be8": {
+      "kind": "indicative_fee",
+      "sha256": "3cf1a39db6575fe1a055f089f360c1b976a3dbeeb1ff16ed9921dbd96ca2554c",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:be1c1a0ae7aec3b733e16b89": {
+      "kind": "indicative_fee",
+      "sha256": "18f3793d4c8bbb820e80bbe1b05e297b34adb54d5e3cb803b9532e4bcee05124",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:3c924b5a44fbe9268c34d376": {
+      "kind": "indicative_fee",
+      "sha256": "7ba198ef71a1cc3d390ea0da29eade5178713dba5746a524ea494aaa8f3cc715",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:8c7b723d24c9bb951142c2c3": {
+      "kind": "indicative_fee",
+      "sha256": "c85dff02d871c7301fc674aa5ecd6a9327be8d3c5e37073c2462a8c9f9446f67",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:751efe42b15a1e810130abad": {
+      "kind": "indicative_fee",
+      "sha256": "67caf775633df6cdf712d7f62b727ac67e44c86b2494c2561337a00b92bc592a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:c8ee6a10b2e50e95d321c6dd": {
+      "kind": "indicative_fee",
+      "sha256": "ec35d6eb314a26f1afbae791adcb8039944637ac1d2f971b0719149ff3810895",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:340164748ff52472657a5e9e": {
+      "kind": "indicative_fee",
+      "sha256": "69aa365e799798125a66b9cf91af444b696cbe05e9d58aa8ecbf597e05f43be6",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:6f3cc288aa763e74df507e70": {
+      "kind": "indicative_fee",
+      "sha256": "223c1ab8ce1005a68a1a14f66872bdb715731e19bb747e7ac28d4587b1e3d28a",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:e0aa502ba3ac94f7b7706f9c": {
+      "kind": "indicative_fee",
+      "sha256": "46b213ef57bffeebb78a9d0320ec07e03f0a59681838b8b7ab78a53974338758",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d33dac348b95291aabae96f9": {
+      "kind": "indicative_fee",
+      "sha256": "28963942b91461b587ba1e379b4dd2fc943c654b24f5d3dabe2eb6acfc343b00",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:02e3bcadc6043f257bf18425": {
+      "kind": "indicative_fee",
+      "sha256": "3b8d5169ae019a36f20560a393923a029bbcd3ce51c0219190f3cee02917a1d8",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:2e51446b1674019b3228fcf7": {
+      "kind": "indicative_fee",
+      "sha256": "7a0cc70e924ec89b9e82d7e273f240e09310b1f591d3356900b54f87c426bb02",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d610a2413cb8af24763a67b7": {
+      "kind": "indicative_fee",
+      "sha256": "1dc04bfd5512108a23f51da61f97ce5ea4da506277b6251cc6edc62d69fd5d68",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:9ab145524b7fd5115a809959": {
+      "kind": "indicative_fee",
+      "sha256": "6874e3c960775cf0344162aafbc5c1cae06e31fdfa5060629210b54b71253989",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:d4a9b138906abc44afc95692": {
+      "kind": "indicative_fee",
+      "sha256": "510f6a20abc343d58ee2a386ff70a605c0bd1aeba5b47bff458790caf8097364",
+      "legacyKey": null
+    },
+    "current:indicative_fee:24ce0dc7f87a6216bdf71b8e": {
+      "kind": "indicative_fee",
+      "sha256": "ce9333b23715d86765c6b09e0f6b5e4728b046a3ab7c8d14bf45180d92ba33e7",
+      "legacyKey": null
+    },
+    "current:indicative_fee:16f934aa06c5b62017a6c778": {
+      "kind": "indicative_fee",
+      "sha256": "c7829f5d6643223459e735da6c6dce69d04f6f743faa28c097d0752a14d83ac1",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:9267bd1020b6bd6fb6007230": {
+      "kind": "indicative_fee",
+      "sha256": "71432773b2d8219dc23f4c4fcd7e2ed7038cc621c35216f05f43bf21db50b394",
+      "legacyKey": null
+    },
+    "m35b:indicative_fee:0ec37d8277421a077c379695": {
+      "kind": "indicative_fee",
+      "sha256": "717a0b2d7ad8fa01570a66420490d7347e6f7f7f33ddbbb8b85b809618c4edb9",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:f47da083f19d07537b18c39d": {
+      "kind": "scholarship_information",
+      "sha256": "52dfc6f4ff588ed26b88b0658249b3fa20cb4fb9149dd059b1e32308b705a6c4",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:6c0bb5b5e199ae6f2a815d96": {
+      "kind": "scholarship_information",
+      "sha256": "da3f66ffcbaae25bdeaf6e87f333e738f11927a712dde43cb53b21fee6efe0fc",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:1486b091af3f87062bd8f439": {
+      "kind": "scholarship_information",
+      "sha256": "0721c8809d685af43a625adab1807c47b71e50db8540351e717e6e815468ed9f",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:143e642d3b90faeb6637e46b": {
+      "kind": "scholarship_information",
+      "sha256": "5f941a0c845966a03208acc4b6ace3150f331ba3e2568bfa000f642d76044e4c",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:b657ea02cb42b30d3bfc6da5": {
+      "kind": "scholarship_information",
+      "sha256": "39f64605e8b92d1a39a15a5cd202017c54dd468e3136b182c1a2ea4cd2745324",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:648e0d2075d8f3f87aaf4c63": {
+      "kind": "scholarship_information",
+      "sha256": "9c6bd340b7ff12dd2df34422ca2358c1ccacb28691ef0b76cbb6e5e062fe4fcc",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:73a6a65333397486f31c13dc": {
+      "kind": "scholarship_information",
+      "sha256": "d81ea2fa912122dd21ca0b7e93ab1cffd2fad399c89bfc4bd9d5e28b46c803df",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:7a386edf43d0824e684d5282": {
+      "kind": "scholarship_information",
+      "sha256": "2e49e8bc2b377c94581d7d809d57a8ea8d8ede14e69594ed1ffe7ef9df578937",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:9e5afc3ae47e01629abd2889": {
+      "kind": "scholarship_information",
+      "sha256": "bef92ef39c9a90c50cbceae0ae03283801eb7221e6eb55485a05c5ff8c346074",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:ae8c87f607c278057a168c71": {
+      "kind": "scholarship_information",
+      "sha256": "b7892daa4f99606f63a0f42727e5150106151f1217f64c7c5d9d5156d6975a9a",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:67cf93b29667062a5d1bd701": {
+      "kind": "scholarship_information",
+      "sha256": "f9f3b99a87bd62e99eb24b7ff286b5787377b0fa153acae5d768437493d46149",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:c235ac43b52a9d7002029c66": {
+      "kind": "scholarship_information",
+      "sha256": "6f0ce9f2640c99ed92d7d28131e8e556220d9f809e893bd7682f1afded98d2d6",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:75d05dc92483c39ef8ba9d0e": {
+      "kind": "scholarship_information",
+      "sha256": "4cd997636d243e8b14f81be3c19a766cd06755720691db7d4e8bafa330c713f0",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:94efea55552665e3ba4f3af1": {
+      "kind": "scholarship_information",
+      "sha256": "b96a63dec7a6db91c13585cb449394165c5353f0b019304441c70887c0a71389",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:5b9234bdb2ef53f4d61a4e73": {
+      "kind": "scholarship_information",
+      "sha256": "d418ddf017639b3243872ccf3c1a38d1a65d95763b4e90933726a03819c4ce52",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:21aea1f6bb98af028f128693": {
+      "kind": "scholarship_information",
+      "sha256": "b6b76685ba2ae389517ad4d0535d2cb672716936d396684a9ded2a3e26a4e9e4",
+      "legacyKey": null
+    },
+    "m35b:scholarship_information:06d59b2d384c0a74c57bf058": {
+      "kind": "scholarship_information",
+      "sha256": "f1ff601c9a8e4b20d0bca146ce08d59c93e9693d35eb7ad0a621c451e6dfa13c",
+      "legacyKey": null
+    },
+    "current:scholarship_information:377b2eea8f105b71e585cd78": {
+      "kind": "scholarship_information",
+      "sha256": "881d3b459efe3d1253ecdfc8dd0cae09f5a697e25834f949abe0cb0b9e47a0b0",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e9ab6c6497af6ab58824a048": {
+      "kind": "scholarship_information",
+      "sha256": "b5ece2a6b862f95213bad88adf84c845a64936cb4f7815ba10e04ed6da9c4f5f",
+      "legacyKey": null
+    },
+    "current:scholarship_information:35175639f0ae1a200dd3f502": {
+      "kind": "scholarship_information",
+      "sha256": "40e1bc95c0fa07ac0a9cc3d78ad3619e6f48ae406f403ea36784fae54ad9cf32",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4b9d5584410cb0ca7c36416d": {
+      "kind": "scholarship_information",
+      "sha256": "72a2f6b0a04e77536e7a0ec6af18b8c06e596ff7aa8010566941927309328604",
+      "legacyKey": null
+    },
+    "current:scholarship_information:af662df42ab3a13f5f0f30c4": {
+      "kind": "scholarship_information",
+      "sha256": "2d14a84fe05729701bb51bd404307ec795381341bac1cd622ca8a817a64e6676",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0208b24377821439bb5ff55f": {
+      "kind": "scholarship_information",
+      "sha256": "86aa92e455f5b812e29dd7fa32d596a1dfffd5f0595b1866222be256e6b0ad5a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:5f4f711f5fc36cbe83173458": {
+      "kind": "scholarship_information",
+      "sha256": "b469652ae73cf11914af432247eb63ea139620ba78368c2850d84201e793e7b2",
+      "legacyKey": null
+    },
+    "current:scholarship_information:44384ef3c3906437e21efdee": {
+      "kind": "scholarship_information",
+      "sha256": "465ffd686fcd4395bd15be4b9af0db1bc9f05ced34063cd6b0d39bd5f1418192",
+      "legacyKey": null
+    },
+    "current:scholarship_information:8d82c5f06c464f9654e5c1c1": {
+      "kind": "scholarship_information",
+      "sha256": "39e205ed366078b4b17d8fe5efdcd2cddd0786a1456e76a3092c8c0cdd703978",
+      "legacyKey": null
+    },
+    "current:scholarship_information:2a61ac8a0b9a0770ea1da860": {
+      "kind": "scholarship_information",
+      "sha256": "e39de2be4b122d16cc66dc10d3a05b4cbd17166e926ab1178f9293d2536a5e30",
+      "legacyKey": null
+    },
+    "current:scholarship_information:d5872c03b4dd47c5876e42de": {
+      "kind": "scholarship_information",
+      "sha256": "8fe2ac54abf97719e8e40fa7d3b2d3ce83c2d67fde2e7308f647c10103e3d540",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e4b94a80220bb08d5039cd90": {
+      "kind": "scholarship_information",
+      "sha256": "b9c3e56e0dbc3144942fb13cb95bdb81a864c640294bcbb6a7da8115ca5e1e9c",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e8dcf817e78d4ecd9605d360": {
+      "kind": "scholarship_information",
+      "sha256": "93179bde667edf38e8f608903d388675466344302cba653260c3d0d488d2c174",
+      "legacyKey": null
+    },
+    "current:scholarship_information:84909f840d02734a1854c742": {
+      "kind": "scholarship_information",
+      "sha256": "500e31d5a19a134345e3f36241bc3a6665380d222551be50e048798e56c84337",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3d669e48b383dc38444c4308": {
+      "kind": "scholarship_information",
+      "sha256": "8c5c442314ca7e69637025e71f11ec009ce1cd7898b8ef79639784b0c9d86d10",
+      "legacyKey": null
+    },
+    "current:scholarship_information:5e37306dc1f1d124a88103e9": {
+      "kind": "scholarship_information",
+      "sha256": "6f76d84862fa06bffd5636f1008a31b29c67260f8d47db5f2be11f2c54144868",
+      "legacyKey": null
+    },
+    "current:scholarship_information:02abc4270483d958689505c5": {
+      "kind": "scholarship_information",
+      "sha256": "46b1af26180f366c353fde524759ae919df56b41be2edb1c8ac58315bd2ced11",
+      "legacyKey": null
+    },
+    "current:scholarship_information:89c4461d4bdd033fc3e525be": {
+      "kind": "scholarship_information",
+      "sha256": "53ffc92c1ae555362190ab16402eb35c7cec1c78cccaa1da787d32438daf82d0",
+      "legacyKey": null
+    },
+    "current:scholarship_information:96b6da9ecbbb61e29226544b": {
+      "kind": "scholarship_information",
+      "sha256": "2021ce876929b1d0c1b7283832f6ac889bb6fafc4bcc60ee776767e657fcd311",
+      "legacyKey": null
+    },
+    "current:scholarship_information:7c0342b9e82e108de995dfdc": {
+      "kind": "scholarship_information",
+      "sha256": "2b4940cb5fb79d2273a5691786c385c8061e2a0763a93208c4ed8ebfa0fdc7a5",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4faf2db25a50a6f224defce7": {
+      "kind": "scholarship_information",
+      "sha256": "d05afb2023d4aef67800f3148a2f7648f7ec3748fd020365cc7e5b2621122dbe",
+      "legacyKey": null
+    },
+    "current:scholarship_information:7d7023eb9d82243fa8eab46a": {
+      "kind": "scholarship_information",
+      "sha256": "e04dcbf7c13111debcf2dee40069adb3a36b23ee05642889e974080dd3358aea",
+      "legacyKey": null
+    },
+    "current:scholarship_information:12f49a738d0bba9a2a7aabbe": {
+      "kind": "scholarship_information",
+      "sha256": "a27a8788936539dc9757e9a67c42aec95d303bc39cc85db025eaef0f9293433c",
+      "legacyKey": null
+    },
+    "current:scholarship_information:82bf2ae5ac202aa5f0908995": {
+      "kind": "scholarship_information",
+      "sha256": "870ff3b3ad2df0f10cfc2ceda94c0136e9102344863dd50852ce1df740714928",
+      "legacyKey": null
+    },
+    "current:scholarship_information:6388c89c9281a2555d30e737": {
+      "kind": "scholarship_information",
+      "sha256": "45e77bde08102fe2944c957e4d659abeb1b288ef3b51dec7260fadc331fe98c3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:601527a0315c9a036bd8f5d2": {
+      "kind": "scholarship_information",
+      "sha256": "3af40f537b070d6bf58db6c5bfb6e3d7050ecf1e761652a8bff6e8f6685f3708",
+      "legacyKey": null
+    },
+    "current:scholarship_information:d74e2e1d2651d6dbad54b73c": {
+      "kind": "scholarship_information",
+      "sha256": "13a494a51d521b6e857c89d69e1cc1b1ae21a6880c0b813502dfde0b2cf527d3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:ccfae1e4542f155c6c05e9c1": {
+      "kind": "scholarship_information",
+      "sha256": "307f53deaddd7f5d6412134b2518a83c48fa8b03e95d5d7cc6dda62759f46afa",
+      "legacyKey": null
+    },
+    "current:scholarship_information:25a8715ad9fb1ada1efba2ee": {
+      "kind": "scholarship_information",
+      "sha256": "1261174d4d55556ceef9dc88e739775bd4760fb007888c8e7153cffd750b74a1",
+      "legacyKey": null
+    },
+    "current:scholarship_information:9189fe756a0430dd5302b078": {
+      "kind": "scholarship_information",
+      "sha256": "4bc598f29791b9052ad05fd0b7eb1c2bb7856f873b5108fb6a615087fd7cd226",
+      "legacyKey": null
+    },
+    "current:scholarship_information:70d742c7d6c7474b270e14aa": {
+      "kind": "scholarship_information",
+      "sha256": "370723b1afcdd2f3a0fc977ec01e964bf093c89d034633f9230d800d512a83be",
+      "legacyKey": null
+    },
+    "current:scholarship_information:67979cc4c8bf71f05e8aa8a3": {
+      "kind": "scholarship_information",
+      "sha256": "a02746af68184493ee41a9b4df21e93a8d0e8b8e5c29ab69b774eb3ce28ae5e4",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e8eeaa689c584a37c32a9b02": {
+      "kind": "scholarship_information",
+      "sha256": "61c3ab3e9679f97a2a2d00bb312a2f36b4b3c59e758610df4ad8fed80d597b47",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e966ff37676ce4819c544b2f": {
+      "kind": "scholarship_information",
+      "sha256": "86c6e393a0f0d353550bc58f96ded8d3ab85bef84d1ccdb342acaf055cebf32d",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4b559a7917d11568198ed573": {
+      "kind": "scholarship_information",
+      "sha256": "aa7f6b54e799d5d90aa721c9261288f5865710fbe693f9181f67286f55be7b10",
+      "legacyKey": null
+    },
+    "current:scholarship_information:9e9dc3a934bf967b1528735b": {
+      "kind": "scholarship_information",
+      "sha256": "d9d09a181896e211f6af783aaddaf3ddf4349d2090d756f854f866345bba4dd9",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c1a6c4029c30b73dc2061785": {
+      "kind": "scholarship_information",
+      "sha256": "b90324efff76faa9ac1d88b1bf8be5eae4a46cd10bab5b87a6fffa1ecdd69ab8",
+      "legacyKey": null
+    },
+    "current:scholarship_information:7b54b3b110a40a61e30f6338": {
+      "kind": "scholarship_information",
+      "sha256": "695e88d59ed7a29928d60ff587a8ba80a73f174631918125c12092ef77db88bb",
+      "legacyKey": null
+    },
+    "current:scholarship_information:ae1b32d2aff1f1af25a4ab82": {
+      "kind": "scholarship_information",
+      "sha256": "7d6cfac97566493117f11f3eabd131a0ef76fbaea83eef16f491af6874a74560",
+      "legacyKey": null
+    },
+    "current:scholarship_information:01603d8cb85262c48287bac1": {
+      "kind": "scholarship_information",
+      "sha256": "53b5a50525220d5c667b4746836e93d09d185089a8f42f6ff2d66f0e270cd9bc",
+      "legacyKey": null
+    },
+    "current:scholarship_information:815e1b37703815fc7d3d4cbf": {
+      "kind": "scholarship_information",
+      "sha256": "f9da71920b1706c665b3399ee18832a66785aba689eb15b5ff70565bb5273f43",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c114722f8ece4bc23b75a0fa": {
+      "kind": "scholarship_information",
+      "sha256": "353b4e8796d4ce7629d03bdd5351171f55cd924410364f2bab7d0e1c1ffbbe3a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:6be2c59980e9882f8c41642d": {
+      "kind": "scholarship_information",
+      "sha256": "dd7c7befb328d136e54a53a501dcebc77394b7b7fa4ef914f4f50d2aa08d66ac",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0777e4efe27f719f31d3399b": {
+      "kind": "scholarship_information",
+      "sha256": "15edcb15077700f992497a2d097bf415819af44b759ef2324b8a9d2d04fa23b3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:1f10bc7c2aab071f4726931d": {
+      "kind": "scholarship_information",
+      "sha256": "28a90e0da8ac5dc5a1be463912a202ca1af503e7a8cf1f1f9027c7e4b55027cf",
+      "legacyKey": null
+    },
+    "current:scholarship_information:b86d77dc85525a5e65b49870": {
+      "kind": "scholarship_information",
+      "sha256": "dd465c04813daa47a0ee598d5396c7b005e672a3dfd4f3fb7863ca33146f7b0d",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3ef30f1312d08c8d0ce5d2c3": {
+      "kind": "scholarship_information",
+      "sha256": "4732e4cef60edef418611e312268572efc781aa8fd8c5bf7b717a4f12bebfc82",
+      "legacyKey": null
+    },
+    "current:scholarship_information:314231db89a13f2142f953df": {
+      "kind": "scholarship_information",
+      "sha256": "a42a1788cffa36b380dff01f114abacf431394038d093475f18c466c8ab1e7d3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:5ef1a4c12970f42875a5852b": {
+      "kind": "scholarship_information",
+      "sha256": "4081396ebee7b632c35d6e94ced57b31de7b262182d069bd7480a1447db3b6ab",
+      "legacyKey": null
+    },
+    "current:scholarship_information:395386b8091349d3550deb69": {
+      "kind": "scholarship_information",
+      "sha256": "3f295032ca267e553f96eb118c6529ae1e7feba057ca0fea08c9b82f4edbb6c6",
+      "legacyKey": null
+    },
+    "current:scholarship_information:ce9e3c4a5f7eab181e7c3fb7": {
+      "kind": "scholarship_information",
+      "sha256": "77abb248afb463cb313676fa3be54fa7b5fc34e975c4aaee91547c7f36ffa2b2",
+      "legacyKey": null
+    },
+    "current:scholarship_information:63f212a6f5b0196eaeb3e0e0": {
+      "kind": "scholarship_information",
+      "sha256": "10d0d132493ded878a23f5fba1eeae16a1452ae7a95ebe51fe7223a6500af917",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3057995de510770ad48fc3d3": {
+      "kind": "scholarship_information",
+      "sha256": "0be0ea2e33a487562d30c0cf9a96142cd5922629548a64faf5e3d1cd2c33034a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:43d336f663c5f55476d15b02": {
+      "kind": "scholarship_information",
+      "sha256": "f567bcfd6ac379c47a2475292cb34edcb72c4dcf1db1f62444d984b1be3d9043",
+      "legacyKey": null
+    },
+    "current:scholarship_information:13841468c07aa7fcb40c65d5": {
+      "kind": "scholarship_information",
+      "sha256": "3b04df83f83ce232187f7c582c26313b13ce4fc8cf1b6a1057e451b6482f608c",
+      "legacyKey": null
+    },
+    "current:scholarship_information:714d443a6902b5e77e5496f6": {
+      "kind": "scholarship_information",
+      "sha256": "70e05f1b5d1b6925cdc150e5f6ec50350868e794eb19f89ca9c52413e0891a36",
+      "legacyKey": null
+    },
+    "current:scholarship_information:031e34af43687740e3e63967": {
+      "kind": "scholarship_information",
+      "sha256": "886e8e6344752683c618ff1342d4ea7a38199fa9d1fb7b10b9996878c0e43c83",
+      "legacyKey": null
+    },
+    "current:scholarship_information:6230db0d8b4e4e19257ada87": {
+      "kind": "scholarship_information",
+      "sha256": "ac4027fc0d5c18cdf6004da6adf8c802c1cc3fd0faa2c5a7cbbc0183f126a44f",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0e379da87c3b72e2418a1e6a": {
+      "kind": "scholarship_information",
+      "sha256": "7b681cff829e55f7597932a3c05638fd81112f5408259140bf8328c14d8e6a4e",
+      "legacyKey": null
+    },
+    "current:scholarship_information:97312ceff8c245524e79abfc": {
+      "kind": "scholarship_information",
+      "sha256": "b416ab240e7d705023f8f3dca8181592b676f654b4de3900c0a7ef1ec3bf95ec",
+      "legacyKey": null
+    },
+    "current:scholarship_information:ad39b2e799b2ef49d12a244f": {
+      "kind": "scholarship_information",
+      "sha256": "a2886704bda54fe1f7da01767d9d683d5d99b9f54e898b2bc440aa2f0e365959",
+      "legacyKey": null
+    },
+    "current:scholarship_information:2822e820cf7cf69492b7ec3b": {
+      "kind": "scholarship_information",
+      "sha256": "2a392ff0c7bf3953668105db8a2e72d95f9839b07983a58152ae7b707da1c60e",
+      "legacyKey": null
+    },
+    "current:scholarship_information:9389c0d9323e20a0bf3ea9d9": {
+      "kind": "scholarship_information",
+      "sha256": "955a2e749674e0bc9247b86d335003442c2c59604caf05c27e86a1c145e374e2",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3154bbc58e542d8e836030be": {
+      "kind": "scholarship_information",
+      "sha256": "7fe8eba1999c0ad11245a648cf621db75dbe48932b5071a558017583e83bc933",
+      "legacyKey": null
+    },
+    "current:scholarship_information:7ea41e5e844373f1f18af6ea": {
+      "kind": "scholarship_information",
+      "sha256": "83ae322d3e036aa5f7fb7b21c035ada622bff54446772942669646486a50755a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:13e38cac33837a74b70c563f": {
+      "kind": "scholarship_information",
+      "sha256": "f0778b3982081e34c17e870aea206daa02b4dbe5e6baa13d96fdecd3ebceb377",
+      "legacyKey": null
+    },
+    "current:scholarship_information:013f73655110b8c2c603048e": {
+      "kind": "scholarship_information",
+      "sha256": "38a933c2cbb035884f16ff8ec1e0cbf81c3b95b46230cfee9db26a11d027d0f6",
+      "legacyKey": null
+    },
+    "current:scholarship_information:094bb7dfb11e67ef4cc15c5c": {
+      "kind": "scholarship_information",
+      "sha256": "850ed1952c0e0d7052becc43da3e6fad384da56016c65972ba7b4286d1c1b71a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:451be92c3311548208ef58d4": {
+      "kind": "scholarship_information",
+      "sha256": "8ade5e1aaec3a085167af3adf9111224bbb1ad172a0ac5ffca016ce3bebb93ac",
+      "legacyKey": null
+    },
+    "current:scholarship_information:5fcbecb058e5d4f774c7b0e0": {
+      "kind": "scholarship_information",
+      "sha256": "06dba05784dfdcbed3032d6bc9dea2421608a32cb7730e12f6f718cccd4c5f13",
+      "legacyKey": null
+    },
+    "current:scholarship_information:8ed10204c4bc6de2971b0d06": {
+      "kind": "scholarship_information",
+      "sha256": "cdc4e2c58d7679be7324c6af13a99d7382f26802429bdd496e83852d7af4017e",
+      "legacyKey": null
+    },
+    "current:scholarship_information:979eb93a81e9ee84966f10ea": {
+      "kind": "scholarship_information",
+      "sha256": "a3ebced8ef1cd10646dc520ba197ba660795eb75915a7ac0f521895902c6ff9b",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0f5227af5cd461717d938a98": {
+      "kind": "scholarship_information",
+      "sha256": "d4d5ccc635c6811574c2f8e2de3d1a1e6c97a633c71c94e5f5e1e59066d7837b",
+      "legacyKey": null
+    },
+    "current:scholarship_information:20d68bf29926e59bca83fc20": {
+      "kind": "scholarship_information",
+      "sha256": "945d4e5ef84a082e23176dd19ef992bca1fb3b5c06b198ab5b062dd937a3fc8e",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4084e76cbcc8f2bc0630cb30": {
+      "kind": "scholarship_information",
+      "sha256": "86a95bd358e145d1e2851eb7331a9e88263ea479b3eeec2dbb09c889bb56cbb9",
+      "legacyKey": null
+    },
+    "current:scholarship_information:8e944af9081f1b458a48e1d0": {
+      "kind": "scholarship_information",
+      "sha256": "de274305d943ba214f891cbdaf5410aa8da39057bf08d9c1c3c8472f04dc2d33",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4f551fddede0733c716cfe4b": {
+      "kind": "scholarship_information",
+      "sha256": "817bc91ceb29c12d34d4f1d3b728b006bac5246c25fe8551cb89bc3ec796fca8",
+      "legacyKey": null
+    },
+    "current:scholarship_information:20b569007a6a2c18cc36868e": {
+      "kind": "scholarship_information",
+      "sha256": "a156f61d5c6eff3d9d2489213578722f10c930a5cd3eef01be3a611628648be0",
+      "legacyKey": null
+    },
+    "current:scholarship_information:58b2b4400f313a814295bd72": {
+      "kind": "scholarship_information",
+      "sha256": "3d07fcd9c7b10fb253197fb628bfde3d42ffcc1b9684ccc85456e2dd2a164211",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0ebd76e215977333db56dee0": {
+      "kind": "scholarship_information",
+      "sha256": "8c8bc370886ce96caddda6e223ea3da16794f4e1e7aae7e697dc89cefa8cc4b4",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c8a7ea65e1b859143e885f07": {
+      "kind": "scholarship_information",
+      "sha256": "fd84b7345bc1de2e7251ebbdb6dd9b21b6b8cb17ccf983096157ebe7d22d890a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:1c86bd393daff08cc77873bd": {
+      "kind": "scholarship_information",
+      "sha256": "8dcf1926771335807512bfd4c7bb481cf8be6fd3d51b337abc4abeb1680f5ec1",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c31eea32ff0bfedc83fe8fe4": {
+      "kind": "scholarship_information",
+      "sha256": "4751ee21c361d291737364275c34f46e60a964eca3e5747f30f7efe2a0525a82",
+      "legacyKey": null
+    },
+    "current:scholarship_information:439e7ede6d758412e305d128": {
+      "kind": "scholarship_information",
+      "sha256": "bc07b4b6dd11a8204a5c4bca3ef1dc577d0c8af166b623b674a3fd887a97ffc3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:0acf9167d5a652c302e411e4": {
+      "kind": "scholarship_information",
+      "sha256": "470e98e9b17157f0d5077f887b241237574ac0c82c66cf4ae64b424dd6644152",
+      "legacyKey": null
+    },
+    "current:scholarship_information:d53e938ebb77eede07d91e4f": {
+      "kind": "scholarship_information",
+      "sha256": "b15a94485c5a3330d7647f82a4ead1a9e51acbd971e3ca4b591a7537f9309a63",
+      "legacyKey": null
+    },
+    "current:scholarship_information:4b165300fdbee9a4bfd8740c": {
+      "kind": "scholarship_information",
+      "sha256": "52fa9509ad5c674b18e8c56e7c81ac3cff979827dc39ae0b90f6bc4c803f3bda",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c439556c3eb7eb28299946c8": {
+      "kind": "scholarship_information",
+      "sha256": "e54e95353b2ce8e7812889f9e7c2325d8449b4557be3992ba62d2fcfb3ad906a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:f6da24e39e7a774bd74c1435": {
+      "kind": "scholarship_information",
+      "sha256": "2a9a83fd66e263846998881c64bc5fabff59ded2c55dd57ef332105c50faf234",
+      "legacyKey": null
+    },
+    "current:scholarship_information:b7c67b4990e21cb1e7ef2e21": {
+      "kind": "scholarship_information",
+      "sha256": "593bf16204cd6e5705a0e185baaab904f5863fc65bb85f6b08ff0fdce993311a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:12c74db31f642fea416be7c5": {
+      "kind": "scholarship_information",
+      "sha256": "0ea53456bb23813556c24b256591525c0fdcfa379569e6fe79425c39662e7787",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c6bd28b717854712e3c5d7be": {
+      "kind": "scholarship_information",
+      "sha256": "7dc70d2d5b5ac3bb48276cb516d95630920370624b1203d108b9432618982f74",
+      "legacyKey": null
+    },
+    "current:scholarship_information:92fd64794cd176f44c1fd2b8": {
+      "kind": "scholarship_information",
+      "sha256": "fd3a9837b7673fef701a5a2136042e2936b8ba55329b498403275a6a0f2b17e3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:1d51796688bfc307fc827abc": {
+      "kind": "scholarship_information",
+      "sha256": "5796fa722d204a24ddd020ed2647279e6efdbe04f2951844af877746c373cd8d",
+      "legacyKey": null
+    },
+    "current:scholarship_information:170fb48cf0a201b9292ac265": {
+      "kind": "scholarship_information",
+      "sha256": "0a5efc96fdc59471a8ffab440cb651bbd5d92165a93f266d91a1e3e3dad63966",
+      "legacyKey": null
+    },
+    "current:scholarship_information:d7d295986c0b243c438390ae": {
+      "kind": "scholarship_information",
+      "sha256": "964781f3623697433a23d0dd426605461a8d8e6d4d82296538a49aeb74eba7ef",
+      "legacyKey": null
+    },
+    "current:scholarship_information:b7f63f4b33af12382e9c52d3": {
+      "kind": "scholarship_information",
+      "sha256": "78602717f8c4bcab0c51915ee06b1fcd1fed2790e26fed77be6210e74a7a7137",
+      "legacyKey": null
+    },
+    "current:scholarship_information:842af188d6b19b5a55e377fe": {
+      "kind": "scholarship_information",
+      "sha256": "86d3955c3ceef405a986f77af3ff1fef469780751c5796b29ce5a956d2026ac1",
+      "legacyKey": null
+    },
+    "current:scholarship_information:b4353bcccb46cbcdfa5b5f25": {
+      "kind": "scholarship_information",
+      "sha256": "dbec9aaf2d0c09e6f9ba569306ba9fbf49443db71f3693a12f84b375c02937a4",
+      "legacyKey": null
+    },
+    "current:scholarship_information:32e234d557f1e6ffaca8aba3": {
+      "kind": "scholarship_information",
+      "sha256": "f2dae4fba99c01a350206e57d35d0ca77bda056202d17232f5f348f13d698270",
+      "legacyKey": null
+    },
+    "current:scholarship_information:058666c4aafea3e2c07336cd": {
+      "kind": "scholarship_information",
+      "sha256": "b713d1ca6caae48363023132e8a044d3d26a551c17622757a8489ac4e8176820",
+      "legacyKey": null
+    },
+    "current:scholarship_information:833b8dd7c44907a738b9670e": {
+      "kind": "scholarship_information",
+      "sha256": "b87489bc9033e37940d1fef062c824208e6b40d29b59fb20fdac37bbfeb60ba3",
+      "legacyKey": null
+    },
+    "current:scholarship_information:7cf49f6f0c2a468fdefe6861": {
+      "kind": "scholarship_information",
+      "sha256": "271743c09ba19906e743d4907998a5d066bfa3b7a6711d8d7eb2e508d4ecaebe",
+      "legacyKey": null
+    },
+    "current:scholarship_information:2c12cff429301b70e0d0a0b4": {
+      "kind": "scholarship_information",
+      "sha256": "362e99ecffc666c8be93dfbcf5a402964a175763ba5560f4fd4e4f84dcb42df4",
+      "legacyKey": null
+    },
+    "current:scholarship_information:68ee7af9e4c21d28f3730d28": {
+      "kind": "scholarship_information",
+      "sha256": "5fea1d4c2ab655f3807a4de3f63da3db12e102e770395047d81c1d48cfe8885a",
+      "legacyKey": null
+    },
+    "current:scholarship_information:f5faacaa4e6a6df5074b87fa": {
+      "kind": "scholarship_information",
+      "sha256": "61515f6d3c6712a933aa410b0602812455ff18903421eb73abd604a26b74d174",
+      "legacyKey": null
+    },
+    "current:scholarship_information:ed3692d42b52c2c5fd04570a": {
+      "kind": "scholarship_information",
+      "sha256": "4df713d34f2984d15ccfb8b2256951488365cc27bf5bafe3c8331bac2be0a09d",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3edff627596fb4d5f9ec325e": {
+      "kind": "scholarship_information",
+      "sha256": "397dc0d7f39c6cc8b93f24e2b5099986855909c9e1a2ed8b32ba60de50dff058",
+      "legacyKey": null
+    },
+    "current:scholarship_information:438c46e7b7f9ee6fae944a2b": {
+      "kind": "scholarship_information",
+      "sha256": "96766b528833302588ff7f93cf72d51f04ae5522564397ff4121e46d203453ac",
+      "legacyKey": null
+    },
+    "current:scholarship_information:e7c33c836338b8cc43269aa9": {
+      "kind": "scholarship_information",
+      "sha256": "c87bb1ac290c42d39d2a36701cca0049d06f4cdf0a43773614fc4d41cd610c09",
+      "legacyKey": null
+    },
+    "current:scholarship_information:abb6b8cff4dfc43f758fd54d": {
+      "kind": "scholarship_information",
+      "sha256": "cc03049167850dca3373a2c0e01f52b6ebe713fe68224c3605d8a58441074515",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3c8eff66386d497f01d8d562": {
+      "kind": "scholarship_information",
+      "sha256": "cbb14263abefa77deafc9df18c87c4df0a8773ba0500af66462c45c611edf466",
+      "legacyKey": null
+    },
+    "current:scholarship_information:eebe290ec52c69f31f15409d": {
+      "kind": "scholarship_information",
+      "sha256": "6810432c8d1a22377234b3a546e081dea36c8cb58141579f216d8fa3dbd4c0b0",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3b9bdbf74c5f0f9fb04d974c": {
+      "kind": "scholarship_information",
+      "sha256": "315f495f36bd45ec2f6a2ef065f15b28c6a3d6bdfdffb1862bb5feb099594c49",
+      "legacyKey": null
+    },
+    "current:scholarship_information:f6003a6cf9728c83795fa1ed": {
+      "kind": "scholarship_information",
+      "sha256": "6b312313682f65a4748a8102be3a28024cd0732b94eae02d9bcafec99cd90d50",
+      "legacyKey": null
+    },
+    "current:scholarship_information:20227fcb2a97086e6f5c5f21": {
+      "kind": "scholarship_information",
+      "sha256": "1d7929ff3a6b37e704d36d2f2475b11394af61ad0c9e183509ef8208eecc5c8b",
+      "legacyKey": null
+    },
+    "current:scholarship_information:3947dfce175a8d6b3be0fe16": {
+      "kind": "scholarship_information",
+      "sha256": "82d7ed86766ff1580bf0f4d8360dd2187bad73289866f1e51616efadd3aa80a0",
+      "legacyKey": null
+    },
+    "current:scholarship_information:c3576bdbdc33d370b3c2c77c": {
+      "kind": "scholarship_information",
+      "sha256": "e4d16c1f2169951e51c774579989b33613214118b3a9ed8521b63cb67d10ea43",
+      "legacyKey": null
+    },
+    "current:scholarship_information:281180ec8118dd0bf0021d1e": {
+      "kind": "scholarship_information",
+      "sha256": "3e502147ff8fee3e8f96081639ed9ef275cd7ffe7de22ee5cba524f845c2e319",
+      "legacyKey": null
+    },
+    "current:scholarship_information:10e18394ba1fae4706d4feb0": {
+      "kind": "scholarship_information",
+      "sha256": "e7b3b2a8ca8ac22b071fe41050714969a0956e2132e5bb2ceab6a0a40de71bd4",
+      "legacyKey": null
+    },
+    "m35b:financial_assistance:29b10caa710c298317492dcf": {
+      "kind": "financial_assistance",
+      "sha256": "de2808d94fcae2f1c84de872b42ec796f47aee420e5be70b3f6b6df531d6b1c4",
+      "legacyKey": null
+    },
+    "m35b:financial_assistance:3ec2a186fd00eef6b40e1ffb": {
+      "kind": "financial_assistance",
+      "sha256": "3495b3101e424991d22f8c17223b7adddf91f93344e134aebf7e6a5d009898fe",
+      "legacyKey": null
+    },
+    "m35b:financial_assistance:474e83f6a1887ba5a7bc7773": {
+      "kind": "financial_assistance",
+      "sha256": "fb0c05546db00f1c77ca7c3c830ead230e51279a462b57eb31ce17bd69b5ea21",
+      "legacyKey": null
+    },
+    "m35b:financial_assistance:f4bd34c77d895824626a846f": {
+      "kind": "financial_assistance",
+      "sha256": "82cc0b79d8d4a34493d0dd9ec6fea451691693518fd186a9c2efdecc54c94fb0",
+      "legacyKey": null
+    },
+    "m35b:financial_assistance:bf687e4127a06a719eccaad5": {
+      "kind": "financial_assistance",
+      "sha256": "1774bd3a428a7d32007cb3441aa120333a94792d02cc874b135b2811dcec65a6",
+      "legacyKey": null
+    },
+    "current:financial_assistance:f8c4f47446011ca9797ae16d": {
+      "kind": "financial_assistance",
+      "sha256": "3aca360c1082b9c72575f536ffb6bbc0f68862160c08b75cc68f21bdee161821",
+      "legacyKey": null
+    },
+    "current:financial_assistance:56b88caee7870f4b96a70104": {
+      "kind": "financial_assistance",
+      "sha256": "815e3bce480020cf52e628ca33050a9241b317626bb26ce38a8dd7306664958e",
+      "legacyKey": null
+    },
+    "current:financial_assistance:4bcd80ab3318e18f950e42b0": {
+      "kind": "financial_assistance",
+      "sha256": "8c31aea9e875b645132c4274887529d9be20981c5a2a46a25e75897116fabd49",
+      "legacyKey": null
+    },
+    "current:financial_assistance:20476c721a92530a36cf54d3": {
+      "kind": "financial_assistance",
+      "sha256": "fec438ee029958d314836fbcc8ca70b21919099eb341faf5eec35f1c7214617a",
+      "legacyKey": null
+    },
+    "current:financial_assistance:2bf3b5b0a8573e5027b9af57": {
+      "kind": "financial_assistance",
+      "sha256": "75dfa1e1f7488e48d281a00698dde79f16f500a7ab34d032e64fe11f66f5137d",
+      "legacyKey": null
+    },
+    "current:financial_assistance:7a55a69fa049e2177cafc04d": {
+      "kind": "financial_assistance",
+      "sha256": "95e851eb96efada94823eb81744656d57e3df46277c7fb0317efb67b8166542c",
+      "legacyKey": null
+    },
+    "current:financial_assistance:e80a5594a539a2df311926d6": {
+      "kind": "financial_assistance",
+      "sha256": "6227019a83f891ab473868d4eb128f6788532b7a38f49c2a3d6cb5320f74f6cb",
+      "legacyKey": null
+    },
+    "current:financial_assistance:d0b79c8aac5fce4079d65ee5": {
+      "kind": "financial_assistance",
+      "sha256": "1a2241536d3a0797b580533a9e1f602f00671049f46f7ec2c6695795cef819a0",
+      "legacyKey": null
+    },
+    "current:financial_assistance:915785c1213b9aa3f0a6c9c3": {
+      "kind": "financial_assistance",
+      "sha256": "e7050c60584b5b75d626fcbcf83ebd042e3f421b6474118a50bc2b6748b0a599",
+      "legacyKey": null
+    },
+    "current:financial_assistance:0665a31876a29542dbf9110b": {
+      "kind": "financial_assistance",
+      "sha256": "100f84a054997dbebfcd5d94731703a1054f8a2f67a7013fdb3aed53ac1c79b2",
+      "legacyKey": null
+    },
+    "current:financial_assistance:53658d97d78f7a20978dd7f8": {
+      "kind": "financial_assistance",
+      "sha256": "95106c0d569952077bd85c0693c3f406110a86cec67a60f691ef1e7c0f0b4f20",
+      "legacyKey": null
+    },
+    "current:financial_assistance:8709fc06fb8c2622d5245f88": {
+      "kind": "financial_assistance",
+      "sha256": "7917dc0825bb9b8fc559db1bda3a5caf89bc8610e654aeb2b2a95f90909e71ae",
+      "legacyKey": null
+    },
+    "current:financial_assistance:86af85e5065dfe254fe6ca03": {
+      "kind": "financial_assistance",
+      "sha256": "9747c041597ad55fccff97a3bc5005e40337a5f364ac27a423b5226c48311618",
+      "legacyKey": null
+    },
+    "current:financial_assistance:514a4a4aaed81e499a712077": {
+      "kind": "financial_assistance",
+      "sha256": "0fc4e384c78e417f3af7438a757416c9edde0397df833c19b564d98ce8b8f979",
+      "legacyKey": null
+    },
+    "current:financial_assistance:72101293f0be5a81b8adaa31": {
+      "kind": "financial_assistance",
+      "sha256": "c17489a0391315cdb05b8cbef1ad0f209d90bfd5a34430b5c26c61cba14ae348",
+      "legacyKey": null
+    },
+    "current:financial_assistance:082dafac9726ef6b63e96e19": {
+      "kind": "financial_assistance",
+      "sha256": "07d7b381dd7a9237bdbc61bcd1c1654b567168e945287d950b2f7e4613528534",
+      "legacyKey": null
+    },
+    "current:financial_assistance:7f602b123b7efbf5cdaeaf36": {
+      "kind": "financial_assistance",
+      "sha256": "f91d83a2df395ed094f48cb9d8a1c8b4085585b57358b135dc0f59e49ed9b390",
+      "legacyKey": null
+    },
+    "current:financial_assistance:85002bf9f972d3ed94c4b34a": {
+      "kind": "financial_assistance",
+      "sha256": "321b98e583edfceb20926a1d427e54723bc90cb37055a5b5acc147f0d9b6d056",
+      "legacyKey": null
+    },
+    "current:financial_assistance:4374bdd47d2d179a31fedd58": {
+      "kind": "financial_assistance",
+      "sha256": "8d5040e7869e0535aae5fe1945fcfe877c754a06bc1da52962ddba283c4c8a46",
+      "legacyKey": null
+    },
+    "current:financial_assistance:358d1a9354b242a28979f238": {
+      "kind": "financial_assistance",
+      "sha256": "f833b58930ccf3fd43427cedeae6826a3301733c6c77764031ca0d50b2d31910",
+      "legacyKey": null
+    },
+    "current:financial_assistance:6a16a34a2dcccbf255026f39": {
+      "kind": "financial_assistance",
+      "sha256": "8d21c7d3c6c31635a3a32220e5b3f238aa3ff25053190f5517666b785e53315f",
+      "legacyKey": null
+    },
+    "current:financial_assistance:a6be9a5b183222b4f2e16c3e": {
+      "kind": "financial_assistance",
+      "sha256": "1c7bad3baf112e575a81899a6dc44789b4caa5ff44692a4d84f5edc30f91cf69",
+      "legacyKey": null
+    },
+    "current:financial_assistance:8decd0bad02377a691474a34": {
+      "kind": "financial_assistance",
+      "sha256": "d4302b928e2f5e80b58ff15d5938c07cf2ee68a6388ac5cc60a1b97619dc95ec",
+      "legacyKey": null
+    },
+    "current:financial_assistance:b8e143c3abb8a669436dabae": {
+      "kind": "financial_assistance",
+      "sha256": "d33d907cbf610cde36e2a91bd299dad1c7dddd69a7283b3cb1cbe3bcff252aad",
+      "legacyKey": null
+    },
+    "current:financial_assistance:41efbd06028b794b06dcc58f": {
+      "kind": "financial_assistance",
+      "sha256": "6feb53e41a44b0835e84d2f1a6ec0970c97f69807acc4b0eab54fffc1a1052e6",
+      "legacyKey": null
+    },
+    "current:financial_assistance:53106358d3a23ab777838dc3": {
+      "kind": "financial_assistance",
+      "sha256": "e824ec6c1d438e0fab757be9692e6377a80810900a6f7c716200736796407baa",
+      "legacyKey": null
+    },
+    "current:financial_assistance:560b936de2879c55ff51d33b": {
+      "kind": "financial_assistance",
+      "sha256": "f4e2c8686d80b1789431bcb81218e0ebf58068c073cddb3d13d4385ede437cc9",
+      "legacyKey": null
+    },
+    "current:financial_assistance:5cf3c6271cfa077a902e57ed": {
+      "kind": "financial_assistance",
+      "sha256": "104c519330d65037d92e3414e90e11b01ca032539d4e68502e0f0b4446ce840a",
+      "legacyKey": null
+    },
+    "current:financial_assistance:207d123a73efe2074f2be0ed": {
+      "kind": "financial_assistance",
+      "sha256": "b95ff9f29e02f3a92157943022961760a7f7b1efca4c81598a8bf2cbfd0c9feb",
+      "legacyKey": null
+    },
+    "current:financial_assistance:f86ebd5a41b782eef52d791d": {
+      "kind": "financial_assistance",
+      "sha256": "a0dd35ef4f74d9855036395120d1e37b72217bab1542e91ab1d6827e695638fe",
+      "legacyKey": null
+    },
+    "current:financial_assistance:dce1f16e6cb0283d308fc6bb": {
+      "kind": "financial_assistance",
+      "sha256": "21b32875e803ccb5332ae79a4ca9ac4ef15954e81e6b0a3d7ad35ddb3e214d20",
+      "legacyKey": null
+    },
+    "current:financial_assistance:661553c4bc1b9cd6539cda0f": {
+      "kind": "financial_assistance",
+      "sha256": "ddb2f2822ac6b3a222ffc89678d0eb6a2cfa7dba3f186844ea83ab2b8c9b1e00",
+      "legacyKey": null
+    },
+    "current:financial_assistance:51ec05327909beba36e9ffd5": {
+      "kind": "financial_assistance",
+      "sha256": "d32ce6e1b1da1e527c3698282c6e31d46aab3f8520bf592a0bf1ebf680c9fe09",
+      "legacyKey": null
+    },
+    "current:financial_assistance:fc3a978750dd4e6fd64116fd": {
+      "kind": "financial_assistance",
+      "sha256": "1c95c7819f75f40177dc5ab9dd8a21af6f387690b35075215377f37d4e55577e",
+      "legacyKey": null
+    },
+    "current:financial_assistance:762c186725092ff6ffcbac6a": {
+      "kind": "financial_assistance",
+      "sha256": "09805c622316d5b4768f2896541bf26b65487649d86be7253edf312a3136787e",
+      "legacyKey": null
+    },
+    "current:financial_assistance:09ebc8a2d01a5ad4afed52b1": {
+      "kind": "financial_assistance",
+      "sha256": "61eedfba454ccff088e6b0a9bf4007918e95cc24cff2320b83746f1fa485878e",
+      "legacyKey": null
+    },
+    "current:financial_assistance:b5e2440a58a31c6580a60458": {
+      "kind": "financial_assistance",
+      "sha256": "e6bbd8c19b858db264d06bd5f4447e3b5939f1ae3aff6baedf7026d1a96d3bab",
+      "legacyKey": null
+    },
+    "current:financial_assistance:b18f9109d069a8e4200d220b": {
+      "kind": "financial_assistance",
+      "sha256": "ddb1555529edd69a859306a60c13e4306c205f0c9979fdec5bfec07bdae4aab8",
+      "legacyKey": null
+    }
+  }
+}

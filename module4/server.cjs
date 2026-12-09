@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),{pathToFileURL}=require('node:url'),path=require('node:path'),H=require('../integration/lib/http.cjs');
+const express=require('../module3/node_modules/express'),{createDb}=require('../integration/adapters/campus-db.cjs');
+async function start(){const source=fs.readFileSync(path.join(__dirname,'source/api.js'),'utf8');if(!source.startsWith("import { Router } from 'express';"))throw Error('Pinned campus API shape changed');const uri=pathToFileURL(require.resolve('../module3/node_modules/express')).href;
+ const {createRouter}=await import('data:text/javascript;base64,'+Buffer.from(source.replace("import { Router } from 'express';","import express from '"+uri+"';const {Router}=express;")).toString('base64'));
+ const app=express();app.disable('x-powered-by');const limit=H.limiter({limit:180});
+ app.use((req,res,next)=>{try{H.boundary(req,3204,['http://127.0.0.1:3200','http://localhost:3200']);limit(req.socket.remoteAddress);const t=H.target(req.url);if(t.path==='/api/module4/health'&&req.method==='GET'&&!Object.keys(t.query).length)return H.send(res,200,{module:'module4',ready:true,classification:'synthetic_academic_demo',databaseConnected:false});
+ const allowed={'/api/module4/facilities':['campus','category','q'],'/api/module4/accommodation':['campus','budget','distance','roomType','amenities'],'/api/module4/accommodation/compare':['campus','ids'],'/api/module4/student-life':['campus','type','category','q']};
+ if(!allowed[t.path])H.fail(404,'NOT_FOUND');if(req.method!=='GET')H.fail(405,'METHOD_NOT_ALLOWED');if(Object.keys(t.query).some(k=>!allowed[t.path].includes(k))||Object.values(t.query).some(v=>v.length>200)||t.query.campus&&!['Kampar','Sungai Long'].includes(t.query.campus))H.fail(400,'INVALID_QUERY');H.headers(res);
+ const json=res.json.bind(res);res.json=data=>json(Array.isArray(data)?{module:'module4',classification:'synthetic_academic_demo',records:data,notice:'Pinned campus reference demonstration, not independently verified current facts. Rents and availability require confirmation.',campus:t.query.campus||null}:data);next();
+ }catch(e){H.failure(res,e)}});
+ app.use('/api/module4',(req,res,next)=>createRouter(createDb(req.query.campus))(req,res,next));app.listen(3204,'127.0.0.1');return app;
+}if(require.main===module)start().catch(()=>{console.error('Campus demonstration startup failed.');process.exitCode=1});module.exports={start};
