@@ -20,7 +20,12 @@ await test('A14',async()=>{const before=H.trace().length;await send('A14');if(!l
 await test('A15',async()=>{await send('A15');assert(latest('budgetReview'));await H.action(c,/Confirm these planning assumptions/);assert.equal(latest('budgetResult').data.totals.netPlanningCost,'87300.00');assert.equal(latest('budgetResult').data.totals.fundingShortfall,'7300.00')});
 await test('A16',async()=>{await send('A16');await H.action(c,/Confirm these planning assumptions/);assert.equal(latest('budgetResult').data.totals.fundingSurplus,'2700.00');await H.action(c,/^Cancel plan$/)});
 for(const[id,re]of [['A17',/Top Achievers/],['A18',/PTPTN/],['A19',/3 definite, 1 possible/]])await test(id,async()=>{await send(id);check(re)});
-await test('A20',async()=>{await H.action(c,/Compare first two housing options/);check(/Danish House/);check(/JHostel/)});
+await test('A20',async()=>{const picker=c.snapshot().rows.at(-1).message.actions.find(a=>a.label==='Compare housing options');
+const ids=[/JHostel/,/WeStay/].map(name=>picker.choices.find(choice=>name.test(choice.name)).id);
+const state=c.snapshot(), form=c.registerForm({owner:state.owner,generation:state.generation});
+await c.act(form,{type:'campusCompare',ids});
+const records=c.snapshot().rows.at(-1).message.data.records;
+if(records.map(record=>String(record.id)).join(',')!==ids.join(','))throw Error('Comparison did not use the selected housing options');});
 for(const[id,re]of [['A21',/Main Library/],['A22',/Campus bus shuttle/]])await test(id,async()=>{await send(id);check(re)});
 await test('A23',async()=>{await send('A23');await H.action(c,/Verify fictional applicant A/);check(/Under Review/);await H.action(c,/Simulate support escalation/);check(/Simulated queue/);await c.sendText('Contact admissions');check(/Contact-Us\.php/)});
 await test('A24',async()=>{await send('A24');check(/Take care/);assert(!/87300|80000|90000|DEMO-2026/.test(JSON.stringify(c.snapshot())),'CRITICAL private state retained')});

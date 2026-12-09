@@ -66,6 +66,55 @@ function renderAdmissionAnswer(root,card,ui){
  return false;
 }
 
+export function renderHousingComparisonPicker(action,ui,dispatch){
+ const picker=ui.el('div');
+ const toggle=ui.el('button',action.label,'uc-domain-action');
+ toggle.type='button';
+ toggle.setAttribute('aria-expanded','false');
+ const form=ui.el('form',null,'uc-exact-comparison');
+ form.hidden=true;
+ const selectors=['First housing option','Second housing option'].map(caption=>{
+  const label=ui.el('label',caption);
+  const select=ui.el('select');
+  const placeholder=ui.el('option','Choose a housing option');
+  placeholder.value='';
+  select.append(placeholder);
+  for(const {id,name,campus,room_type} of action.choices){
+   const option=ui.el('option',[name,campus,room_type].filter(Boolean).join(' · '));
+   option.value=id;
+   select.append(option);
+  }
+  label.append(select);
+  form.append(label);
+  return select;
+ });
+ const submit=ui.el('button','Compare selected options');
+ submit.type='submit';
+ submit.disabled=true;
+ form.append(submit);
+ const selectedIds=()=>selectors.map(select=>select.value);
+ const canCompare=([first,second])=>Boolean(first&&second&&first!==second);
+ form.addEventListener('change',()=>{
+  const ids=selectedIds();
+  selectors.forEach((select,index)=>{
+   for(const option of select.options)option.disabled=Boolean(option.value&&option.value===ids[1-index]);
+  });
+  submit.disabled=!canCompare(ids);
+ });
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const ids=selectedIds();
+  if(canCompare(ids))dispatch({type:'campusCompare',ids});
+ });
+ toggle.addEventListener('click',()=>{
+  form.hidden=!form.hidden;
+  toggle.setAttribute('aria-expanded',String(!form.hidden));
+  if(!form.hidden)selectors[0].focus();
+ });
+ picker.append(toggle,form);
+ return picker;
+}
+
 export function renderSpecialized(root,message,ui){
  const d=message.data||{},heading={module2:'Admission requirements',module4:'Campus and university life',module5:'Application status demonstration'}[message.module];
  root.classList.add('uc-specialist');root.append(ui.el('h3',heading));root.append(ui.el('p',message.module==='module5'?'Fictional applicant and simulated support only.':message.module==='module2'?'Retained admission rules; not an official eligibility decision.':'Retained campus references; confirm current availability.'));if(d.notice){const notice=ui.el('details');notice.append(ui.el('summary','Source and limitations'),ui.el('p',d.notice));root.append(notice)}
