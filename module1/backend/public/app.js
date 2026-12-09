@@ -55,7 +55,7 @@ function render(state){
     form.addEventListener('submit',e=>{e.preventDefault();const ids=selectors.map(x=>x.value);if(ids.every(Boolean)&&ids[0]!==ids[1])dispatch({type:'compareProgrammes',programIds:ids});});content.append(form);
    }
    if(m.data.type==='comparison'){if(activeComparison?.id===row.id&&row.id!==dismissedComparison)comparisonPanel.replaceChildren(ui.comparison(m.data.programs));const inline=ui.el('div',null,'uc-inline-comparison');inline.append(ui.comparison(m.data.programs));content.append(inline);}
-  }else if(m.type==='specialized'){renderSpecialized(content,m,ui);
+  }else if(m.type==='specialized'){renderSpecialized(content,m,ui,dispatch);
   }else if(row.owner==='module3'&&m.type!=='mixed'){
    content.className='uc-financial';
    renderFinancial(content,m,{dispatch,sendText:text=>core.isCurrent(t)&&core.sendText(text),recordPresented:(...args)=>core.isCurrent(t)&&finance.recordPresented(...args),isBusy:()=>core.snapshot().busy});
@@ -66,7 +66,7 @@ function render(state){
   const actionHost=row.owner==='module2'&&(m.actions||[]).length?ui.el('div',null,'uc-admission-actions'):content;
   for(const action of m.actions||[]){
    if(action.type==='chooseHousingComparison'){
-    actionHost.append(renderHousingComparisonPicker(action,ui,dispatch));
+    if(!m.data?.housingDirectory)actionHost.append(renderHousingComparisonPicker(action,ui,dispatch));
     continue;
    }
    const b=ui.el('button',action.label||'Continue','uc-domain-action');b.type='button';const id=register(action);b.disabled=!id;b.addEventListener('click',()=>id&&core.act(id));

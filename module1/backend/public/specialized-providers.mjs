@@ -52,10 +52,23 @@ export function createSpecializedProviders(enabled=[]){
  async query(task,query={},signal){
  const clubs=task==='student-life'&&query.type==='clubs';
  if(clubs&&!campus)return makeMessage('module4',{text:'Choose a campus to browse its clubs and societies.'},campusActions.filter(action=>action.type==='campusSelect'));
- const remoteQuery=task==='accommodation'?Object.fromEntries(Object.entries(query).filter(([k])=>!['budget','distance'].includes(k))):query;const q=new URLSearchParams({...remoteQuery,...(campus?{campus}:{})});const r=await fetch('/api/module4/'+task+(q.size?'?'+q:''),{cache:'no-store',redirect:'error',signal:AbortSignal.any([life.signal,AbortSignal.timeout(7000),...(signal?[signal]:[])])});if(!r.ok)throw Error('Campus service unavailable');const data=await r.json();
+ const remoteQuery=task==='accommodation'?{}:query;const q=new URLSearchParams({...remoteQuery,...(campus?{campus}:{})});const r=await fetch('/api/module4/'+task+(q.size?'?'+q:''),{cache:'no-store',redirect:'error',signal:AbortSignal.any([life.signal,AbortSignal.timeout(7000),...(signal?[signal]:[])])});if(!r.ok)throw Error('Campus service unavailable');const data=await r.json();
  if(clubs)return makeMessage('module4',{...data,campus,clubDirectory:true},campusActions);
  if(task==='accommodation/compare')return makeMessage('module4',{...data,housingComparison:true},campusActions);
- if(task==='facilities'&&query.q&&Array.isArray(data.records)){const exact=data.records.filter(r=>(String(r.name)+' '+String(r.category)).toLowerCase().includes(query.q.toLowerCase()));data.records=exact}if(task==='facilities'&&query.q==='shuttle')data.text='Retained transport references only. Current routes, timetables and availability are unverified; confirm with campus services.';if(task==='accommodation'&&(query.budget!==undefined||query.distance!==undefined)){const assessed=assessHousing(data.records||[],query);data.records=assessed.definite;data.housingAlternatives=[...assessed.possible,...assessed.unknown];data.text='Filters use the complete retained rent/distance range: definite matches satisfy each inclusive ceiling for the whole range; possible matches overlap a ceiling; unknown values are not zero. '+assessed.definite.length+' definite, '+assessed.possible.length+' possible, '+assessed.unknown.length+' unknown. None establishes current availability.';}if(task==='accommodation')housingChoices=data.records||[];const comparison=task==='accommodation'&&housingChoices.length>1?[{type:'chooseHousingComparison',choices:housingChoices.map(({id,name,campus,room_type})=>({id:String(id),name,campus,room_type})),label:'Compare housing options'}]:[];return makeMessage('module4',data,[...campusActions,...comparison])},
+ if(task==='accommodation'){
+  housingChoices=data.records||[];
+  const filtered=filterHousingDirectory(housingChoices,query);
+  const comparison=housingComparisonAction(filtered.records);
+  return makeMessage('module4',{...data,...filtered,housingDirectory:{records:housingChoices,filters:query}},
+   comparison?[...campusActions,comparison]:campusActions);
+ }
+ if(task==='facilities'&&query.q&&Array.isArray(data.records)){
+  data.records=data.records.filter(r=>(String(r.name)+' '+String(r.category)).toLowerCase().includes(query.q.toLowerCase()));
+ }
+ if(task==='facilities'&&query.q==='shuttle')data.text='Retained transport references only. Current routes, timetables and availability are unverified; confirm with campus services.';
+ return makeMessage('module4',data,campusActions);
+ },
+
  act(a){
  if(a.type==='campusCompare'){if(!Array.isArray(a.ids)||a.ids.length!==2||a.ids[0]===a.ids[1]||a.ids.some(id=>!housingChoices.some(r=>String(r.id)===id)))throw Error('Retired accommodation selection');return this.query('accommodation/compare',{ids:a.ids.join(',')})}if(a.type==='campusSelect'){campus=a.campus;return this.query(last,{...filters,...(last==='student-life'&&!filters.type?{type:'clubs'}:{})})}if(a.type==='campusTask'){last=a.task;filters={};return this.query(last,last==='student-life'?{type:'clubs'}:{})}throw Error('Unknown campus action')},
  reset(){life.abort();life=new AbortController();campus='';last='facilities';filters={};housingChoices=[];campusPending=false},cancel(){this.reset()},dispose(){this.reset()}};
@@ -68,4 +81,28 @@ export function assessHousing(records,query={}){
  const interval=(value,lo,hi,starting=false)=>{const n=finite(value);if(n!==null)return[n,starting?null:n];const a=finite(lo),b=finite(hi);if(a!==null||b!==null)return[a,b];if(typeof value==='string'){const m=value.match(/^\s*(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*$/);if(m)return[Number(m[1]),Number(m[2])]}return[null,null]};
  const classify=(range,ceiling)=>{if(ceiling===undefined)return'definite';const limit=finite(ceiling);if(limit===null)throw Error('Invalid public ceiling');const[lo,hi]=range;if(lo!==null&&lo>limit)return'outside';if(hi!==null&&hi<=limit)return'definite';if(lo!==null)return'possible';return'unknown'};
  const result={definite:[],possible:[],unknown:[],outside:[]};for(const raw of records){const rent=interval(raw.monthly_rent,raw.rent_from,raw.rent_to,raw.is_starting_price===1||raw.is_starting_price===true),distance=interval(raw.distance_km,raw.distance_from_km,raw.distance_to_km),parts=[classify(rent,query.budget),classify(distance,query.distance)];const match=parts.includes('outside')?'outside':parts.includes('unknown')?'unknown':parts.includes('possible')?'possible':'definite';result[match].push({...raw,filterMatch:match})}return result;
+}
+
+export function housingRoomTypes(record){
+ return record.room_types?.length?record.room_types:record.room_type?[record.room_type]:[];
+}
+
+export function filterHousingDirectory(records,{roomType='',amenities=[],budget='',distance=''}={}){
+ const candidates=records.filter(record=>
+  (!roomType||housingRoomTypes(record).includes(roomType))&&
+  amenities.every(amenity=>record.amenities?.includes(amenity)));
+ if(budget===''&&distance==='')return{records:candidates};
+ const filters={...(budget!==''?{budget}:{}),...(distance!==''?{distance}:{})};
+ const {definite,possible,unknown}=assessHousing(candidates,filters);
+ return{
+  records:definite,
+  housingAlternatives:[...possible,...unknown],
+  text:definite.length+' definite, '+possible.length+' possible, '+unknown.length+' unknown. Confirm exact rent, distance and availability with the provider.'
+ };
+}
+
+export function housingComparisonAction(records){
+ if(records.length<2)return null;
+ const choices=records.map(({id,name,campus,room_type})=>({id:String(id),name,campus,room_type}));
+ return{type:'chooseHousingComparison',choices,label:'Compare housing options'};
 }

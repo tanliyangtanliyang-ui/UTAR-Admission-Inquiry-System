@@ -20,6 +20,23 @@ function ui(){
 function descendants(node){return[node,...node.children.flatMap(descendants)]}
 function textContent(node){return descendants(node).map(child=>child.text).join(' ')}
 
+test('housing filters combine room type, required amenities and range ceilings',async()=>{
+ const {filterHousingDirectory,housingComparisonAction}=await import('../../module1/backend/public/specialized-providers.mjs');
+ const listings=[
+  {id:1,room_types:['Single','Studio'],amenities:['Wi-Fi','Laundry'],distance_km:1,monthly_rent:300},
+  {id:2,room_type:'Studio',amenities:['Wi-Fi','Laundry'],distance_km:2,rent_from:350,rent_to:420},
+  {id:3,room_type:'Studio',amenities:['Wi-Fi'],distance_km:1,monthly_rent:200},
+  {id:4,amenities:['Wi-Fi','Laundry'],distance_km:1,monthly_rent:200},
+ ];
+ const filters={roomType:'Studio',amenities:['Wi-Fi','Laundry'],budget:'400',distance:'2'};
+ const result=filterHousingDirectory(listings,filters);
+ assert.deepEqual(result.records.map(record=>record.id),[1]);
+ assert.deepEqual(result.housingAlternatives.map(record=>[record.id,record.filterMatch]),[[2,'possible']]);
+ assert.equal(housingComparisonAction(result.records),null);
+ const widened=filterHousingDirectory(listings,{...filters,budget:'450'});
+ assert.deepEqual(housingComparisonAction(widened.records).choices.map(choice=>choice.id),['1','2']);
+});
+
 test('club directory filters in the same message and preserves the selection on rerender',async()=>{
  const {renderSpecialized}=await import('../../module1/backend/public/specialized-view.mjs');
  const controls=ui(),root=controls.el('div');
