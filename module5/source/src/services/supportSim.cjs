@@ -28,7 +28,8 @@ const firstName = (app) => app.full_name.split(' ')[0];
 
 function officerGreeting(ticket, app) {
   return message('officer', ticket.officer.name,
-    `Hello ${firstName(app)}, this is ${ticket.officer.name} from the ${app.faculty_code} admissions office. ` +
+    `Hello ${firstName(app)}, this is ${ticket.officer.name} from the ${ticket.officer.faculty_code} admissions office` +
+    (ticket.officer.same_faculty ? '. ' : `, covering for ${app.faculty_code} because no ${app.faculty_code} officer is online. `) +
     `I can see application ${app.reference_number} (${app.application_status}) and your enquiry: "${ticket.enquiry}". I will look into it for you.`, true);
 }
 

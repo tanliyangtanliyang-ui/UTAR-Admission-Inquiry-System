@@ -235,8 +235,8 @@
     },
     {
       "path": "module1/backend/public/specialized-view.mjs",
-      "bytes": 27277,
-      "sha256": "b6801b9e77d148cf4104da5032150bfc082455460f0b5df0ef98249c65b2c8b8"
+      "bytes": 28106,
+      "sha256": "882e6e3ca8aae00e186d7bf8672011bee7f77f8aa263006198f8b2b444d52f7d"
     },
     {
       "path": "module1/backend/public/unichat-logo.png",
@@ -1190,8 +1190,8 @@
     },
     {
       "path": "module5/source/src/services/supportSim.cjs",
-      "bytes": 4712,
-      "sha256": "dfea23a8a6888119326663f6505cc76fad2aa814d9774e6fb03a9c20ed149a6f"
+      "bytes": 4854,
+      "sha256": "361cd5711bc6421340715d0067a51a4cf09a752ee2b47d417a113c7df1e5151f"
     },
     {
       "path": "module5/source/src/services/verify.cjs",

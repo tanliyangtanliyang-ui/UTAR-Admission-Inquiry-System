@@ -393,12 +393,18 @@ function renderLiveChat(root,s,d,ui,dispatch){
  head.append(ui.el('p','Live chat '+s.session_id+(s.officer?' · '+s.officer.faculty_code+' admissions office':'')+' · simulated officer replies, no real person is connected'));
  if(s.live){const leave=ui.el('button','Leave chat','uc-domain-action');leave.type='button';leave.addEventListener('click',()=>{leave.disabled=true;Promise.resolve(dispatch&&dispatch({type:'leaveChat'})).then(r=>{if(r?.stale)leave.disabled=false})});head.append(leave)}
  root.append(head);
- const log=ui.el('ol',null,'uc-admission-list');log.setAttribute('aria-label','Conversation');
+ // Conversation as chat bubbles, reusing UniChat's own bubble styles: the student on the right, the officer and bot on the left, system notes centred.
+ const css=(node,style)=>{if(node.style)Object.assign(node.style,style);return node};
+ const log=css(ui.el('div'),{display:'flex',flexDirection:'column',gap:'.6rem',margin:'.8rem 0',padding:'.9rem',background:'var(--uc-wash)',border:'1px solid var(--uc-line)',borderRadius:'var(--uc-radius)'});
+ log.setAttribute('role','log');log.setAttribute('aria-label','Conversation with the admissions officer');
  for(const m of s.messages||[]){
-  const li=ui.el('li',null,m.role==='officer'?'met':m.role==='system'?'unconfirmed':'');
-  if(m.role==='system')li.append(ui.el('span',m.text));
-  else li.append(ui.el('strong',(m.role==='applicant'?'You':m.sender)+(m.simulated?' (simulated reply)':'')+(m.at?' · '+String(m.at).slice(11,16):'')),ui.el('span',m.text));
-  log.append(li);
+  const time=m.at?String(m.at).slice(11,16):'';
+  if(m.role==='system'){log.append(css(ui.el('p',m.text+(time?' · '+time:''),'uc-msg-time'),{textAlign:'center',margin:'0 auto',maxWidth:'90%'}));continue}
+  const mine=m.role==='applicant',officer=m.role==='officer';
+  const entry=css(ui.el('div'),{display:'flex',flexDirection:'column',alignItems:mine?'flex-end':'flex-start'});
+  const meta=ui.el('span',(mine?'You':m.sender)+(m.simulated?' · simulated reply':'')+(time?' · '+time:''),'uc-msg-time');
+  const bubble=css(ui.el('div',m.text,'uc-msg-bubble '+(mine?'user':'bot')),{maxWidth:'85%',...(officer?{background:'#eef7f1',borderColor:'#9fceb0'}:{})});
+  entry.append(meta,bubble);log.append(entry);
  }
  root.append(log);
  if(s.live){
